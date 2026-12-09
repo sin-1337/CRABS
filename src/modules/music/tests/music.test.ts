@@ -279,4 +279,29 @@ describe("MusicPlayer Module Integration", () => {
     expect(track?.lyrics?.synced).toBe(true);
     expect(track?.lyrics?.lines[0]).toEqual({ timeSec: 5, text: "Line one" });
   });
+
+  it("updates active track lyrics live when songbird:lyrics-updated event fires", () => {
+    const win = window as any;
+    win.ChatRoomData.Custom.MusicURL = "https://r2.example.com/sb/abcdef123456.mp3";
+    const player = new MusicPlayer(mockSdk.api);
+    vi.mocked(Drawer.isShowingMusic).mockReturnValue(true);
+
+    window.dispatchEvent(
+      new CustomEvent("songbird:lyrics-updated", {
+        detail: {
+          url: "https://r2.example.com/sb/abcdef123456.mp3",
+          lyricsUrl: "https://r2.example.com/sb/abcdef123456_lyrics.html",
+          lyrics: "[00:02.00] Updated first line\n[00:06.00] Updated second line",
+        },
+      }),
+    );
+
+    const track = player.getCurrentTrack();
+    expect(track?.lyrics?.synced).toBe(true);
+    expect(track?.lyrics?.lines[0]).toEqual({
+      timeSec: 2,
+      text: "Updated first line",
+    });
+    expect(Drawer.refresh).toHaveBeenCalled();
+  });
 });

@@ -210,6 +210,33 @@ export class MusicPlayer extends CRABS_Base {
       }
       return result;
     });
+    // Listen for live lyric edits/syncs pushed from the SongBird userscript
+    window.addEventListener("songbird:lyrics-updated", (ev: Event) => {
+      const detail = (ev as CustomEvent<{
+        url?: string;
+        lyricsUrl?: string;
+        lyrics?: string;
+      }>).detail;
+      if (!detail || !this.currentTrack) return;
+      if (detail.url && detail.url !== this.currentTrack.url) return;
+
+      this.currentTrack.source = "songbird";
+      if (typeof detail.lyricsUrl === "string" && detail.lyricsUrl) {
+        this.currentTrack.lyricsUrl = detail.lyricsUrl;
+      }
+
+      const rawLyrics = typeof detail.lyrics === "string" ? detail.lyrics : "";
+      if (rawLyrics.trim()) {
+        const parsed = parseLrcText(rawLyrics);
+        this.currentTrack.lyrics = parsed.lines.length > 0 ? parsed : null;
+      } else {
+        this.currentTrack.lyrics = null;
+      }
+
+      this.lastActiveLyricIdx = -1;
+      this.metadataCache.set(this.currentTrack.url, { ...this.currentTrack });
+      this.refreshIfViewingMusic();
+    });
   }
 
   /**
@@ -462,7 +489,7 @@ export class MusicPlayer extends CRABS_Base {
   private async fetchSongBirdLyrics(track: MusicTrackMetadata): Promise<void> {
     if (typeof fetch !== "function" || !track.lyricsUrl) return;
     try {
-      const response = await fetch(track.lyricsUrl);
+      const response = await fetch(track.lyricsUrl, { cache: "no-store" });
       if (!response.ok) return;
 
       const html = await response.text();
