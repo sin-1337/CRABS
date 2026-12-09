@@ -1407,41 +1407,6 @@ export class Settings extends CRABS_Base {
     try {
       this.layout.draw(canvasContext, this.showResetConfirm);
 
-      const isInChat = this.canReturnToChat();
-
-      globalWindow.DrawButton?.(
-        1815,
-        75,
-        90,
-        90,
-        "",
-        "White",
-        "Icons/Exit.png",
-        this.t("settings.nav.back"),
-      );
-
-      globalWindow.DrawButton?.(
-        1710,
-        75,
-        90,
-        90,
-        "",
-        isInChat ? "White" : "#888888",
-        "Icons/Chat.png",
-        isInChat ? this.t("settings.nav.chat") : this.t("settings.nav.no_chat"),
-      );
-
-      globalWindow.DrawButton?.(
-        1605,
-        75,
-        90,
-        90,
-        "",
-        "#888888",
-        "Icons/Reset.png",
-        this.t("settings.nav.restore_defaults"),
-      );
-
       if (this.showResetConfirm) {
         globalWindow.DrawRect?.(0, 0, 2000, 1000, "#000000AA");
         globalWindow.DrawRect?.(700, 350, 600, 300, "#222222");
@@ -1492,8 +1457,6 @@ export class Settings extends CRABS_Base {
     const globalWindow = window as any;
 
     try {
-      const isInChat = this.canReturnToChat();
-
       if (this.showResetConfirm) {
         if (globalWindow.MouseIn?.(750, 500, 200, 60)) {
           const isLocked =
@@ -1530,41 +1493,13 @@ export class Settings extends CRABS_Base {
           }
 
           this.showResetConfirm = false;
+          this.setHeaderMenuVisible(true);
           this.layout.updateDOM(this.isMenuOpen);
         } else if (globalWindow.MouseIn?.(1050, 500, 200, 60)) {
           this.showResetConfirm = false;
+          this.setHeaderMenuVisible(true);
           this.layout.updateDOM(this.isMenuOpen);
         }
-        return;
-      }
-
-      const clickedExit = globalWindow.MouseIn?.(1815, 75, 90, 90);
-      const clickedChat = globalWindow.MouseIn?.(1710, 75, 90, 90) && isInChat;
-      const clickedReset = globalWindow.MouseIn?.(1605, 75, 90, 90);
-
-      if (clickedReset) {
-        this.showResetConfirm = true;
-        this.layout.updateDOM(false);
-        return;
-      }
-
-      if (clickedExit || clickedChat) {
-        this.isMenuOpen = false;
-        this.layout.updateDOM(false);
-
-        for (const key of Object.keys(this.data)) {
-          globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
-          globalWindow.ElementRemove?.(`CRABS_Select_${key}`);
-        }
-
-        if (clickedChat) {
-          globalWindow.CommonSetScreen?.("Online", "ChatRoom");
-        } else {
-          globalWindow.PreferenceOpenSubscreen?.("Extensions");
-        }
-
-        globalWindow.PreferenceMessage = "";
-        globalWindow.PreferenceSubscreenExtensionsClear?.();
         return;
       }
 
@@ -1599,6 +1534,137 @@ export class Settings extends CRABS_Base {
   }
 
   /**
+   * Creates a DOM header button styled identically to BC's native Preference menubar buttons.
+   *
+   * @private
+   */
+  private createHeaderButton(
+    id: string,
+    image: string,
+    tooltip: string,
+    onClick: () => void,
+    disabled: boolean = false,
+  ): HTMLButtonElement {
+    const globalWindow = window as any;
+    if (typeof globalWindow.ElementButton?.Create === "function") {
+      return globalWindow.ElementButton.Create(id, onClick, {
+        image,
+        tooltip,
+        disabled,
+        role: "menuitem",
+      });
+    }
+
+    const btn = document.createElement("button");
+    btn.id = id;
+    btn.type = "button";
+    btn.title = tooltip;
+    btn.disabled = disabled;
+    btn.setAttribute("role", "menuitem");
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  /**
+   * Toggles visibility of the Preference header menubar (used while the reset modal is open).
+   *
+   * @private
+   */
+  private setHeaderMenuVisible(visible: boolean): void {
+    const menu = document.getElementById("preference-subscreen-menu");
+    if (!menu) return;
+    if (visible) {
+      menu.style.removeProperty("display");
+    } else {
+      menu.style.setProperty("display", "none", "important");
+    }
+  }
+
+  /**
+   * Mounts CRABS's Chat and Reset buttons into BC's native Preference menubar alongside the native Exit button.
+   *
+   * @private
+   */
+  private mountHeaderButtons(): void {
+    const menu = document.getElementById("preference-subscreen-menu");
+    if (!menu) return;
+
+    this.unmountHeaderButtons();
+    document
+      .getElementById("preference-subscreen-hgroup")
+      ?.style.setProperty("display", "none", "important");
+
+    const globalWindow = window as any;
+    const isInChat = this.canReturnToChat();
+
+    const chatBtn = this.createHeaderButton(
+      "CRABS_Settings_ChatBtn",
+      "Icons/Chat.png",
+      isInChat ? this.t("settings.nav.chat") : this.t("settings.nav.no_chat"),
+      () => {
+        if (!this.canReturnToChat()) return;
+        this.cleanupSettingsScreen();
+        globalWindow.CommonSetScreen?.("Online", "ChatRoom");
+        globalWindow.PreferenceMessage = "";
+        globalWindow.PreferenceSubscreenExtensionsClear?.();
+      },
+      !isInChat,
+    );
+
+    const resetBtn = this.createHeaderButton(
+      "CRABS_Settings_ResetBtn",
+      "Icons/Reset.png",
+      this.t("settings.nav.restore_defaults"),
+      () => {
+        this.showResetConfirm = true;
+        this.layout.updateDOM(false);
+        this.setHeaderMenuVisible(false);
+      },
+    );
+
+    if (typeof globalWindow.ElementMenu?.AppendButton === "function") {
+      globalWindow.ElementMenu.AppendButton(menu, chatBtn, resetBtn);
+    } else {
+      menu.append(chatBtn, resetBtn);
+    }
+  }
+
+  /**
+   * Removes CRABS's header buttons and restores native Preference header elements.
+   *
+   * @private
+   */
+  private unmountHeaderButtons(): void {
+    document.getElementById("CRABS_Settings_ChatBtn")?.remove();
+    document.getElementById("CRABS_Settings_ResetBtn")?.remove();
+    this.setHeaderMenuVisible(true);
+    document
+      .getElementById("preference-subscreen-hgroup")
+      ?.style.removeProperty("display");
+  }
+
+  /**
+   * Cleans up CRABS settings DOM inputs, header buttons, and canvas state.
+   *
+   * @private
+   */
+  private cleanupSettingsScreen(): void {
+    const globalWindow = window as any;
+    this.isMenuOpen = false;
+    this.showResetConfirm = false;
+    this.layout.updateDOM(false);
+    this.unmountHeaderButtons();
+
+    const canvas = document.getElementById("MainCanvas");
+    if (canvas) canvas.style.touchAction = "";
+
+    for (const key of Object.keys(this.data)) {
+      globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
+      globalWindow.ElementRemove?.(`CRABS_Select_${key}`);
+    }
+  }
+
+  /**
    * Registers CRABS into the game's preference subscreen extension registry.
    *
    * @private
@@ -1620,26 +1686,17 @@ export class Settings extends CRABS_Base {
         const canvas = document.getElementById("MainCanvas");
         if (canvas) canvas.style.touchAction = "none";
 
-        document
-          .getElementById("preference-subscreen-hgroup")
-          ?.style.setProperty("display", "none", "important");
+        this.mountHeaderButtons();
       },
       exit: () => {
-        this.isMenuOpen = false;
-        this.layout.updateDOM(false);
-
-        const canvas = document.getElementById("MainCanvas");
-        if (canvas) canvas.style.touchAction = "";
-
-        for (const key of Object.keys(this.data)) {
-          globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
-          globalWindow.ElementRemove?.(`CRABS_Select_${key}`);
-        }
-
+        this.cleanupSettingsScreen();
         globalWindow.PreferenceMessage = "";
         globalWindow.PreferenceSubscreenExtensionsClear?.();
         globalWindow.PreferenceOpenSubscreen?.("Extensions");
         return false;
+      },
+      unload: () => {
+        this.cleanupSettingsScreen();
       },
     };
 

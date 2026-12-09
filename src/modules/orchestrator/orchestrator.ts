@@ -3,7 +3,7 @@
  *
  * Coordinates mod bootstrap routines, cross-module UI hooks, room state synchronization,
  * banner injection timers, native screen lifecycle integrations, and the OnlineProfile
- * canvas font normalization controls within the Bondage Club ecosystem.
+ * DOM font normalization controls within the Bondage Club ecosystem.
  *
  * @module Orchestrator
  */
@@ -24,8 +24,7 @@ declare const CurrentScreen: any;
 declare const Player: any;
 
 /**
- * Coordinate and dimension specifications for the Canvas Normalization button on the OnlineProfile screen.
- * Places the button at X: 210, Y: 60, directly to the left of the mod alert/warning icon slot.
+ * DOM IDs for the OnlineProfile normalization button and native BC profile elements.
  * @constant
  */
 const PROFILE_NORMALIZE_BTN = {
@@ -34,6 +33,9 @@ const PROFILE_NORMALIZE_BTN = {
   width: 95,
   height: 90,
 } as const;
+const PROFILE_NORMALIZE_BTN_ID = "CRABS_ProfileNormalizeBtn";
+const BC_PROFILE_DESC_INPUT_ID = "online-profile-description-input";
+const BC_PROFILE_NOTES_INPUT_ID = "online-profile-owners-notes-input";
 
 /**
  * Core orchestrator controller managing initialization hooks, global navigation event listeners,
@@ -164,6 +166,249 @@ export class Orchestrator extends CRABS_Base {
   }
 
   /**
+   * Resolves the URL for the CRABS logo asset used on the profile normalization button.
+   *
+   * @private
+   * @returns {string} Asset URL or empty string if unavailable.
+   */
+  private getProfileLogoSrc(): string {
+    try {
+      return `${(Assets as any).IMAGES.basePath}${(Assets as any).IMAGES.image.logo.file}`;
+    } catch {
+      return "";
+    }
+  }
+
+  /**
+   * Toggles font/Zalgo normalization on the active OnlineProfile textarea and underlying character data.
+   *
+   * @private
+   * @param {{ memberNumber: number | null; rawText: string | null }} profileCache - Active profile cache.
+   * @returns {void}
+   */
+  private toggleProfileNormalization(profileCache: {
+    memberNumber: number | null;
+    rawText: string | null;
+  }): void {
+    const globalWin = window as any;
+    const targetChar = globalWin.InformationSheetSelection;
+    const mode =
+      globalWin.OnlineProfile?.mode ?? globalWin.OnlineProfileMode ?? "description";
+    const isDescriptionMode =
+      mode === "description" || mode === "Description";
+
+    const input = (isDescriptionMode
+      ? document.getElementById(BC_PROFILE_DESC_INPUT_ID) ||
+        document.getElementById("DescriptionInput")
+      : document.getElementById(BC_PROFILE_NOTES_INPUT_ID) ||
+        document.getElementById("DescriptionInput")) as HTMLTextAreaElement | null;
+    const wceRichDiv = document.getElementById("bceRichOnlineProfile");
+
+    let currentText = "";
+    if (input && input.style.display !== "none") {
+      currentText = input.value;
+    } else if (isDescriptionMode) {
+      currentText =
+        globalWin.OnlineProfileTextDesc || (targetChar?.Description ?? "");
+    } else {
+      currentText =
+        globalWin.OnlineProfileTextOwnersNotes ||
+        (targetChar?.Ownership?.Notes ?? targetChar?.OwnerRules ?? "");
+    }
+
+    const targetMemberNumber = targetChar?.MemberNumber ?? null;
+    const isCurrentlyNormalized =
+      profileCache.memberNumber === targetMemberNumber &&
+      profileCache.rawText !== null;
+
+    if (!isCurrentlyNormalized) {
+      profileCache.memberNumber = targetMemberNumber;
+      profileCache.rawText = currentText;
+      currentText = this.normalizeProfileText(currentText);
+    } else {
+      if (profileCache.rawText !== null) {
+        currentText = profileCache.rawText;
+      }
+      profileCache.memberNumber = null;
+      profileCache.rawText = null;
+    }
+
+    if (input) {
+      const isReadOnly = input.hasAttribute("readonly");
+      if (isReadOnly) input.removeAttribute("readonly");
+
+      input.value = currentText;
+      input.dispatchEvent(new Event("input", { bubbles: true }));
+      input.dispatchEvent(new Event("change", { bubbles: true }));
+
+      if (isReadOnly) input.setAttribute("readonly", "readonly");
+    }
+
+    if (wceRichDiv) {
+      wceRichDiv.textContent = currentText;
+    }
+
+    if (isDescriptionMode) {
+      globalWin.OnlineProfileTextDesc = currentText;
+      if (targetChar) targetChar.Description = currentText;
+    } else {
+      globalWin.OnlineProfileTextOwnersNotes = currentText;
+      if (targetChar) {
+        if (targetChar.Ownership) {
+          targetChar.Ownership.Notes = currentText;
+        }
+        targetChar.OwnerRules = currentText;
+      }
+    }
+
+    const btn = document.getElementById(PROFILE_NORMALIZE_BTN_ID);
+    if (btn) {
+      const nowNormalized =
+        profileCache.memberNumber === targetMemberNumber &&
+        profileCache.rawText !== null;
+      this.updateProfileNormalizeButtonStyle(btn, nowNormalized);
+    }
+  }
+
+  /**
+   * Syncs the visual active/hover styling and ARIA state of the profile normalization button.
+   *
+   * @private
+   * @param {HTMLElement} btn - The button element.
+   * @param {boolean} isNormalized - Whether profile normalization is active.
+   * @param {boolean} [isHovered=false] - Whether the pointer is hovering over the button.
+   */
+  private updateProfileNormalizeButtonStyle(
+    btn: HTMLElement,
+    isNormalized: boolean,
+    isHovered: boolean = false,
+  ): void {
+    btn.setAttribute("aria-checked", isNormalized ? "true" : "false");
+    btn.style.backgroundColor = isNormalized ? "#2e1a1a" : "#1e1e24";
+    btn.style.borderColor = isHovered || isNormalized ? "#ff4444" : "#444444";
+  }
+
+  /**
+   * Positions the profile normalization button at its original canvas coordinates using BC's layout helper.
+   *
+   * @private
+   */
+  private positionProfileNormalizeButton(): void {
+    const globalWin = window as any;
+    const btn = document.getElementById(PROFILE_NORMALIZE_BTN_ID);
+    if (!btn) return;
+    if (typeof globalWin.ElementPositionFixed === "function") {
+      globalWin.ElementPositionFixed(
+        PROFILE_NORMALIZE_BTN_ID,
+        PROFILE_NORMALIZE_BTN.x,
+        PROFILE_NORMALIZE_BTN.y,
+        PROFILE_NORMALIZE_BTN.width,
+        PROFILE_NORMALIZE_BTN.height,
+      );
+    }
+  }
+
+  /**
+   * Syncs visibility of the profile normalization button with WCE Personal Notes state.
+   *
+   * @private
+   */
+  private syncProfileNormalizeButtonVisibility(btn: HTMLElement): void {
+    const isHidden = this.isWceNotesActive();
+    btn.hidden = isHidden;
+    btn.style.display = isHidden ? "none" : "inline-flex";
+  }
+
+  /**
+   * Mounts the clickable DOM font normalization button at the original left-header slot
+   * with the CRABS logo and original dark/red styling.
+   *
+   * @private
+   * @param {{ memberNumber: number | null; rawText: string | null }} profileCache - Active profile cache.
+   * @returns {void}
+   */
+  private mountProfileNormalizeButton(profileCache: {
+    memberNumber: number | null;
+    rawText: string | null;
+  }): void {
+    const globalWin = window as any;
+    if (!document.body) return;
+
+    document.getElementById(PROFILE_NORMALIZE_BTN_ID)?.remove();
+
+    const targetMemberNumber =
+      globalWin.InformationSheetSelection?.MemberNumber ?? null;
+    const isNormalized =
+      profileCache.memberNumber === targetMemberNumber &&
+      profileCache.rawText !== null;
+
+    const btn = document.createElement("button");
+    btn.id = PROFILE_NORMALIZE_BTN_ID;
+    btn.type = "button";
+    btn.title = this.t("profile.toggle_tooltip");
+    btn.setAttribute("role", "checkbox");
+
+    Object.assign(btn.style, {
+      position: "fixed",
+      zIndex: "100",
+      display: "inline-flex",
+      alignItems: "center",
+      justifyContent: "center",
+      gap: "6px",
+      padding: "0 8px",
+      boxSizing: "border-box",
+      borderRadius: "10px",
+      border: "2px solid #444444",
+      backgroundColor: "#1e1e24",
+      color: "#e0e0e0",
+      font: "bold 22px sans-serif",
+      cursor: "pointer",
+      userSelect: "none",
+    });
+
+    const logoSrc = this.getProfileLogoSrc();
+    if (logoSrc) {
+      const img = document.createElement("img");
+      img.src = logoSrc;
+      img.alt = "CRABS";
+      Object.assign(img.style, {
+        width: "30px",
+        height: "30px",
+        objectFit: "contain",
+        pointerEvents: "none",
+        flexShrink: "0",
+      });
+      btn.appendChild(img);
+    }
+
+    const label = document.createElement("span");
+    label.textContent = "Aa";
+    Object.assign(label.style, {
+      pointerEvents: "none",
+      lineHeight: "1",
+    });
+    btn.appendChild(label);
+
+    this.updateProfileNormalizeButtonStyle(btn, isNormalized, false);
+
+    btn.addEventListener("mouseenter", () => {
+      const active = btn.getAttribute("aria-checked") === "true";
+      this.updateProfileNormalizeButtonStyle(btn, active, true);
+    });
+    btn.addEventListener("mouseleave", () => {
+      const active = btn.getAttribute("aria-checked") === "true";
+      this.updateProfileNormalizeButtonStyle(btn, active, false);
+    });
+    btn.addEventListener("click", () => {
+      this.toggleProfileNormalization(profileCache);
+    });
+
+    document.body.appendChild(btn);
+    this.positionProfileNormalizeButton();
+    this.syncProfileNormalizeButtonVisibility(btn);
+  }
+
+  /**
    * Registers all core game engine hooks via ModSDK's safeHook API.
    *
    * @private
@@ -176,18 +421,6 @@ export class Orchestrator extends CRABS_Base {
         memberNumber: null,
         rawText: null,
       };
-
-    // Pre-load canvas image outside the render loop to prevent asynchronous rendering failures
-    let crabsLogoImg: HTMLImageElement | null = new Image();
-    crabsLogoImg.crossOrigin = "anonymous";
-    crabsLogoImg.onerror = () => {
-      crabsLogoImg = null;
-    };
-    try {
-      crabsLogoImg.src = `${(Assets as any).IMAGES.basePath}${(Assets as any).IMAGES.image.logo.file}`;
-    } catch (e) {
-      crabsLogoImg = null;
-    }
 
     // --- SafeHook for ChatRoomExit ---
     const globalWin = window as any;
@@ -351,176 +584,41 @@ export class Orchestrator extends CRABS_Base {
       return result;
     });
 
-    // 1. Draw button directly onto HTML5 canvas inside OnlineProfileRun
+    // 1. Mount DOM normalization button into OnlineProfile's menubar on load
+    this.safeHook("OnlineProfileLoad", 10, (args, next) => {
+      const result = next(args);
+      if (result && typeof result.then === "function") {
+        return result.then((resolved: any) => {
+          this.mountProfileNormalizeButton(profileCache);
+          return resolved;
+        });
+      }
+      this.mountProfileNormalizeButton(profileCache);
+      return result;
+    });
+
+    // 2. Keep button positioned on resize
+    this.safeHook("OnlineProfileResize", 10, (args, next) => {
+      const result = next(args);
+      this.positionProfileNormalizeButton();
+      return result;
+    });
+
+    // 3. Keep button visibility synced with WCE Personal Notes toggle
     this.safeHook("OnlineProfileRun", 10, (args, next) => {
-      next(args);
-
-      // Hide the button if WCE Personal Notes screen is open
-      if (this.isWceNotesActive()) return;
-
-      const globalWin = window as any;
-      const targetChar = globalWin.InformationSheetSelection;
-      if (!targetChar) return;
-
-      const ctx: CanvasRenderingContext2D =
-        globalWin.MainCanvas?.getContext?.("2d");
-      if (!ctx) return;
-
-      const targetMemberNumber = targetChar.MemberNumber ?? null;
-      const profileIsNormalized =
-        profileCache.memberNumber === targetMemberNumber &&
-        profileCache.rawText !== null;
-
-      const { x, y, width, height } = PROFILE_NORMALIZE_BTN;
-      const isHovered =
-        typeof globalWin.MouseIn === "function" &&
-        globalWin.MouseIn(x, y, width, height);
-
-      ctx.save();
-
-      // Rounded button background & border
-      ctx.fillStyle = profileIsNormalized ? "#2e1a1a" : "#1e1e24";
-      ctx.strokeStyle =
-        isHovered || profileIsNormalized ? "#ff4444" : "#444444";
-      ctx.lineWidth = 2;
-
-      if (typeof ctx.roundRect === "function") {
-        ctx.beginPath();
-        ctx.roundRect(x, y, width, height, 10);
-        ctx.fill();
-        ctx.stroke();
-      } else {
-        ctx.fillRect(x, y, width, height);
-        ctx.strokeRect(x, y, width, height);
+      const result = next(args);
+      const btn = document.getElementById(PROFILE_NORMALIZE_BTN_ID);
+      if (btn) {
+        this.syncProfileNormalizeButtonVisibility(btn);
       }
-
-      // Draw CRABS logo
-      if (
-        crabsLogoImg &&
-        crabsLogoImg.complete &&
-        crabsLogoImg.naturalWidth > 0
-      ) {
-        ctx.drawImage(crabsLogoImg, x + 10, y + (height - 30) / 2, 30, 30);
-      }
-
-      // Draw Aa label
-      ctx.font = "bold 22px sans-serif";
-      ctx.fillStyle = "#e0e0e0";
-      ctx.textAlign = "left";
-      ctx.textBaseline = "middle";
-      ctx.fillText("Aa", x + 48, y + height / 2);
-
-      ctx.restore();
-
-      // Show native BC tooltip on hover (rendered in canvas draw order)
-      if (isHovered && typeof globalWin.DrawButtonHover === "function") {
-        globalWin.DrawButtonHover(
-          x,
-          y,
-          width,
-          height,
-          this.t("profile.toggle_tooltip"),
-        );
-      }
+      return result;
     });
 
-    // 2. Intercept clicks on canvas button inside OnlineProfileClick
-    this.safeHook("OnlineProfileClick", 10, (args, next) => {
-      const globalWin = window as any;
-
-      // Ignore clicks if WCE Personal Notes screen is open
-      if (this.isWceNotesActive()) {
-        return next(args);
-      }
-
-      if (
-        typeof globalWin.MouseIn === "function" &&
-        globalWin.MouseIn(
-          PROFILE_NORMALIZE_BTN.x,
-          PROFILE_NORMALIZE_BTN.y,
-          PROFILE_NORMALIZE_BTN.width,
-          PROFILE_NORMALIZE_BTN.height,
-        )
-      ) {
-        const input = document.getElementById(
-          "DescriptionInput",
-        ) as HTMLTextAreaElement | null;
-        const wceRichDiv = document.getElementById("bceRichOnlineProfile");
-        const targetChar = globalWin.InformationSheetSelection;
-
-        // Resolve current text source from input, WCE, or global variables
-        let currentText = "";
-
-        if (input && input.style.display !== "none") {
-          currentText = input.value;
-        } else if (globalWin.OnlineProfileMode === "Description") {
-          currentText =
-            globalWin.OnlineProfileTextDesc || (targetChar?.Description ?? "");
-        } else {
-          currentText =
-            globalWin.OnlineProfileTextOwnersNotes ||
-            (targetChar?.Ownership?.Notes ?? targetChar?.OwnerRules ?? "");
-        }
-
-        const targetMemberNumber = targetChar?.MemberNumber ?? null;
-        const isCurrentlyNormalized =
-          profileCache.memberNumber === targetMemberNumber &&
-          profileCache.rawText !== null;
-
-        // Toggle state bound to character member number
-        if (!isCurrentlyNormalized) {
-          profileCache.memberNumber = targetMemberNumber;
-          profileCache.rawText = currentText;
-          currentText = this.normalizeProfileText(currentText);
-        } else {
-          if (profileCache.rawText !== null) {
-            currentText = profileCache.rawText;
-          }
-          profileCache.memberNumber = null;
-          profileCache.rawText = null;
-        }
-
-        // Apply to native textarea
-        if (input) {
-          const isReadOnly = input.hasAttribute("readonly");
-          if (isReadOnly) input.removeAttribute("readonly");
-
-          input.value = currentText;
-          input.dispatchEvent(new Event("input", { bubbles: true }));
-          input.dispatchEvent(new Event("change", { bubbles: true }));
-
-          if (isReadOnly) input.setAttribute("readonly", "readonly");
-        }
-
-        // Apply to WCE's rich text preview div if active
-        if (wceRichDiv) {
-          wceRichDiv.textContent = currentText;
-        }
-
-        // Sync global buffers & target character sheet directly
-        if (globalWin.OnlineProfileMode === "Description") {
-          globalWin.OnlineProfileTextDesc = currentText;
-          if (targetChar) targetChar.Description = currentText;
-        } else {
-          globalWin.OnlineProfileTextOwnersNotes = currentText;
-          if (targetChar) {
-            if (targetChar.Ownership) {
-              targetChar.Ownership.Notes = currentText;
-            }
-            targetChar.OwnerRules = currentText;
-          }
-        }
-
-        return;
-      }
-
-      return next(args);
-    });
-
-    // 3. Reset state on profile unload
+    // 3. Reset state and remove DOM button on profile unload
     this.safeHook("OnlineProfileUnload", 10, (args, next) => {
       profileCache.memberNumber = null;
       profileCache.rawText = null;
+      document.getElementById(PROFILE_NORMALIZE_BTN_ID)?.remove();
       return next(args);
     });
   }

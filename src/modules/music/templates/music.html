@@ -1,0 +1,44 @@
+<div id="CRABS_Music_View" class="CRABS_music_view">
+  <div class="CRABS_music_hero">
+    <div id="CRABS_Music_Artwork" class="CRABS_music_artwork">
+      {{Artwork}}
+    </div>
+    <div class="CRABS_music_meta">
+      <div class="CRABS_music_badges">
+        <span id="CRABS_Music_SourceBadge" class="CRABS_music_badge {{SourceBadgeClass}}">{{SourceLabel}}</span>
+        <span id="CRABS_Music_TrackBadge" class="CRABS_music_badge CRABS_music_badge_muted" style="{{TrackBadgeStyle}}">{{TrackLabel}}</span>
+      </div>
+      <div id="CRABS_Music_Title" class="CRABS_music_title" title="{{Title}}">{{Title}}</div>
+      <div id="CRABS_Music_Artist" class="CRABS_music_artist" title="{{Artist}}">{{Artist}}</div>
+      <div id="CRABS_Music_Album" class="CRABS_music_album" title="{{Album}}">{{Album}}</div>
+    </div>
+  </div>
+
+  <div class="CRABS_music_progress_section">
+    <div class="CRABS_music_progress_track" role="progressbar" aria-readonly="true" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ProgressPercent}}">
+      <div id="CRABS_Music_ProgressFill" class="CRABS_music_progress_fill" style="width: {{ProgressPercent}}%;"></div>
+    </div>
+    <div class="CRABS_music_times">
+      <span id="CRABS_Music_CurrentTime">{{CurrentTime}}</span>
+      <span id="CRABS_Music_Duration">{{Duration}}</span>
+    </div>
+  </div>
+
+  <div class="CRABS_music_volume_section">
+    <button id="CRABS_Music_MuteBtn" type="button" class="CRABS_music_mute_btn" title="{{MuteTooltip}}" aria-label="{{MuteTooltip}}">
+      {{VolumeIcon}}
+    </button>
+    <input id="CRABS_Music_VolumeSlider" class="CRABS_music_volume_slider" type="range" min="0" max="100" step="1" value="{{VolumePercent}}" aria-label="{{VolumeLabel}}" />
+    <span id="CRABS_Music_VolumeValue" class="CRABS_music_volume_value">{{VolumePercent}}%</span>
+  </div>
+
+  <div class="CRABS_music_lyrics_section">
+    <div class="CRABS_music_lyrics_header">
+      <span class="CRABS_music_lyrics_title">{{LyricsHeader}}</span>
+      <span id="CRABS_Music_LyricsBadge" class="CRABS_music_badge {{LyricsBadgeClass}}" style="{{LyricsBadgeStyle}}">{{LyricsBadgeLabel}}</span>
+    </div>
+    <div id="CRABS_Music_LyricsBody" class="CRABS_music_lyrics_body">
+      {{LyricsContent}}
+    </div>
+  </div>
+</div>

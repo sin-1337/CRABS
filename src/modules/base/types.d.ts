@@ -29,7 +29,7 @@ export type DropTarget = "bronze" | "silver" | "gold" | "all";
 /**
  * Valid view targets for drawer navigation.
  */
-export type DrawerPage = "roster" | "help" | "history" | "keys" | string;
+export type DrawerPage = "roster" | "help" | "history" | "keys" | "music" | string;
 
 /**
  * Definition representing a navigable view registered with the Drawer.
