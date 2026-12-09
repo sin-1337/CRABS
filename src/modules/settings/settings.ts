@@ -1566,36 +1566,68 @@ export class Settings extends CRABS_Base {
   }
 
   /**
-   * Toggles visibility of the Preference header menubar (used while the reset modal is open).
+   * Toggles visibility of CRABS's standalone header menubar (used while the reset modal is open).
    *
    * @private
    */
   private setHeaderMenuVisible(visible: boolean): void {
-    const menu = document.getElementById("preference-subscreen-menu");
+    const menu = document.getElementById("CRABS_Settings_Menu");
     if (!menu) return;
     if (visible) {
-      menu.style.removeProperty("display");
+      menu.style.display = "grid";
     } else {
       menu.style.setProperty("display", "none", "important");
     }
   }
 
   /**
-   * Mounts CRABS's Chat and Reset buttons into BC's native Preference menubar alongside the native Exit button.
+   * Positions CRABS's standalone header menubar at BC's native Preference header coordinates.
+   *
+   * @private
+   */
+  private positionHeaderMenu(): void {
+    const globalWindow = window as any;
+    const menu = document.getElementById("CRABS_Settings_Menu");
+    if (!menu) return;
+    if (typeof globalWindow.ElementPositionFixed === "function") {
+      globalWindow.ElementPositionFixed("CRABS_Settings_Menu", 1605, 75, 300, 90);
+    }
+  }
+
+  /**
+   * Mounts CRABS's standalone Exit, Chat, and Reset DOM menubar on `document.body`
+   * so it remains visible on all browsers (including iOS Safari where `#preference-subscreen` is hidden)
+   * while hiding BC's native `#preference-subscreen-menu` to avoid duplicates under themes.
    *
    * @private
    */
   private mountHeaderButtons(): void {
-    const menu = document.getElementById("preference-subscreen-menu");
-    if (!menu) return;
+    const globalWindow = window as any;
+    if (!document.body) return;
 
     this.unmountHeaderButtons();
+
+    // Hide native Preference header elements so themes overriding [hidden] do not produce duplicates
     document
       .getElementById("preference-subscreen-hgroup")
       ?.style.setProperty("display", "none", "important");
+    document
+      .getElementById("preference-subscreen-menu")
+      ?.style.setProperty("display", "none", "important");
 
-    const globalWindow = window as any;
     const isInChat = this.canReturnToChat();
+
+    const exitBtn = this.createHeaderButton(
+      "CRABS_Settings_ExitBtn",
+      "Icons/Exit.png",
+      this.t("settings.nav.back"),
+      () => {
+        this.cleanupSettingsScreen();
+        globalWindow.PreferenceMessage = "";
+        globalWindow.PreferenceSubscreenExtensionsClear?.();
+        globalWindow.PreferenceOpenSubscreen?.("Extensions");
+      },
+    );
 
     const chatBtn = this.createHeaderButton(
       "CRABS_Settings_ChatBtn",
@@ -1622,22 +1654,54 @@ export class Settings extends CRABS_Base {
       },
     );
 
-    if (typeof globalWindow.ElementMenu?.AppendButton === "function") {
-      globalWindow.ElementMenu.AppendButton(menu, chatBtn, resetBtn);
-    } else {
-      menu.append(chatBtn, resetBtn);
+    const buttons = [exitBtn, chatBtn, resetBtn];
+    for (const btn of buttons) {
+      btn.style.width = "100%";
+      btn.style.height = "100%";
+      const img = btn.querySelector(".button-image") as HTMLElement | null;
+      if (img) {
+        img.style.maxWidth = "90%";
+        img.style.maxHeight = "90%";
+      }
     }
+
+    let menu: HTMLElement;
+    if (typeof globalWindow.ElementMenu?.Create === "function") {
+      menu = globalWindow.ElementMenu.Create("CRABS_Settings_Menu", buttons, {
+        direction: "rtl",
+      });
+    } else {
+      menu = document.createElement("div");
+      menu.id = "CRABS_Settings_Menu";
+      menu.setAttribute("role", "menubar");
+      menu.append(...buttons);
+    }
+
+    Object.assign(menu.style, {
+      position: "fixed",
+      zIndex: "20",
+      display: "grid",
+      direction: "rtl",
+      gridAutoFlow: "column",
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+      gap: "var(--gap, 0.5em)",
+      alignItems: "stretch",
+    });
+
+    document.body.appendChild(menu);
+    this.positionHeaderMenu();
   }
 
   /**
-   * Removes CRABS's header buttons and restores native Preference header elements.
+   * Removes CRABS's standalone header menubar and restores native Preference header elements.
    *
    * @private
    */
   private unmountHeaderButtons(): void {
-    document.getElementById("CRABS_Settings_ChatBtn")?.remove();
-    document.getElementById("CRABS_Settings_ResetBtn")?.remove();
-    this.setHeaderMenuVisible(true);
+    document.getElementById("CRABS_Settings_Menu")?.remove();
+    document
+      .getElementById("preference-subscreen-menu")
+      ?.style.removeProperty("display");
     document
       .getElementById("preference-subscreen-hgroup")
       ?.style.removeProperty("display");
@@ -1697,6 +1761,9 @@ export class Settings extends CRABS_Base {
       },
       unload: () => {
         this.cleanupSettingsScreen();
+      },
+      resize: () => {
+        this.positionHeaderMenu();
       },
     };
 
