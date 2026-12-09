@@ -66,8 +66,8 @@ describe("Orchestrator Module", () => {
       "CommonSetScreen",
       "ChatRoomFocusCharacter",
       "DialogLeave",
+      "OnlineProfileLoad",
       "OnlineProfileRun",
-      "OnlineProfileClick",
       "OnlineProfileUnload",
     ];
 
@@ -115,10 +115,9 @@ describe("Orchestrator Module", () => {
     expect(mockBanner.drawBanner).toHaveBeenCalledWith();
   });
 
-  it("normalizes math alphanumerics and zalgo in profile text on click", () => {
+  it("normalizes math alphanumerics and zalgo in profile text on DOM button click", () => {
     const win = window as any;
-    win.MouseIn = vi.fn(() => true); // Simulate click on the Aa button coordinates
-    win.OnlineProfileMode = "Description";
+    win.OnlineProfile = { mode: "description" };
 
     const target = createMockCharacter({
       MemberNumber: 77777,
@@ -126,21 +125,40 @@ describe("Orchestrator Module", () => {
     });
     win.InformationSheetSelection = target;
 
-    document.body.innerHTML = `<textarea id="DescriptionInput">${target.Description}</textarea>`;
+    document.body.innerHTML = `
+      <div id="online-profile-screen">
+        <div id="online-profile-screen-menu" role="menubar"></div>
+        <textarea id="online-profile-description-input">${target.Description}</textarea>
+      </div>
+    `;
+
+    mockSdk.triggerHook("OnlineProfileLoad");
+
+    const btn = document.getElementById(
+      "CRABS_ProfileNormalizeBtn",
+    ) as HTMLButtonElement | null;
+    expect(btn).not.toBeNull();
+    expect(btn?.getAttribute("aria-checked")).toBe("false");
 
     // Click to toggle normalization
-    mockSdk.triggerHook("OnlineProfileClick");
+    btn?.click();
 
     const input = document.getElementById(
-      "DescriptionInput",
+      "online-profile-description-input",
     ) as HTMLTextAreaElement;
     expect(input.value).toBe("Hello Test");
     expect(target.Description).toBe("Hello Test");
+    expect(btn?.getAttribute("aria-checked")).toBe("true");
 
     // Click again to toggle back to raw original
-    mockSdk.triggerHook("OnlineProfileClick");
+    btn?.click();
     expect(input.value).toBe("𝐇𝐞𝐥𝐥𝐨 T̷e̵s̶t̸");
     expect(target.Description).toBe("𝐇𝐞𝐥𝐥𝐨 T̷e̵s̶t̸");
+    expect(btn?.getAttribute("aria-checked")).toBe("false");
+
+    // Unload cleans up the button
+    mockSdk.triggerHook("OnlineProfileUnload");
+    expect(document.getElementById("CRABS_ProfileNormalizeBtn")).toBeNull();
   });
 
   describe("Map Location Share Admin Block Notifications", () => {

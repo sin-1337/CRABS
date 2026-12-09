@@ -325,43 +325,6 @@ export class LayoutEngine {
       "Gray",
     );
 
-    const btnColor = isModalOpen ? "#888888" : "White";
-    globalWindow.DrawButton(
-      1815,
-      75,
-      90,
-      90,
-      "",
-      btnColor,
-      "Icons/Exit.png",
-      translate("settings.nav.back"),
-    );
-
-    const isInChat =
-      typeof ChatRoomData !== "undefined" && ChatRoomData !== null;
-    globalWindow.DrawButton(
-      1710,
-      75,
-      90,
-      90,
-      "",
-      isModalOpen || !isInChat ? "#888888" : "White",
-      "Icons/Chat.png",
-      isInChat
-        ? translate("settings.nav.chat")
-        : translate("settings.nav.no_chat"),
-    );
-
-    globalWindow.DrawButton(
-      1605,
-      75,
-      90,
-      90,
-      "",
-      btnColor,
-      "Icons/Reset.png",
-      translate("settings.nav.restore_defaults"),
-    );
 
     let tabX = 500;
     for (const tab of this.TABS) {
