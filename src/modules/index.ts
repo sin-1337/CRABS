@@ -20,3 +20,4 @@ export { Orchestrator } from "./orchestrator";
 export { Updater } from "./updater";
 export { WhisperPlus } from "./whisperplus";
 export { Tutorial } from "./tutorial";
+export { MusicPlayer } from "./music";

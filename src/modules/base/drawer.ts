@@ -60,6 +60,8 @@ export class Drawer extends CRABS_Base {
   private resizeObserver: ResizeObserver | null = null;
   /** Tracks active page view inside the drawer. Defaults to "roster". */
   private activePage: DrawerPage = "roster";
+  /** Whether the Music tab header button should be visible (only when room music is playing). */
+  private static musicButtonVisible: boolean = false;
 
   /** Counter used to throttle frame updates based on performance tier. */
   private updateTick: number = 0;
@@ -165,6 +167,29 @@ export class Drawer extends CRABS_Base {
   public static setShowingHistory(value: boolean): void {
     if (Drawer._instance) {
       Drawer._instance.activePage = value ? "history" : "roster";
+    }
+  }
+
+  public static isShowingMusic(): boolean {
+    return Drawer._instance?.activePage === "music";
+  }
+
+  public static setShowingMusic(value: boolean): void {
+    if (Drawer._instance) {
+      if (!value && Drawer._instance.activePage === "music") {
+        Drawer.registeredViews.get("music")?.onDeactivate?.();
+      }
+      Drawer._instance.activePage = value ? "music" : "roster";
+    }
+  }
+
+  public static setMusicButtonVisible(visible: boolean): void {
+    Drawer.musicButtonVisible = visible;
+    const icon = Drawer._instance?.instance?.querySelector(
+      ".CRABS_Drawer_Music_Icon",
+    ) as HTMLElement | null;
+    if (icon) {
+      icon.setAttribute("data-visible", visible ? "true" : "false");
     }
   }
 
@@ -353,7 +378,8 @@ export class Drawer extends CRABS_Base {
             this.isOpen &&
             isMapActive &&
             this.activePage !== "help" &&
-            this.activePage !== "history"
+            this.activePage !== "history" &&
+            this.activePage !== "music"
           ) {
             try {
               const currentKeys = Drawer.stateDelegate?.getKeyStateString
@@ -376,7 +402,7 @@ export class Drawer extends CRABS_Base {
             }
           }
 
-          if (this.isOpen && this.activePage !== "help") {
+          if (this.isOpen && this.activePage !== "help" && this.activePage !== "music") {
             try {
               if (
                 Drawer.stateDelegate?.isDirty &&
@@ -445,6 +471,7 @@ export class Drawer extends CRABS_Base {
           key: "history" as any,
           css_class_override: "CRABS_Drawer_History_Icon",
         }),
+        Music: `<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" title="Room Music Player" aria-label="Room Music Player"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
         TabIcon: Assets.printimage({
           key: logoKey,
         }),
@@ -474,6 +501,7 @@ export class Drawer extends CRABS_Base {
         this.chatLogElement = document.getElementById("TextAreaChatLog");
 
         this.bindEvents();
+        Drawer.setMusicButtonVisible(Drawer.musicButtonVisible);
         this.updateVisibility();
       }
     } catch (err) {
@@ -661,6 +689,7 @@ export class Drawer extends CRABS_Base {
       header?.classList.toggle("help-active", this.activePage === "help");
       header?.classList.toggle("history-active", this.activePage === "history");
       header?.classList.toggle("keys-active", this.activePage === "keys");
+      header?.classList.toggle("music-active", this.activePage === "music");
 
       const setLayoutVisible = (visible: boolean) => {
         layoutIcons?.forEach((el) => {
@@ -700,6 +729,20 @@ export class Drawer extends CRABS_Base {
             historyIconContainer.setAttribute(
               "data-active",
               this.activePage === "history" ? "true" : "false",
+            );
+          }
+
+          const musicIconContainer = this.instance?.querySelector(
+            ".CRABS_Drawer_Music_Icon",
+          ) as HTMLElement | null;
+          if (musicIconContainer) {
+            musicIconContainer.setAttribute(
+              "data-visible",
+              Drawer.musicButtonVisible ? "true" : "false",
+            );
+            musicIconContainer.setAttribute(
+              "data-active",
+              this.activePage === "music" ? "true" : "false",
             );
           }
 
@@ -781,11 +824,20 @@ export class Drawer extends CRABS_Base {
       } else if (target.closest(".CRABS_Drawer_History_Icon")) {
         this.activePage = this.activePage === "history" ? "roster" : "history";
         this.refresh();
+      } else if (target.closest(".CRABS_Drawer_Music_Icon")) {
+        if (this.activePage === "music") {
+          Drawer.registeredViews.get("music")?.onDeactivate?.();
+          this.activePage = "roster";
+        } else {
+          this.activePage = "music";
+        }
+        this.refresh();
       } else if (target.closest(".CRABS_Drawer_Layout_Icon")) {
         if (
           this.activePage === "help" ||
           this.activePage === "history" ||
-          this.activePage === "keys"
+          this.activePage === "keys" ||
+          this.activePage === "music"
         )
           return;
 
@@ -798,6 +850,7 @@ export class Drawer extends CRABS_Base {
       } else if (target.closest(".CRABS_Drawer_Close_Icon")) {
         event.stopPropagation();
         if (this.activePage !== "roster") {
+          Drawer.registeredViews.get(this.activePage)?.onDeactivate?.();
           this.activePage = "roster";
           this.refresh();
         } else {

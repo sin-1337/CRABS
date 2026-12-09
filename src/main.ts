@@ -25,6 +25,7 @@ import {
   Updater,
   WhisperPlus,
   Tutorial,
+  MusicPlayer,
 } from "modules";
 
 // Global build-time constants injected via bundler (e.g. Rollup / esbuild / Webpack)
@@ -50,6 +51,7 @@ declare global {
       tutorial: Tutorial;
       orchestrator: Orchestrator;
       performance: Performance;
+      music: MusicPlayer;
     };
   }
 }
@@ -162,6 +164,7 @@ function detectLoaderMethod(): string {
   const HELP = new Help(CRABS);
   const TUTORIAL = new Tutorial(CRABS);
   const DRAWER = new Drawer(CRABS);
+  const MUSIC = new MusicPlayer(CRABS);
 
   new PrivacyMode(CRABS);
   new ChatManager(CRABS, ROSTER);
@@ -204,6 +207,7 @@ function detectLoaderMethod(): string {
     tutorial: TUTORIAL,
     orchestrator: ORCHESTRATOR,
     performance: PERFORMANCE,
+    music: MUSIC,
   };
 
   console.log(`CRABS v${__VERSION__} Loaded successfully`);
