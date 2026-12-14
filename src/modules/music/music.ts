@@ -210,7 +210,42 @@ export class MusicPlayer extends CRABS_Base {
       }
       return result;
     });
-    // Listen for live lyric edits/syncs pushed from the SongBird userscript
+    // Listen for live track metadata & artwork edits pushed from the SongBird userscript
+    window.addEventListener("songbird:metadata-updated", (ev: Event) => {
+      const detail = (ev as CustomEvent<{
+        url?: string;
+        title?: string;
+        artist?: string;
+        album?: string;
+        artworkUrl?: string;
+        lyricsUrl?: string;
+      }>).detail;
+      if (!detail || !this.currentTrack) return;
+      if (detail.url && detail.url !== this.currentTrack.url) return;
+
+      this.currentTrack.source = "songbird";
+      if (typeof detail.title === "string" && detail.title) {
+        this.currentTrack.title = detail.title;
+      }
+      if (typeof detail.artist === "string") {
+        this.currentTrack.artist = detail.artist;
+      }
+      if (typeof detail.album === "string") {
+        this.currentTrack.album = detail.album;
+      }
+      if (typeof detail.artworkUrl === "string") {
+        this.currentTrack.artworkUrl = detail.artworkUrl;
+      }
+      if (typeof detail.lyricsUrl === "string" && detail.lyricsUrl) {
+        this.currentTrack.lyricsUrl = detail.lyricsUrl;
+      }
+
+      this.metadataCache.set(this.currentTrack.url, { ...this.currentTrack });
+      this.hydrateLastChatCard(this.currentTrack);
+      this.refreshIfViewingMusic();
+    });
+
+        // Listen for live lyric edits/syncs pushed from the SongBird userscript
     window.addEventListener("songbird:lyrics-updated", (ev: Event) => {
       const detail = (ev as CustomEvent<{
         url?: string;
@@ -647,11 +682,13 @@ export class MusicPlayer extends CRABS_Base {
    */
   private hydrateLastChatCard(track: MusicTrackMetadata): void {
     if (!this.lastChatCardEl || !this.lastChatCardEl.isConnected) return;
+    const titleEl = this.lastChatCardEl.querySelector(".CRABS_songbird_chat_title");
+    if (titleEl && track.title) {
+      titleEl.textContent = track.title;
+    }
     const subEl = this.lastChatCardEl.querySelector(".CRABS_songbird_chat_sub");
-    if (!subEl) return;
-    const subtitle = [track.artist, track.album].filter(Boolean).join(" · ");
-    if (subtitle) {
-      subEl.textContent = subtitle;
+    if (subEl) {
+      subEl.textContent = [track.artist, track.album].filter(Boolean).join(" · ");
     }
   }
 

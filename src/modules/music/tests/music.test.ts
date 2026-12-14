@@ -304,4 +304,30 @@ describe("MusicPlayer Module Integration", () => {
     });
     expect(Drawer.refresh).toHaveBeenCalled();
   });
+
+  it("updates active track metadata and artwork live when songbird:metadata-updated fires", () => {
+    const win = window as any;
+    win.ChatRoomData.Custom.MusicURL = "https://r2.example.com/sb/abcdef123456.mp3";
+    const player = new MusicPlayer(mockSdk.api);
+    vi.mocked(Drawer.isShowingMusic).mockReturnValue(true);
+
+    window.dispatchEvent(
+      new CustomEvent("songbird:metadata-updated", {
+        detail: {
+          url: "https://r2.example.com/sb/abcdef123456.mp3",
+          title: "Edited Title",
+          artist: "Edited Artist",
+          album: "Edited Album",
+          artworkUrl: "data:image/png;base64,AAAA",
+        },
+      }),
+    );
+
+    const track = player.getCurrentTrack();
+    expect(track?.title).toBe("Edited Title");
+    expect(track?.artist).toBe("Edited Artist");
+    expect(track?.album).toBe("Edited Album");
+    expect(track?.artworkUrl).toBe("data:image/png;base64,AAAA");
+    expect(Drawer.refresh).toHaveBeenCalled();
+  });
 });
