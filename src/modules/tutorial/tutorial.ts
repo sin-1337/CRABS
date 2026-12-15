@@ -1,3 +1,13 @@
+/**
+ * CRABS Interactive Tutorial Module
+ *
+ * Manages the guided interactive walkthrough overlay hosted by Sin, including
+ * chapter/section navigation, dynamic keybind and icon formatting, keyboard
+ * controls, persisted progress, and interactive character skits.
+ *
+ * @module tutorial
+ */
+
 import {
   CRABS_Base,
   Assets,
@@ -5,10 +15,40 @@ import {
   hasAchievement,
   flushDeferredChecklistNotifications,
 } from "../base";
+/**
+ * CRABS Interactive Tutorial Module
+ *
+ * Manages the guided interactive walkthrough overlay hosted by Sin, including
+ * chapter/section navigation, dynamic keybind and icon formatting, keyboard
+ * controls, persisted progress, and interactive character skits.
+ *
+ * @module tutorial
+ */
+
 import { ModSDKModAPI } from "bondage-club-mod-sdk";
+/**
+ * CRABS Interactive Tutorial Module
+ *
+ * Manages the guided interactive walkthrough overlay hosted by Sin, including
+ * chapter/section navigation, dynamic keybind and icon formatting, keyboard
+ * controls, persisted progress, and interactive character skits.
+ *
+ * @module tutorial
+ */
+
 import { getKeybindString } from "../base/keybinds";
 import DOMPurify from "dompurify";
 import locales from "./i18n.json";
+/**
+ * CRABS Interactive Tutorial Module
+ *
+ * Manages the guided interactive walkthrough overlay hosted by Sin, including
+ * chapter/section navigation, dynamic keybind and icon formatting, keyboard
+ * controls, persisted progress, and interactive character skits.
+ *
+ * @module tutorial
+ */
+
 import { TUTORIAL_STEPS } from "./steps";
 import "./templates/tutorial.css";
 import tutorialTemplate from "./templates/tutorial.html";
@@ -147,6 +187,11 @@ interface StoredTutorialState {
   forcedQuitBySpank?: boolean;
 }
 
+/**
+ * Interactive tutorial controller and UI overlay manager.
+ *
+ * @extends CRABS_Base
+ */
 export class Tutorial extends CRABS_Base {
   private static activeInstance: Tutorial | null = null;
   private boundKeyHandler: ((e: KeyboardEvent) => void) | null = null;
@@ -169,17 +214,32 @@ export class Tutorial extends CRABS_Base {
   private lastBacktrackIdx: number = -1;
   private lastPhraseByBank: Record<string, number> = {};
 
+  /**
+   * Creates the Tutorial module instance and restores saved progress.
+   *
+   * @param {ModSDKModAPI} CRABS - The registered CRABS ModSDK API instance.
+   */
   constructor(CRABS: ModSDKModAPI) {
     super(CRABS, "tutorial", locales);
     Tutorial.activeInstance = this;
     this.loadState();
   }
 
-  /** Launches the tutorial overlay from anywhere in CRABS. */
+  /**
+   * Launches the tutorial overlay from anywhere in CRABS.
+   *
+   * @param {boolean} [forceRestart=false] - Whether to restart from step 0.
+   * @returns {void}
+   */
   public static launch(forceRestart: boolean = false): void {
     Tutorial.activeInstance?.startTutorial(forceRestart);
   }
 
+  /**
+   * Loads persisted tutorial state from localStorage, resetting if corrupt.
+   *
+   * @returns {void}
+   */
   private loadState(): void {
     const raw = localStorage.getItem(Tutorial.STORAGE_KEY);
     if (raw) {
@@ -191,10 +251,20 @@ export class Tutorial extends CRABS_Base {
     }
   }
 
+  /**
+   * Persists the current tutorial state to localStorage.
+   *
+   * @returns {void}
+   */
   private saveState(): void {
     localStorage.setItem(Tutorial.STORAGE_KEY, JSON.stringify(this.state));
   }
 
+  /**
+   * Resets tutorial progress back to the initial state and saves it.
+   *
+   * @returns {void}
+   */
   public resetState(): void {
     this.state = {
       stepIndex: 0,
@@ -204,7 +274,12 @@ export class Tutorial extends CRABS_Base {
     this.saveState();
   }
 
-  /** Starts or resumes the tutorial overlay */
+  /**
+   * Starts or resumes the tutorial overlay.
+   *
+   * @param {boolean} [forceRestart=false] - Whether to reset progress to step 0.
+   * @returns {void}
+   */
   public startTutorial(forceRestart: boolean = false): void {
     this.loadState();
     const wasSpankedOut = Boolean(this.state.forcedQuitBySpank);
@@ -240,6 +315,13 @@ export class Tutorial extends CRABS_Base {
     this.render();
   }
 
+  /**
+   * Selects a non-repeating backtrack insert line and pose before returning to a step.
+   *
+   * @param {number} targetStepIndex - Step index to navigate to after the insert.
+   * @param {boolean} [peekGang=false] - Whether Gang should peek around the corner.
+   * @returns {ActiveInsertSlide} The constructed insert slide descriptor.
+   */
   private pickBacktrackSkit(
     targetStepIndex: number,
     peekGang: boolean = false,
@@ -259,6 +341,12 @@ export class Tutorial extends CRABS_Base {
     };
   }
 
+  /**
+   * Renders a specific beat of the Gang dunce-cap skit sequence.
+   *
+   * @param {number} beatIdx - Zero-based index into GANG_DUNCE_BEATS.
+   * @returns {void}
+   */
   private renderGangDunceBeat(beatIdx: number): void {
     const beat = GANG_DUNCE_BEATS[beatIdx];
     if (!beat) return;
@@ -283,12 +371,24 @@ export class Tutorial extends CRABS_Base {
     this.render();
   }
 
+  /**
+   * Starts the Gang dunce-cap skit and stores the step index to return to afterward.
+   *
+   * @param {number} targetStepIndex - Step index to resume once the skit finishes.
+   * @returns {void}
+   */
   private startGangDunceSkit(targetStepIndex: number): void {
     this.gangBeatIndex = 0;
     this.gangReturnStepIndex = targetStepIndex;
     this.renderGangDunceBeat(0);
   }
 
+  /**
+   * Picks a localized skit phrase from a phrase bank without repeating the last pick.
+   *
+   * @param {keyof typeof SKIT_PHRASE_COUNTS} bank - Phrase bank key under skits.*.
+   * @returns {string} The localized phrase string.
+   */
   private pickSkitPhrase(bank: keyof typeof SKIT_PHRASE_COUNTS): string {
     const count = SKIT_PHRASE_COUNTS[bank];
     let idx = Math.floor(Math.random() * count);
@@ -299,6 +399,14 @@ export class Tutorial extends CRABS_Base {
     return this.t(`skits.${bank}.${idx}`);
   }
 
+  /**
+   * Checks whether normalized coordinates fall inside an optional bounding rectangle.
+   *
+   * @param {number} relX - Normalized X coordinate in [0, 1].
+   * @param {number} relY - Normalized Y coordinate in [0, 1].
+   * @param {ZoneRect} [rect] - Normalized bounding box to test against.
+   * @returns {boolean} True if the point is inside the rectangle.
+   */
   private inRect(relX: number, relY: number, rect?: ZoneRect): boolean {
     if (!rect) return false;
     return (
@@ -309,11 +417,23 @@ export class Tutorial extends CRABS_Base {
     );
   }
 
+  /**
+   * Returns the asset pose key currently displayed for Sin.
+   *
+   * @returns {string} The active pose asset key.
+   */
   private getCurrentPoseKey(): string {
     if (this.activeInsert) return this.activeInsert.poseKey;
     return TUTORIAL_STEPS[this.state.stepIndex]?.poseKey || "char_pointing_right";
   }
 
+  /**
+   * Maps a mouse click on the character sprite to a hotzone for the active pose.
+   *
+   * @param {MouseEvent} e - The mouse click event on the character wrapper.
+   * @param {HTMLImageElement} img - The rendered character sprite image element.
+   * @returns {CharacterZone} The detected zone identifier.
+   */
   private detectCharacterZone(
     e: MouseEvent,
     img: HTMLImageElement,
@@ -336,6 +456,12 @@ export class Tutorial extends CRABS_Base {
     return "body";
   }
 
+  /**
+   * Handles clicks on the character sprite, advancing skits or ending terminal slides.
+   *
+   * @param {MouseEvent} e - The mouse click event.
+   * @returns {void}
+   */
   private onCharacterClick(e: MouseEvent): void {
     const img = (e.currentTarget as HTMLElement)?.querySelector("img");
     if (!img) return;
@@ -483,6 +609,12 @@ export class Tutorial extends CRABS_Base {
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
     );
 
+  /**
+   * Substitutes dynamic keybind placeholders and inline asset icons in dialogue HTML.
+   *
+   * @param {string} text - Raw localized dialogue string.
+   * @returns {string} Dialogue string with placeholders expanded.
+   */
   private formatDialogue(text: string): string {
     const drawerBind = getKeybindString(
       "crabs_drawer_toggle",
@@ -503,6 +635,12 @@ export class Tutorial extends CRABS_Base {
       });
   }
 
+  /**
+   * Resolves the appropriate dialogue variant (default, back, or resume) for a step.
+   *
+   * @param {TutorialStep} step - The tutorial step being rendered.
+   * @returns {string} Formatted dialogue HTML for the step.
+   */
   private getStepDialogue(step: TutorialStep): string {
     const base = step.i18nKey;
     let text = "";
@@ -521,6 +659,12 @@ export class Tutorial extends CRABS_Base {
     return this.formatDialogue(text);
   }
 
+  /**
+   * Builds the HTML for the chapter and subsection jump sidebar.
+   *
+   * @param {TutorialStep} currentStep - The currently active tutorial step.
+   * @returns {string} HTML markup for the sidebar buttons.
+   */
   private buildChapterSidebar(currentStep: TutorialStep): string {
     const seenChapters = new Set<string>();
     const seenSections = new Set<string>();
@@ -568,6 +712,12 @@ export class Tutorial extends CRABS_Base {
     return html;
   }
 
+  /**
+   * Builds the HTML for all visual reference props attached to a tutorial step.
+   *
+   * @param {TutorialStep} step - The tutorial step whose props should be rendered.
+   * @returns {string} HTML markup for the prop items.
+   */
   private buildPropsHtml(step: TutorialStep): string {
     if (!Array.isArray(step.props) || step.props.length === 0) {
       return "";
@@ -602,6 +752,11 @@ export class Tutorial extends CRABS_Base {
       .join("");
   }
 
+  /**
+   * Renders or updates the full-screen tutorial overlay for the current step or insert.
+   *
+   * @returns {void}
+   */
   public render(): void {
     let step = TUTORIAL_STEPS[this.state.stepIndex];
 
@@ -740,6 +895,14 @@ export class Tutorial extends CRABS_Base {
     if (prevBtn) prevBtn.disabled = isFirst;
   }
 
+  /**
+   * Injects tutorial DOM markup and binds button and keyboard navigation handlers.
+   *
+   * @param {string} [output] - Rendered HTML string to inject.
+   * @param {string} [elementId] - Target container element ID.
+   * @param {HTMLElement} [root] - Root container element for event delegation.
+   * @returns {void}
+   */
   public override buildui(
     output?: string,
     elementId?: string,
@@ -823,6 +986,11 @@ export class Tutorial extends CRABS_Base {
     window.addEventListener("keydown", this.boundKeyHandler, true);
   }
 
+  /**
+   * Advances the Gang dunce-cap skit to the next beat or resumes the tutorial.
+   *
+   * @returns {void}
+   */
   private advanceGangDunceSkit(): void {
     this.gangBeatIndex++;
     if (this.gangBeatIndex < GANG_DUNCE_BEATS.length) {
@@ -839,6 +1007,11 @@ export class Tutorial extends CRABS_Base {
     this.render();
   }
 
+  /**
+   * Advances to the next tutorial step, insert target, or exits on completion.
+   *
+   * @returns {void}
+   */
   private onNext(): void {
     if (this.skitStage === "angry_exit") {
       this.skitStage = "none";
@@ -882,6 +1055,11 @@ export class Tutorial extends CRABS_Base {
     }
   }
 
+  /**
+   * Navigates back to the previous step, triggering backtrack or dunce skits.
+   *
+   * @returns {void}
+   */
   private onPrev(): void {
     if (this.skitStage === "angry_exit") {
       this.skitStage = "none";
@@ -934,6 +1112,11 @@ export class Tutorial extends CRABS_Base {
     }
   }
 
+  /**
+   * Dismisses the tutorial overlay while preserving progress so it can be resumed.
+   *
+   * @returns {void}
+   */
   private onDismiss(): void {
     this.activeInsert = null;
     this.skitStage = "none";
@@ -943,6 +1126,11 @@ export class Tutorial extends CRABS_Base {
     this.destroy();
   }
 
+  /**
+   * Cleans up global keyboard listeners, removes the overlay DOM, and flushes deferred notifications.
+   *
+   * @returns {void}
+   */
   public destroy(): void {
     if (this.boundKeyHandler) {
       window.removeEventListener("keydown", this.boundKeyHandler, true);

@@ -1,3 +1,13 @@
+/**
+ * CRABS Tutorial Step Definitions
+ *
+ * Ordered sequence of interactive walkthrough slides, chapter/section metadata,
+ * character poses, speech bubble coordinates, and screenshot props.
+ *
+ * @module tutorial/steps
+ */
+
+/** Ordered list of all tutorial slides shown in the guided walkthrough. */
 export const TUTORIAL_STEPS: TutorialStep[] = [
   // ─── CHAPTER 1: WELCOME & HOW TO USE ────────────────────────
   {
