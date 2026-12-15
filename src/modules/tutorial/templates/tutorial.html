@@ -19,12 +19,20 @@
     {{closeIcon}}
   </button>
   <!-- Dynamic Character Sprite -->
-  <div id="CRABS_tut_character" class="CRABS_tut_character" style="top: {{charTop}}%; left: {{charLeft}}%;">
+  <div id="CRABS_tut_character" class="CRABS_tut_character {{charExtraClass}}" style="top: {{charTop}}%; left: {{charLeft}}%;">
     {{characterImage}}
   </div>
+  <!-- Secondary Character Sprite (e.g., Gang) -->
+  <div id="CRABS_tut_character_2" class="CRABS_tut_character CRABS_tut_character_secondary {{char2ExtraClass}}" style="display: {{char2Display}}; top: {{char2Top}}%; left: {{char2Left}}%;">
+    {{character2Image}}
+  </div>
   <!-- Clean Floating Speech Bubble (Text Only) -->
-  <div id="CRABS_tut_bubble" class="CRABS_tut_bubble {{bubbleTailClass}}" style="top: {{bubbleTop}}%; left: {{bubbleLeft}}%; --bubble-max-w: {{bubbleMaxWidth}};">
+  <div id="CRABS_tut_bubble" class="CRABS_tut_bubble {{bubbleTailClass}}" style="display: {{bubbleDisplay}}; top: {{bubbleTop}}%; left: {{bubbleLeft}}%; --bubble-max-w: {{bubbleMaxWidth}};">
     <div class="CRABS_tut_bubble_text">{{dialogueText}}</div>
+  </div>
+  <!-- Secondary Speech Bubble (for Gang) -->
+  <div id="CRABS_tut_bubble_2" class="CRABS_tut_bubble {{bubble2TailClass}}" style="display: {{bubble2Display}}; top: {{bubble2Top}}%; left: {{bubble2Left}}%; --bubble-max-w: {{bubble2MaxWidth}};">
+    <div class="CRABS_tut_bubble_text">{{dialogue2Text}}</div>
   </div>
   <!-- Bottom Navigation HUD -->
   <footer class="CRABS_tut_bottom_bar">

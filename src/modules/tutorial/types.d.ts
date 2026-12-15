@@ -18,6 +18,8 @@ interface TutorialStep {
   bubbleMaxWidth?: number;
   chapterId?: string;
   chapterTitleKey?: string;
+  sectionId?: string;
+  sectionTitleKey?: string;
   props?: TutorialProp[];
   nextStepOverride?: string;
   onStepEnter?: (tutorial: any) => void;

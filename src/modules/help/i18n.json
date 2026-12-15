@@ -37,6 +37,15 @@
             "ru": "Посмотреть журнал изменений",
             "tw": "檢視更新日誌",
             "uk": "Переглянути журнал змін"
+        },
+        "start_tutorial": {
+            "en": "Start Tutorial",
+            "cn": "开始教程",
+            "de": "Tutorial starten",
+            "fr": "Lancer le tutoriel",
+            "ru": "Начать обучение",
+            "tw": "開始教學",
+            "uk": "Почати навчання"
         }
     },
     "controls": {
@@ -1076,6 +1085,26 @@
             "ru": "Н/Д",
             "tw": "不適用",
             "uk": "Н/Д"
+        }
+    },
+    "checklist": {
+        "title": {
+            "en": "CRABS Checklist",
+            "cn": "CRABS 清单",
+            "de": "CRABS-Checkliste",
+            "fr": "Liste CRABS",
+            "ru": "Чек-лист CRABS",
+            "tw": "CRABS 清單",
+            "uk": "Чек-лист CRABS"
+        },
+        "back_to_help": {
+            "en": "Back to Help",
+            "cn": "返回帮助",
+            "de": "Zurück zur Hilfe",
+            "fr": "Retour à l'aide",
+            "ru": "Назад к справке",
+            "tw": "返回幫助",
+            "uk": "Назад до довідки"
         }
     }
 }

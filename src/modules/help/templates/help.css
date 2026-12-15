@@ -274,3 +274,137 @@
   align-items: center;
   gap: 0.6rem;
 }
+
+/* ─────────────────────────────────────────────────────────────
+   Secret CRABS Checklist Dashboard
+   ───────────────────────────────────────────────────────────── */
+.CRABS_help_secret_logo {
+  display: inline-block;
+  cursor: default;
+}
+
+.CRABS_checklist_panel {
+  padding: 0.5rem 0 1.5rem;
+}
+
+.CRABS_checklist_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.4rem;
+  padding-bottom: 0.8rem;
+  border-bottom: 1px solid rgba(255, 170, 0, 0.35);
+}
+
+.CRABS_checklist_actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.CRABS_checklist_code_input {
+  width: 8.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #eee;
+  padding: 0.42rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.CRABS_checklist_code_input:focus {
+  border-color: rgba(255, 170, 0, 0.5);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.CRABS_checklist_title {
+  font-size: 1.6rem;
+  font-weight: bold;
+  color: #ffaa00;
+  letter-spacing: 0.5px;
+}
+
+.CRABS_checklist_back_btn {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #eee;
+  padding: 0.45rem 0.9rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.CRABS_checklist_back_btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.CRABS_checklist_rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.CRABS_checklist_row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.2s ease;
+}
+
+.CRABS_checklist_row.locked {
+  opacity: 0.48;
+  filter: grayscale(100%);
+}
+
+.CRABS_checklist_row.unlocked {
+  background: rgba(255, 170, 0, 0.1);
+  border-color: rgba(255, 170, 0, 0.45);
+}
+
+.CRABS_checklist_icon {
+  width: 64px;
+  height: 64px;
+  min-width: 64px;
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.45);
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.CRABS_checklist_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.CRABS_checklist_row.unlocked .CRABS_checklist_icon {
+  border-color: #ffaa00;
+  box-shadow: 0 0 14px rgba(255, 170, 0, 0.3);
+}
+
+.CRABS_checklist_info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.CRABS_checklist_name {
+  font-size: 1.15rem;
+  font-weight: bold;
+  color: #fff;
+}
+
+.CRABS_checklist_desc {
+  font-size: 0.98rem;
+  color: #cbd5e1;
+}

@@ -1042,5 +1042,134 @@
                 "uk": "Кляп 4"
             }
         }
+    },
+    "checklist": {
+        "dashboard_title": {
+            "en": "CRABS Checklist",
+            "cn": "CRABS 清单",
+            "de": "CRABS-Checkliste",
+            "fr": "Liste CRABS",
+            "ru": "Чек-лист CRABS",
+            "tw": "CRABS 清單",
+            "uk": "Чек-лист CRABS"
+        },
+        "toast_title": {
+            "en": "CRABS Checklist: {title}",
+            "cn": "CRABS 清单：{title}",
+            "de": "CRABS-Checkliste: {title}",
+            "fr": "Liste CRABS : {title}",
+            "ru": "Чек-лист CRABS: {title}",
+            "tw": "CRABS 清單：{title}",
+            "uk": "Чек-лист CRABS: {title}"
+        },
+        "locked": {
+            "en": "Locked",
+            "cn": "未解锁",
+            "de": "Gesperrt",
+            "fr": "Verrouillé",
+            "ru": "Закрыто",
+            "tw": "未解鎖",
+            "uk": "Закрито"
+        },
+        "rave": {
+            "title": {
+                "en": "Rave with the best of them!",
+                "cn": "与最棒的伙伴一起狂欢！",
+                "de": "Rave mit den Besten!",
+                "fr": "Faites la fête avec les meilleurs !",
+                "ru": "Рейв с лучшими из лучших!",
+                "tw": "與最棒的夥伴一起狂歡！",
+                "uk": "Рейв із найкращими!"
+            },
+            "desc": {
+                "en": "You raved with the Crabs! Party on!",
+                "cn": "你和螃蟹们一起狂欢了！继续派对吧！",
+                "de": "Du hast mit den Krabben geravt! Feier weiter!",
+                "fr": "Vous avez fait la rave avec les crabes ! Continuez la fête !",
+                "ru": "Вы оторвались на рейве с крабами! Продолжайте вечеринку!",
+                "tw": "你和螃蟹們一起狂歡了！繼續派對吧！",
+                "uk": "Ви відірвалися на рейві з крабами! Продовжуйте вечірку!"
+            }
+        },
+        "flunk_out": {
+            "title": {
+                "en": "Flunk out!",
+                "cn": "不及格！",
+                "de": "Durchgefallen!",
+                "fr": "Recalé !",
+                "ru": "Отчислен!",
+                "tw": "不及格！",
+                "uk": "Відраховано!"
+            },
+            "desc": {
+                "en": "You spanked your teacher so you got an F!",
+                "cn": "你打了老师屁股，所以拿了个 F！",
+                "de": "Du hast deine Lehrerin versohlt und deshalb eine 6 bekommen!",
+                "fr": "Vous avez fessé votre prof, alors vous avez eu un F !",
+                "ru": "Вы отшлёпали учительницу и получили двойку!",
+                "tw": "你打了老師屁股，所以拿了個 F！",
+                "uk": "Ви відшльопали вчительку й отримали двійку!"
+            }
+        },
+        "dunce": {
+            "title": {
+                "en": "Dunce!",
+                "cn": "笨蛋帽！",
+                "de": "Dummkopf!",
+                "fr": "Bonnet d'âne !",
+                "ru": "Колпак дурака!",
+                "tw": "笨蛋帽！",
+                "uk": "Ковпак дурня!"
+            },
+            "desc": {
+                "en": "You earned a dunce cap, good going genius!",
+                "cn": "你赢得了一顶笨蛋帽，干得漂亮，天才！",
+                "de": "Du hast dir eine Narrenkappe verdient, gut gemacht, Genie!",
+                "fr": "Vous avez gagné un bonnet d'âne, bien joué génie !",
+                "ru": "Вы заработали колпак дурака, так держать, гений!",
+                "tw": "你贏得了一頂笨蛋帽，幹得漂亮，天才！",
+                "uk": "Ви заробили ковпак дурня, так тримати, генію!"
+            }
+        },
+        "pinched": {
+            "title": {
+                "en": "Get Pinched!",
+                "cn": "被夹啦！",
+                "de": "Gekniffen!",
+                "fr": "Pincé !",
+                "ru": "Ущипнули!",
+                "tw": "被夾啦！",
+                "uk": "Вщипнули!"
+            },
+            "desc": {
+                "en": "You got pinched, OUCH!",
+                "cn": "你被夹了一下，好痛！",
+                "de": "Du wurdest gekniffen, AUA!",
+                "fr": "Vous vous êtes fait pincer, AÏE !",
+                "ru": "Вас ущипнули, ОЙ!",
+                "tw": "你被夾了一下，好痛！",
+                "uk": "Вас вщипнули, ОЙ!"
+            }
+        },
+        "cheater": {
+            "title": {
+                "en": "Cheater Cheater Pumpkin Eater!",
+                "cn": "作弊鬼吃南瓜！",
+                "de": "Schummler, Schummler, Kürbisesser!",
+                "fr": "Tricheuse, tricheuse, mangeuse de citrouille !",
+                "ru": "Читер-читер, тыквоед!",
+                "tw": "作弊鬼吃南瓜！",
+                "uk": "Чітер-чітер, гарбузоїд!"
+            },
+            "desc": {
+                "en": "You were a smarty pants and looked at my source code! Wear those pants with pride!",
+                "cn": "你真是个小机灵鬼，竟然去翻了我的源代码！自豪地穿上这条裤子吧！",
+                "de": "Du warst ein Schlauberger und hast in meinen Quellcode geschaut! Trag diese Hose mit Stolz!",
+                "fr": "Vous avez fait la maligne et fouillé dans mon code source ! Portez ce pantalon avec fierté !",
+                "ru": "Вот вы и умница, заглянули в мой исходный код! Носите эти штаны с гордостью!",
+                "tw": "你真是個小機靈鬼，竟然去翻了我的原始碼！自豪地穿上這條褲子吧！",
+                "uk": "От ви й розумничка, зазирнули в мій вихідний код! Носіть ці штани з гордістю!"
+            }
+        }
     }
 }
