@@ -133,7 +133,7 @@ export class Orchestrator extends CRABS_Base {
   }
 
   private checkMapLocationBlockNotice(isMapView?: boolean): void {
-    const globalWin = window as any;
+    const globalWin = window;
     const onMap =
       isMapView ??
       (typeof globalWin.ChatRoomMapViewIsActive === "function"
@@ -190,7 +190,7 @@ export class Orchestrator extends CRABS_Base {
     memberNumber: number | null;
     rawText: string | null;
   }): void {
-    const globalWin = window as any;
+    const globalWin = window;
     const targetChar = globalWin.InformationSheetSelection;
     const mode =
       globalWin.OnlineProfile?.mode ?? globalWin.OnlineProfileMode ?? "description";
@@ -294,7 +294,7 @@ export class Orchestrator extends CRABS_Base {
    * @private
    */
   private positionProfileNormalizeButton(): void {
-    const globalWin = window as any;
+    const globalWin = window;
     const btn = document.getElementById(PROFILE_NORMALIZE_BTN_ID);
     if (!btn) return;
     if (typeof globalWin.ElementPositionFixed === "function") {
@@ -331,7 +331,7 @@ export class Orchestrator extends CRABS_Base {
     memberNumber: number | null;
     rawText: string | null;
   }): void {
-    const globalWin = window as any;
+    const globalWin = window;
     if (!document.body) return;
 
     document.getElementById(PROFILE_NORMALIZE_BTN_ID)?.remove();
@@ -423,7 +423,7 @@ export class Orchestrator extends CRABS_Base {
       };
 
     // --- SafeHook for ChatRoomExit ---
-    const globalWin = window as any;
+    const globalWin = window;
     if (typeof globalWin.ChatRoomExit !== "function") {
       globalWin.ChatRoomExit = function () {};
     }
@@ -442,7 +442,7 @@ export class Orchestrator extends CRABS_Base {
     this.safeHook(
       "ChatRoomRun",
       -10000,
-      (args: any[], next: (args: any[]) => any) => {
+      (args, next) => {
         try {
           if (typeof ChatRoomData !== "undefined" && ChatRoomData) {
             if (!ChatRoomData.Custom) {
@@ -477,7 +477,7 @@ export class Orchestrator extends CRABS_Base {
     this.safeHook(
       "TranslationLoad",
       10,
-      (args: any, next: (args: any[]) => any) => {
+      (args, next) => {
         return next(args);
       },
     );
@@ -485,7 +485,7 @@ export class Orchestrator extends CRABS_Base {
     this.safeHook("ChatRoomSync", 10, (args, next) => {
       const result = next(args);
 
-      const globalWin = window as any;
+      const globalWin = window;
       let isMapView = false;
       if (typeof globalWin.ChatRoomIsViewActive === "function") {
         isMapView = globalWin.ChatRoomIsViewActive("Map");
@@ -509,7 +509,7 @@ export class Orchestrator extends CRABS_Base {
 
       if (inChatRoom) {
         const currentID = ChatRoomData.ID ?? ChatRoomData.Name;
-        const globalWin = window as any;
+        const globalWin = window;
 
         // Reliably determine if the map is the active view object via BC's native data structures
         let isMapView = false;
@@ -544,7 +544,7 @@ export class Orchestrator extends CRABS_Base {
         }
 
         // Returned from Wardrobe/Profile checks
-        const isFocused = (window as any).CurrentCharacter !== null;
+        const isFocused = window.CurrentCharacter !== null;
         const drawerElement = document.getElementById("crabs-drawer");
 
         if (

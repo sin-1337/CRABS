@@ -38,7 +38,7 @@
         "@types/node": "^26.5.1",
         "@typescript-eslint/eslint-plugin": "^8.68.0",
         "@typescript-eslint/parser": "^8.68.0",
-        "bc-stubs": "^131.0.0",
+        "bc-stubs": "^134.0.0",
         "eslint": "^10.9.1",
         "globals": "^17.11.0",
         "happy-dom": "^21.0.4",

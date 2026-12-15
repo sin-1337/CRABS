@@ -121,7 +121,7 @@ export class Settings extends CRABS_Base {
     Settings.instance = this;
 
     this.data = this.loadLocal();
-    (window as any).CRABS_Settings = this.data;
+    window.CRABS_Settings = this.data;
     setLanguageOverride(this.data.languageOverride);
 
     this.syncFromServer();
@@ -130,7 +130,7 @@ export class Settings extends CRABS_Base {
       const result = next(args);
       try {
         this.data = this.loadLocal();
-        (window as any).CRABS_Settings = this.data;
+        window.CRABS_Settings = this.data;
         setLanguageOverride(this.data.languageOverride);
         this.syncFromServer();
       } catch (err) {
@@ -308,7 +308,7 @@ export class Settings extends CRABS_Base {
    * @returns Scoped localStorage key.
    */
   private getStorageKey(): string {
-    const memberNumber = (window as any).Player?.MemberNumber;
+    const memberNumber = window.Player?.MemberNumber;
     return memberNumber
       ? `${this.STORAGE_KEY}_${memberNumber}`
       : this.STORAGE_KEY;
@@ -376,7 +376,7 @@ export class Settings extends CRABS_Base {
     if (this.data.localOnlyMode) return;
 
     try {
-      const globalWindow = window as any;
+      const globalWindow = window;
       const player = globalWindow.Player;
 
       if (
@@ -405,7 +405,7 @@ export class Settings extends CRABS_Base {
           mergedData.localOnlyMode = this.data.localOnlyMode;
 
           this.data = this.sanitizeData(mergedData);
-          (window as any).CRABS_Settings = this.data;
+          window.CRABS_Settings = this.data;
           setLanguageOverride(this.data.languageOverride);
 
           localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
@@ -456,7 +456,7 @@ export class Settings extends CRABS_Base {
   public save(): void {
     try {
       this.data.lastSaved = Date.now();
-      (window as any).CRABS_Settings = this.data;
+      window.CRABS_Settings = this.data;
       localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
 
       if (this.data.localOnlyMode) return;
@@ -521,7 +521,7 @@ export class Settings extends CRABS_Base {
         }
       }
 
-      const globalWindow = window as any;
+      const globalWindow = window;
       const player = globalWindow.Player;
 
       if (player) {
@@ -563,7 +563,7 @@ export class Settings extends CRABS_Base {
    * @private
    */
   private deleteServerData(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     try {
       const player = globalWindow.Player;
@@ -665,7 +665,7 @@ export class Settings extends CRABS_Base {
    * @private
    */
   private importConfig(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     try {
       const text = globalWindow.prompt(
@@ -714,7 +714,7 @@ export class Settings extends CRABS_Base {
    * @returns True if restrained.
    */
   private isRestricted(): boolean {
-    return Boolean((window as any).Player?.IsRestrained?.());
+    return Boolean(window.Player?.IsRestrained?.());
   }
 
   /**
@@ -885,7 +885,7 @@ export class Settings extends CRABS_Base {
 
     const getBindString = (bindId: string) => {
       try {
-        const globalWindow = window as any;
+        const globalWindow = window;
         const bind = globalWindow.KeyManager?.getKeybinding?.(bindId);
 
         if (!bind || !bind.keyCombo) return this.t("settings.general.unbound");
@@ -893,7 +893,7 @@ export class Settings extends CRABS_Base {
         const mods = Array.from(bind.keyCombo.modifiers || []).join("+");
         let keyText = "";
 
-        if (bind.keyCombo.key) {
+        if ("key" in bind.keyCombo && bind.keyCombo.key) {
           keyText =
             globalWindow.KeybindingManager?.ASCIIKeyboardMap?.[
               bind.keyCombo.key
@@ -903,7 +903,7 @@ export class Settings extends CRABS_Base {
               .replace("Key", "")
               .replace("Digit", "");
           }
-        } else if (bind.keyCombo.char) {
+        } else if ("char" in bind.keyCombo && bind.keyCombo.char) {
           keyText = bind.keyCombo.char.toUpperCase();
         }
 
@@ -1157,7 +1157,7 @@ export class Settings extends CRABS_Base {
       "settings.maps.superzoom_hint",
       0,
       () => {
-        const perceptionValue = (window as any)
+        const perceptionValue = window
           .ChatRoomMapViewPerceptionRangeMax;
         return (
           perceptionValue !== undefined &&
@@ -1357,7 +1357,7 @@ export class Settings extends CRABS_Base {
     const target = event.target as HTMLElement;
     if (!target || target.id !== "MainCanvas") return;
 
-    const globalWindow = window as any;
+    const globalWindow = window;
     if (
       globalWindow.MouseX >= 500 &&
       globalWindow.MouseX <= 1780 &&
@@ -1383,7 +1383,7 @@ export class Settings extends CRABS_Base {
    * @returns True if in a chat room.
    */
   private canReturnToChat(): boolean {
-    const globalWindow = window as any;
+    const globalWindow = window;
     return Boolean(
       (typeof globalWindow.ServerPlayerIsInChatRoom === "function" &&
         globalWindow.ServerPlayerIsInChatRoom()) ||
@@ -1401,7 +1401,7 @@ export class Settings extends CRABS_Base {
       document.getElementById("MainCanvas") as HTMLCanvasElement
     )?.getContext("2d");
     if (!canvasContext) return;
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     canvasContext.save();
     try {
@@ -1454,7 +1454,7 @@ export class Settings extends CRABS_Base {
       return;
     }
 
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     try {
       if (this.showResetConfirm) {
@@ -1517,7 +1517,7 @@ export class Settings extends CRABS_Base {
    */
   public syncGameState(): void {
     try {
-      const globalWindow = window as any;
+      const globalWindow = window;
       const perceptionValue = globalWindow.ChatRoomMapViewPerceptionRangeMax;
       if (
         perceptionValue !== undefined &&
@@ -1545,7 +1545,7 @@ export class Settings extends CRABS_Base {
     onClick: () => void,
     disabled: boolean = false,
   ): HTMLButtonElement {
-    const globalWindow = window as any;
+    const globalWindow = window;
     if (typeof globalWindow.ElementButton?.Create === "function") {
       return globalWindow.ElementButton.Create(id, onClick, {
         image,
@@ -1586,7 +1586,7 @@ export class Settings extends CRABS_Base {
    * @private
    */
   private positionHeaderMenu(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const menu = document.getElementById("CRABS_Settings_Menu");
     if (!menu) return;
     if (typeof globalWindow.ElementPositionFixed === "function") {
@@ -1602,7 +1602,7 @@ export class Settings extends CRABS_Base {
    * @private
    */
   private mountHeaderButtons(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     if (!document.body) return;
 
     this.unmountHeaderButtons();
@@ -1713,7 +1713,7 @@ export class Settings extends CRABS_Base {
    * @private
    */
   private cleanupSettingsScreen(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     this.isMenuOpen = false;
     this.showResetConfirm = false;
     this.layout.updateDOM(false);
@@ -1734,7 +1734,7 @@ export class Settings extends CRABS_Base {
    * @private
    */
   private registerExtension(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     CRABS_Base.subscreenDef = {
       Identifier: "CRABS",
@@ -1786,7 +1786,7 @@ export class Settings extends CRABS_Base {
    * to the native Bondage Club Keybindings preference menu.
    */
   public openNativeKeybindings(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     try {
       this.isMenuOpen = false;
@@ -1807,7 +1807,7 @@ export class Settings extends CRABS_Base {
       if (typeof globalWindow.PreferenceOpenSubscreen === "function") {
         globalWindow.PreferenceOpenSubscreen("Keybindings");
       } else {
-        globalWindow.PreferenceSubscreen = "Keybindings";
+        globalWindow.PreferenceSubscreen = "Keybindings" as any;
         if (
           typeof globalWindow.PreferenceSubscreenKeybindingsLoad === "function"
         ) {

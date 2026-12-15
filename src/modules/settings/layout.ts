@@ -303,7 +303,7 @@ export class LayoutEngine {
     context: CanvasRenderingContext2D,
     isModalOpen: boolean = false,
   ): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     this.currentTooltip = "";
 
     const visible = this.getVisibleWidgets();
@@ -432,7 +432,7 @@ export class LayoutEngine {
    * @returns True if a tab, scrollbar, or widget consumed the click.
    */
   public click(mouseX: number, mouseY: number): boolean {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     let tabX = 500;
     for (const tab of this.TABS) {

@@ -88,7 +88,7 @@ export class Performance extends CRABS_Base {
    * @private
    */
   private initVFXRegistry(): void {
-    const g = window as any;
+    const g = window;
     if (g.DrawSkipVFX) {
       g.DrawSkipVFX.register((_module: string, _screen: string) => {
         return CRABS_Base.currentPerformanceLevel !== PerformanceLevel.NORMAL;
@@ -103,7 +103,7 @@ export class Performance extends CRABS_Base {
    * @returns Configured target FPS, defaulting to 60.
    */
   private getTargetFps(): number {
-    const nativeMax = (window as any).Player?.GraphicsSettings?.MaxFPS;
+    const nativeMax = window.Player?.GraphicsSettings?.MaxFPS;
     return nativeMax && nativeMax > 0 ? nativeMax : 60;
   }
 
@@ -283,7 +283,7 @@ export class Performance extends CRABS_Base {
    * @private
    */
   private restoreOriginalRefreshRates(): void {
-    const g = window as any;
+    const g = window;
     const animStorage = g.AnimationPersistentStorage;
     const animTypes = g.AnimationDataTypes;
 
@@ -309,7 +309,7 @@ export class Performance extends CRABS_Base {
    * @param level - Active performance tier governing the throttle cap.
    */
   private applyBaseGameOptimizations(level: PerformanceLevel): void {
-    const g = window as any;
+    const g = window;
     const animStorage = g.AnimationPersistentStorage;
     const animTypes = g.AnimationDataTypes;
 
@@ -360,7 +360,7 @@ export class Performance extends CRABS_Base {
    * lingering backing canvas dimensions to force VRAM reclamation.
    */
   public pruneBaseGameCaches(): void {
-    const g = window as any;
+    const g = window;
     try {
       if (typeof g.GLDrawClearCache === "function") {
         g.GLDrawClearCache();
@@ -421,7 +421,7 @@ export class Performance extends CRABS_Base {
    * @returns Key-value dictionary of memory indicators and heap statistics.
    */
   public inspectBaseGameMemory(): Record<string, number | string> {
-    const g = window as any;
+    const g = window;
     const stats: Record<string, number | string> = {};
 
     // 1. Caches & Storage counts

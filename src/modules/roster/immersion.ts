@@ -6,7 +6,7 @@ import { Settings } from "../settings/settings";
  * @returns {boolean} True if eyes are closed, false otherwise.
  */
 export function isEyesClosed(): boolean {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const playerWindow = globalWindow.Player;
   if (!playerWindow) return false;
 
@@ -50,19 +50,19 @@ export function getBlindnessLevel(): number {
     }
   }
 
-  const globalWindow = window as any;
+  const globalWindow = window;
   const playerWindow = globalWindow.Player;
   if (!playerWindow) return 0;
 
   const hasEffect = (effect: string): boolean => {
     if (typeof playerWindow.HasEffect === "function") {
-      return playerWindow.HasEffect(effect);
+      return playerWindow.HasEffect(effect as any);
     }
     if (typeof globalWindow.CharacterHasEffect === "function") {
       return globalWindow.CharacterHasEffect(playerWindow, effect);
     }
     if (Array.isArray(playerWindow.Effect)) {
-      return playerWindow.Effect.includes(effect);
+      return playerWindow.Effect.includes(effect as any);
     }
     return false;
   };

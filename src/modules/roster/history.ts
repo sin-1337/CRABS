@@ -118,7 +118,7 @@ export function loadHistory(): HistoryRecord[] {
  * Creates a lightweight character stub
  */
 function createHistorySortProxy(rec: HistoryRecord): any {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const player = globalWindow.Player;
   const mNum = rec.MemberNumber;
 
@@ -172,7 +172,7 @@ function persistHistory(): void {
  * @returns {string} Compiled HTML string representing the relationship icons.
  */
 function generateHistoryPlayerIcons(memberNumber: number): string {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const player = globalWindow.Player;
 
   // Fully-stubbed proxy matching Character helper contract
@@ -240,7 +240,7 @@ function generateHistoryPlayerIcons(memberNumber: number): string {
 export function recordHistoryCharacter(character: any): void {
   if (!character || !character.MemberNumber) return;
 
-  const globalWindow = window as any;
+  const globalWindow = window;
   if (
     globalWindow.Player &&
     character.MemberNumber === globalWindow.Player.MemberNumber
@@ -292,7 +292,7 @@ export function removeRejoinedCharacter(memberNumber: number): void {
  * @returns {void}
  */
 export function openWCEProfile(memberInput: number | string): void {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const memberNumber = Number(memberInput);
 
   if (isNaN(memberNumber)) {
@@ -406,7 +406,7 @@ export function openWCEProfile(memberInput: number | string): void {
  * @returns {void}
  */
 export function sendFriendBeep(memberNumber: number): void {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const friendList: number[] = globalWindow.Player?.FriendList || [];
 
   if (!friendList.includes(memberNumber)) {

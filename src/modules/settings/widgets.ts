@@ -136,7 +136,7 @@ export class CheckboxWidget extends UIWidget {
     bounds: Bounds,
     setTooltip: (hint: string) => void,
   ): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const locked = this.getIsDisabled();
 
     globalWindow.DrawCheckbox(
@@ -232,7 +232,7 @@ export class SelectWidget extends UIWidget {
     bounds: Bounds,
     setTooltip: (hint: string) => void,
   ): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const locked = this.getIsDisabled();
 
     ctx.textAlign = "left";
@@ -257,7 +257,7 @@ export class SelectWidget extends UIWidget {
    * @param isVisible - True if the host tab and settings dialog are actively shown.
    */
   updateDOM(bounds: Bounds, isVisible: boolean): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const locked = this.getIsDisabled();
     let el = document.getElementById(this.domID) as HTMLSelectElement | null;
 
@@ -393,7 +393,7 @@ export class InputWidget extends UIWidget {
     bounds: Bounds,
     setTooltip: (hint: string) => void,
   ): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const locked = this.getIsDisabled();
 
     ctx.textAlign = "left";
@@ -417,7 +417,7 @@ export class InputWidget extends UIWidget {
    * @param isVisible - True if the host tab and settings dialog are actively shown.
    */
   updateDOM(bounds: Bounds, isVisible: boolean): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const locked = this.getIsDisabled();
     let el = document.getElementById(this.domID) as HTMLInputElement | null;
 
@@ -508,7 +508,7 @@ export class ButtonWidget extends UIWidget {
     bounds: Bounds,
     setTooltip: (hint: string) => void,
   ): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const disabled = this.getIsDisabled();
 
     ctx.textAlign = "center";
@@ -587,7 +587,7 @@ export class TextLabelWidget extends UIWidget {
     bounds: Bounds,
     setTooltip: (hint: string) => void,
   ): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const disabled = this.getIsDisabled();
     const textToDraw =
       typeof this.textContent === "function"
@@ -662,7 +662,7 @@ export class TextAreaWidget extends UIWidget {
     bounds: Bounds,
     setTooltip: (hint: string) => void,
   ): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const locked = this.getIsDisabled();
 
     ctx.textAlign = "left";
@@ -685,7 +685,7 @@ export class TextAreaWidget extends UIWidget {
    * @param isVisible - True if the host tab and settings dialog are actively shown.
    */
   updateDOM(bounds: Bounds, isVisible: boolean): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const locked = this.getIsDisabled();
     let el = document.getElementById(this.domID) as HTMLTextAreaElement | null;
 

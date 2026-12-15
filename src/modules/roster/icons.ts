@@ -10,7 +10,7 @@ import { CrossMod } from "../crossmod/crossmod";
  */
 export function setStatusIcons(character: any): string {
   const prefixes = ["Blind", "Gag", "Deaf"];
-  const getEffects = (window as any).CharacterGetEffects;
+  const getEffects = window.CharacterGetEffects;
   const effects =
     typeof getEffects === "function" ? getEffects(character) || [] : [];
 
@@ -117,7 +117,7 @@ export function setStatusIcons(character: any): string {
  */
 export function setbadge(character: any): string {
   const memberNum = character.MemberNumber ?? -1;
-  const chatRoomData = (window as any).ChatRoomData;
+  const chatRoomData = window.ChatRoomData;
   let badge = Assets.printimage({
     key: "player",
     tooltip_override: translate("roster.badges.player"),
@@ -163,7 +163,7 @@ export function setIcons(character: any): string {
 
   let playerIcons = "";
   const memberNum = character.MemberNumber ?? -1;
-  const playerWindow = (window as any).Player;
+  const playerWindow = window.Player;
 
   const isTrial =
     character.Ownership?.MemberNumber === playerWindow?.MemberNumber &&

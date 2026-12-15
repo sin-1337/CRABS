@@ -179,7 +179,7 @@ export class MusicPlayer extends CRABS_Base {
       return result;
     });
 
-    const globalWin = window as any;
+    const globalWin = window;
     if (typeof globalWin.ChatRoomLeave === "function") {
       this.safeHook("ChatRoomLeave", 10, (args, next) => {
         const result = next(args);
@@ -281,7 +281,7 @@ export class MusicPlayer extends CRABS_Base {
    * @returns {string} Active audio URL or empty string.
    */
   private getActiveRoomMusicUrl(): string {
-    const globalWin = window as any;
+    const globalWin = window;
     const roomUrl =
       typeof globalWin.ChatRoomData?.Custom?.MusicURL === "string"
         ? globalWin.ChatRoomData.Custom.MusicURL.trim()
@@ -387,7 +387,7 @@ export class MusicPlayer extends CRABS_Base {
 
     const derivedLyricsUrl = deriveSongBirdLyricsUrl(url);
     const fallback = parseMetadataFromUrl(url);
-    const audio = (window as any).AudioBackgroundMusic as
+    const audio = window.AudioBackgroundMusic as
       | HTMLAudioElement
       | undefined;
     const durationSec =
@@ -699,7 +699,7 @@ export class MusicPlayer extends CRABS_Base {
    * @returns {number} Clamped volume between 0 and 1.
    */
   private getMusicVolume(): number {
-    const globalWin = window as any;
+    const globalWin = window;
     const raw =
       globalWin.Player?.AudioSettings?.MusicVolume ??
       globalWin.AudioBackgroundMusic?.volume ??
@@ -720,7 +720,7 @@ export class MusicPlayer extends CRABS_Base {
       this.lastNonZeroVolume = clamped;
     }
 
-    const globalWin = window as any;
+    const globalWin = window;
     if (globalWin.Player?.AudioSettings) {
       globalWin.Player.AudioSettings.MusicVolume = clamped;
     }
@@ -761,7 +761,7 @@ export class MusicPlayer extends CRABS_Base {
       return `<div class="CRABS_music_view"><div class="CRABS_music_lyrics_empty">${escapeHtml(this.t("music.no_music"))}</div></div>`;
     }
 
-    const audio = (window as any).AudioBackgroundMusic as
+    const audio = window.AudioBackgroundMusic as
       | HTMLAudioElement
       | undefined;
     const currentSec =
@@ -932,7 +932,7 @@ export class MusicPlayer extends CRABS_Base {
    * @param {HTMLElement} root - Drawer root element.
    */
   private updatePlaybackTick(root: HTMLElement): void {
-    const audio = (window as any).AudioBackgroundMusic as
+    const audio = window.AudioBackgroundMusic as
       | HTMLAudioElement
       | undefined;
     const track = this.currentTrack;

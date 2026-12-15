@@ -33,6 +33,17 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     bubbleMaxWidth: 400,
   },
   {
+    id: "tutorial_reopen",
+    chapterId: "basics",
+    chapterTitleKey: "chapters.basics",
+    poseKey: "char_idea",
+    i18nKey: "steps.tutorial_reopen",
+    characterPos: { top: 62, left: 50 },
+    bubblePos: { top: 28, left: 50 },
+    bubbleTail: "tail-bottom",
+    bubbleMaxWidth: 390,
+  },
+  {
     id: "tutorial_guide_close",
     chapterId: "basics",
     chapterTitleKey: "chapters.basics",

@@ -209,7 +209,7 @@ describe("MusicPlayer Module Integration", () => {
 
   it("toggles Drawer music button visibility based on active room music", () => {
     const win = window as any;
-    const player = new MusicPlayer(mockSdk.api);
+    const player = new MusicPlayer(mockSdk);
     expect(player.getCurrentTrack()).toBeNull();
 
     win.ChatRoomData.Custom.MusicURL = "https://example.com/Artist%20-%20Track.mp3";
@@ -228,7 +228,7 @@ describe("MusicPlayer Module Integration", () => {
   });
 
   it("replaces SongBird chat announcement with a clickable prompt card opening the music tab", () => {
-    const player = new MusicPlayer(mockSdk.api);
+    const player = new MusicPlayer(mockSdk);
     const chatLog = document.getElementById("TextAreaChatLog")!;
     const msgEl = document.createElement("div");
     msgEl.className = "ChatMessage";
@@ -271,7 +271,7 @@ describe("MusicPlayer Module Integration", () => {
 
     const win = window as any;
     win.ChatRoomData.Custom.MusicURL = "https://r2.example.com/sb/abcdef123456.mp3";
-    const player = new MusicPlayer(mockSdk.api);
+    const player = new MusicPlayer(mockSdk);
     await new Promise((r) => setTimeout(r, 20));
 
     const track = player.getCurrentTrack();
@@ -283,7 +283,7 @@ describe("MusicPlayer Module Integration", () => {
   it("updates active track lyrics live when songbird:lyrics-updated event fires", () => {
     const win = window as any;
     win.ChatRoomData.Custom.MusicURL = "https://r2.example.com/sb/abcdef123456.mp3";
-    const player = new MusicPlayer(mockSdk.api);
+    const player = new MusicPlayer(mockSdk);
     vi.mocked(Drawer.isShowingMusic).mockReturnValue(true);
 
     window.dispatchEvent(
@@ -308,7 +308,7 @@ describe("MusicPlayer Module Integration", () => {
   it("updates active track metadata and artwork live when songbird:metadata-updated fires", () => {
     const win = window as any;
     win.ChatRoomData.Custom.MusicURL = "https://r2.example.com/sb/abcdef123456.mp3";
-    const player = new MusicPlayer(mockSdk.api);
+    const player = new MusicPlayer(mockSdk);
     vi.mocked(Drawer.isShowingMusic).mockReturnValue(true);
 
     window.dispatchEvent(

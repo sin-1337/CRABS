@@ -145,7 +145,7 @@ export class CLI extends CRABS_Base {
         CRABS_Base.currentPerformanceLevel
       ];
       const actualFps = Math.round(
-        1000 / ((window as any).TimerRunInterval || 16.67),
+        1000 / (window.TimerRunInterval || 16.67),
       );
       ChatRoomSendLocal(
         this.t("perf_status", { level: levelName, fps: actualFps }),
@@ -185,8 +185,8 @@ export class CLI extends CRABS_Base {
    */
   private commandRedirect(command: string, commandArguments: string): void {
     for (const [_unused, cmd] of Commands.entries()) {
-      if (cmd.Tag === command) {
-        cmd.Action(commandArguments, command);
+      if (cmd.Tag === command && typeof cmd.Action === "function") {
+        cmd.Action(commandArguments, command, commandArguments.split(/\s+/));
         break;
       }
     }
@@ -326,7 +326,7 @@ export class CLI extends CRABS_Base {
             ];
             const partKey =
               bodyPartKeys[Math.floor(Math.random() * bodyPartKeys.length)];
-            const globalWin = window as any;
+            const globalWin = window;
             const player = globalWin.Player;
             const playerName =
               player?.Nickname || player?.Name || "Someone";
@@ -353,7 +353,7 @@ export class CLI extends CRABS_Base {
             if (typeof globalWin.CharacterSetFacialExpression === "function" && player) {
               globalWin.CharacterSetFacialExpression(player, "Eyes", "Closed", 4);
               globalWin.CharacterSetFacialExpression(player, "Eyebrows", "Soft", 4);
-              globalWin.CharacterSetFacialExpression(player, "Mouth", "Grimace", 4);
+              globalWin.CharacterSetFacialExpression(player, "Mouth", "Grimace" as any, 4);
               globalWin.CharacterSetFacialExpression(player, "Blush", "Low", 4);
               if (typeof globalWin.ChatRoomCharacterUpdate === "function" && globalWin.ChatRoomData) {
                 globalWin.ChatRoomCharacterUpdate(player);
@@ -402,7 +402,7 @@ export class CLI extends CRABS_Base {
             .split(/\s+/)
             .filter(Boolean);
           if (splitArgs.length === 0) {
-            (window as any).ChatRoomSendLocal?.(this.t("dropkeys_missing_arg"));
+            window.ChatRoomSendLocal?.(this.t("dropkeys_missing_arg"));
             return;
           }
 
@@ -415,7 +415,7 @@ export class CLI extends CRABS_Base {
             ) {
               this.dropMapKey(arg);
             } else {
-              (window as any).ChatRoomSendLocal?.(
+              window.ChatRoomSendLocal?.(
                 this.t("dropkeys_invalid_arg", { arg }),
               );
             }

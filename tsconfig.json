@@ -9,7 +9,7 @@
 		"module": "ESNext", // Rollup works best with ES Modules
 		"resolveJsonModule": true, // json importing
 		"moduleResolution": "bundler",
-		"rootDir": "./src",
+		"rootDir": ".",
 		"outDir": "../Live/CRABS/Alpha", // Output directory
 		"esModuleInterop": true, // Allows importing non-ES6 modules (like CommonJS)
 		"skipLibCheck": true, // Skip type checking of declaration files
@@ -34,9 +34,10 @@
 		}
 	},
 	"include": [
-		"src/**/*"
-	], //Include your source TypeScript files/Include your source TypeScript files
+		"src/**/*",
+		"node_modules/bc-stubs/bc/**/*.d.ts"
+	],
 	"exclude": [
-		"node_modules",
+		"**/NativeDeclarations/Scripts/reset.d.ts"
 	]
 }
