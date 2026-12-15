@@ -9,26 +9,7 @@ declare global {
   const __VERSION__: string;
   const __BRANCH__: string;
 
-  var ChatRoomCharacter: Character[];
-  var ChatRoomData: ChatRoom | null;
-  var Commands: Array<any>;
   var CurrentOnlinePlayers: number;
-  var CurrentScreen: string;
-  var Player: PlayerCharacter;
-
-  var data: {
-    Content: string;
-    Type: string;
-    Dictionary: {};
-    Target: number;
-    Sender: number;
-  };
-
-  // Window extensions
-  interface Window {
-    CommandSet(payload: string): void;
-    ChatRoomExit(): void;
-  }
 
   type crabs = {
     readonly name: string;
@@ -37,20 +18,24 @@ declare global {
     readonly branch: string;
   };
 
-  type QueueDataPayload = {
-    AllowedInteractions: typeof Player.AllowedInteractions;
-  };
-
-  const ServerAccountUpdate: {
-    QueueData(data: QueueDataPayload): void;
-  };
-
   function addChatMessage(msg: string): void;
-  function ChatRoomExit(): void;
-  function ChatRoomSendLocalChatRoomSendLocal(
-    Content: string,
-    Timeout?: number,
-  ): void;
+
+  var CRABS_Settings: {
+    localOnlyMode: boolean;
+  };
+
+  var fbcSettings: any;
+  var AFCSettings: any;
+  var Liko: any;
+  var AFC: any;
+  interface CharacterOnlineSharedSettings {
+    AFC: any;
+  }
+
+  interface PlayerOnlineSettings {
+    AFC: any;
+  }
+  var AFCLoversPrivateRoom: any;
 }
 
 export {};
