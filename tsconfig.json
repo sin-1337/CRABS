@@ -9,7 +9,7 @@
 		"module": "ESNext", // Rollup works best with ES Modules
 		"resolveJsonModule": true, // json importing
 		"moduleResolution": "bundler",
-		"rootDir": "./src",
+		"rootDir": ".",
 		"outDir": "../Live/CRABS/Beta", // Output directory
 		"esModuleInterop": true, // Allows importing non-ES6 modules (like CommonJS)
 		"skipLibCheck": true, // Skip type checking of declaration files
