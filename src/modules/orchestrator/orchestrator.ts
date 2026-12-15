@@ -133,25 +133,13 @@ export class Orchestrator extends CRABS_Base {
   }
 
   private checkMapLocationBlockNotice(isMapView?: boolean): void {
-    const globalWin = window as any;
-    const onMap =
-      isMapView ??
-      (typeof globalWin.ChatRoomMapViewIsActive === "function"
-        ? globalWin.ChatRoomMapViewIsActive()
-        : typeof globalWin.ChatRoomIsViewActive === "function"
-          ? globalWin.ChatRoomIsViewActive("Map")
-          : false);
-
+    const onMap = ChatRoomMapViewIsActive();
     if (!onMap) {
       this.crabsLastLocationBlocked = null;
       return;
     }
 
-    const roomData = globalWin.ChatRoomData;
-    const isBlocked = Boolean(
-      Array.isArray(roomData?.BlockCategory) &&
-      roomData.BlockCategory.includes("Location"),
-    );
+    const isBlocked = ChatRoomData.BlockCategory.includes("Location");
 
     if (isBlocked && this.crabsLastLocationBlocked !== true) {
       Notification.send({
@@ -190,12 +178,11 @@ export class Orchestrator extends CRABS_Base {
     memberNumber: number | null;
     rawText: string | null;
   }): void {
-    const globalWin = window as any;
-    const targetChar = globalWin.InformationSheetSelection;
+    const targetChar = InformationSheetSelection;
     const mode =
-      globalWin.OnlineProfile?.mode ?? globalWin.OnlineProfileMode ?? "description";
+      OnlineProfile?.mode ?? "description";
     const isDescriptionMode =
-      mode === "description" || mode === "Description";
+      mode === "description";
 
     const input = (isDescriptionMode
       ? document.getElementById(BC_PROFILE_DESC_INPUT_ID) ||
@@ -209,10 +196,10 @@ export class Orchestrator extends CRABS_Base {
       currentText = input.value;
     } else if (isDescriptionMode) {
       currentText =
-        globalWin.OnlineProfileTextDesc || (targetChar?.Description ?? "");
+        OnlineProfileTextDesc || (targetChar?.Description ?? "");
     } else {
       currentText =
-        globalWin.OnlineProfileTextOwnersNotes ||
+        OnlineProfileTextOwnersNotes ||
         (targetChar?.Ownership?.Notes ?? targetChar?.OwnerRules ?? "");
     }
 
@@ -249,10 +236,10 @@ export class Orchestrator extends CRABS_Base {
     }
 
     if (isDescriptionMode) {
-      globalWin.OnlineProfileTextDesc = currentText;
+      OnlineProfileTextDesc = currentText;
       if (targetChar) targetChar.Description = currentText;
     } else {
-      globalWin.OnlineProfileTextOwnersNotes = currentText;
+      OnlineProfileTextOwnersNotes = currentText;
       if (targetChar) {
         if (targetChar.Ownership) {
           targetChar.Ownership.Notes = currentText;
@@ -294,18 +281,15 @@ export class Orchestrator extends CRABS_Base {
    * @private
    */
   private positionProfileNormalizeButton(): void {
-    const globalWin = window as any;
     const btn = document.getElementById(PROFILE_NORMALIZE_BTN_ID);
     if (!btn) return;
-    if (typeof globalWin.ElementPositionFixed === "function") {
-      globalWin.ElementPositionFixed(
-        PROFILE_NORMALIZE_BTN_ID,
-        PROFILE_NORMALIZE_BTN.x,
-        PROFILE_NORMALIZE_BTN.y,
-        PROFILE_NORMALIZE_BTN.width,
-        PROFILE_NORMALIZE_BTN.height,
-      );
-    }
+    ElementPositionFixed(
+      PROFILE_NORMALIZE_BTN_ID,
+      PROFILE_NORMALIZE_BTN.x,
+      PROFILE_NORMALIZE_BTN.y,
+      PROFILE_NORMALIZE_BTN.width,
+      PROFILE_NORMALIZE_BTN.height,
+    );
   }
 
   /**
@@ -331,13 +315,11 @@ export class Orchestrator extends CRABS_Base {
     memberNumber: number | null;
     rawText: string | null;
   }): void {
-    const globalWin = window as any;
     if (!document.body) return;
 
     document.getElementById(PROFILE_NORMALIZE_BTN_ID)?.remove();
 
-    const targetMemberNumber =
-      globalWin.InformationSheetSelection?.MemberNumber ?? null;
+    const targetMemberNumber = InformationSheetSelection?.MemberNumber ?? null;
     const isNormalized =
       profileCache.memberNumber === targetMemberNumber &&
       profileCache.rawText !== null;
@@ -423,9 +405,8 @@ export class Orchestrator extends CRABS_Base {
       };
 
     // --- SafeHook for ChatRoomExit ---
-    const globalWin = window as any;
-    if (typeof globalWin.ChatRoomExit !== "function") {
-      globalWin.ChatRoomExit = function () {};
+    if (typeof window.ChatRoomExit !== "function") {
+      window.ChatRoomExit = function () {};
     }
 
     this.safeHook("ChatRoomExit", 10, (args, next) => {
@@ -484,15 +465,7 @@ export class Orchestrator extends CRABS_Base {
 
     this.safeHook("ChatRoomSync", 10, (args, next) => {
       const result = next(args);
-
-      const globalWin = window as any;
-      let isMapView = false;
-      if (typeof globalWin.ChatRoomIsViewActive === "function") {
-        isMapView = globalWin.ChatRoomIsViewActive("Map");
-      } else if (globalWin.ChatRoomViews && globalWin.ChatRoomActiveView) {
-        isMapView =
-          globalWin.ChatRoomActiveView === globalWin.ChatRoomViews["Map"];
-      }
+      let isMapView = ChatRoomIsViewActive("Map");
 
       this.checkMapLocationBlockNotice(isMapView);
       return result;
@@ -509,16 +482,9 @@ export class Orchestrator extends CRABS_Base {
 
       if (inChatRoom) {
         const currentID = ChatRoomData.ID ?? ChatRoomData.Name;
-        const globalWin = window as any;
 
         // Reliably determine if the map is the active view object via BC's native data structures
-        let isMapView = false;
-        if (typeof globalWin.ChatRoomIsViewActive === "function") {
-          isMapView = globalWin.ChatRoomIsViewActive("Map");
-        } else if (globalWin.ChatRoomViews && globalWin.ChatRoomActiveView) {
-          isMapView =
-            globalWin.ChatRoomActiveView === globalWin.ChatRoomViews["Map"];
-        }
+        const isMapView = ChatRoomIsViewActive("Map");
 
         // 1. Initial Room Join Logic
         if (currentID && this.crabsLastRoomID === null) {
@@ -544,7 +510,7 @@ export class Orchestrator extends CRABS_Base {
         }
 
         // Returned from Wardrobe/Profile checks
-        const isFocused = (window as any).CurrentCharacter !== null;
+        const isFocused = CurrentCharacter !== null;
         const drawerElement = document.getElementById("crabs-drawer");
 
         if (

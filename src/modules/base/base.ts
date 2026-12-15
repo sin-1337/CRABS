@@ -192,7 +192,7 @@ export abstract class CRABS_Base {
 
             // In-game user alert fallback
             try {
-              const globalWin = window as any;
+              const globalWin = window;
               const alertMsg = `Hook '${targetFunction}' crashed and was disabled.`;
               if (typeof globalWin.ToastManager?.custom === "function") {
                 globalWin.ToastManager.custom(
@@ -238,7 +238,7 @@ export abstract class CRABS_Base {
         );
 
         try {
-          const globalWin = window as any;
+          const globalWin = window;
           if (typeof globalWin.ToastManager?.custom === "function") {
             globalWin.ToastManager.custom(
               `Failed to attach hook '${targetFunction}'.`,
@@ -264,8 +264,8 @@ export abstract class CRABS_Base {
     action: string = "all",
     tag: string = "crabs",
   ): boolean {
-    const globalWindow = window as any;
-    const list = globalWindow.Commands || (window as any).Commands;
+    const globalWindow = window;
+    const list = globalWindow.Commands;
 
     if (!Array.isArray(list)) return false;
 
@@ -316,7 +316,7 @@ export abstract class CRABS_Base {
    * @param MemberNumber - Member number of character to inspect.
    */
   public showPlayerFocus(MemberNumber: number | string): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const targetId = Number(MemberNumber);
     const character = globalWindow.ChatRoomCharacter?.find(
       (c: any) => c.MemberNumber === targetId,
@@ -361,14 +361,14 @@ export abstract class CRABS_Base {
    * Opens Bondage Club's Preferences screen and prepares the CRABS subscreen view.
    */
   public async openSettings(): Promise<void> {
-    const screen = window as any;
+    const screen = window;
 
     if (
       typeof screen.TextPrefetchFile === "function" &&
       typeof screen.ScreenFileGetTranslation === "function"
     ) {
       const cache = screen.TextPrefetchFile(
-        screen.ScreenFileGetTranslation("Character", "Preference"),
+        screen.ScreenFileGetTranslation("Character", "Preference", "Preference"),
       );
       if (cache?.loadedPromise) await cache.loadedPromise;
     }
@@ -477,7 +477,7 @@ export abstract class CRABS_Base {
           chat.appendChild(template.content);
         }
 
-        const globalWindow = window as any;
+        const globalWindow = window;
         if (typeof globalWindow.ElementScrollToEnd === "function") {
           globalWindow.ElementScrollToEnd("TextAreaChatLog");
         } else {

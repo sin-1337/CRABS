@@ -249,12 +249,8 @@ export class Drawer extends CRABS_Base {
       "keydown",
       (event) => {
         if (event.key === "Escape") {
-          const globalWindow = window as any;
-          const currentChar = globalWindow.CurrentCharacter;
-          const dialogLeaveFunc = globalWindow.DialogLeave;
-
-          if (currentChar !== null && typeof dialogLeaveFunc === "function") {
-            dialogLeaveFunc();
+          if (CurrentCharacter !== null && typeof DialogLeave === "function") {
+            DialogLeave();
             if (this.isOpen) {
               this.close();
             }
@@ -270,13 +266,12 @@ export class Drawer extends CRABS_Base {
   }
 
   private getSetting<T>(key: string, defaultValue: T): T {
-    const globalWindow = window as any;
-    const settingsInstanceData = (globalWindow.CRABS?.Settings as any)?.instance
+    const settingsInstanceData = (CRABS?.Settings as any)?.instance
       ?.data;
     const val =
-      globalWindow.CRABS_Settings?.[key] ??
+      CRABS_Settings?.[key] ??
       settingsInstanceData?.[key] ??
-      globalWindow.CRABS?.Settings?.[key];
+      CRABS?.Settings?.[key];
     return val !== undefined ? val : defaultValue;
   }
 
@@ -444,11 +439,8 @@ export class Drawer extends CRABS_Base {
     if (this.instance) return;
 
     try {
-      const globalWindow = window as any;
-      const chatRoomData = globalWindow.ChatRoomData;
-
       const roomName =
-        chatRoomData?.Name || this.t("drawer.header.title_default");
+        ChatRoomData?.Name || this.t("drawer.header.title_default");
       const title = `${roomName}`;
 
       const animatedLogo = this.getSetting<boolean>("animatedCrabsLogo", true);
@@ -567,16 +559,11 @@ export class Drawer extends CRABS_Base {
       return;
     }
 
-    const globalWindow = window as any;
-    const currentScreen = globalWindow.CurrentScreen;
-
     // Strict Screen Constraint: The drawer must ONLY exist on the main room screen (tile map or standard)
-    const isStrictChatRoom = currentScreen === "ChatRoom";
+    const isStrictChatRoom = CurrentScreen === "ChatRoom";
 
     // Player Focus Check: Dialog with another character opens over the room
-    const isFocused =
-      globalWindow.CurrentCharacter !== null &&
-      typeof globalWindow.CurrentCharacter !== "undefined";
+    const isFocused = CurrentCharacter !== null;
 
     if (!isStrictChatRoom || isFocused) {
       this.instance.style.display = "none";
@@ -678,12 +665,8 @@ export class Drawer extends CRABS_Base {
       sortDropdown.value = currentSort;
     }
 
-    const globalWin = window as any;
     const isRoomReady =
-      Boolean(globalWin.ChatRoomData) ||
-      (typeof globalWin.ServerPlayerIsInChatRoom === "function" &&
-        globalWin.ServerPlayerIsInChatRoom()) ||
-      Boolean(globalWin.Player?.LastChatRoom);
+      !!ChatRoomData || ServerPlayerIsInChatRoom() || !!Player?.LastChatRoom;
 
     if (content && isRoomReady) {
       header?.classList.toggle("help-active", this.activePage === "help");

@@ -179,16 +179,13 @@ export class MusicPlayer extends CRABS_Base {
       return result;
     });
 
-    const globalWin = window as any;
-    if (typeof globalWin.ChatRoomLeave === "function") {
-      this.safeHook("ChatRoomLeave", 10, (args, next) => {
-        const result = next(args);
-        this.clearTrack();
-        this.pendingAnnouncement = null;
-        this.lastChatCardEl = null;
-        return result;
-      });
-    }
+    this.safeHook("ChatRoomLeave", 10, (args, next) => {
+      const result = next(args);
+      this.clearTrack();
+      this.pendingAnnouncement = null;
+      this.lastChatCardEl = null;
+      return result;
+    });
 
     // Replace public SongBird emote announcements with a clickable CRABS prompt card
     this.safeHook("ChatRoomMessageDisplay", 15, (args, next) => {
@@ -281,15 +278,14 @@ export class MusicPlayer extends CRABS_Base {
    * @returns {string} Active audio URL or empty string.
    */
   private getActiveRoomMusicUrl(): string {
-    const globalWin = window as any;
     const roomUrl =
-      typeof globalWin.ChatRoomData?.Custom?.MusicURL === "string"
-        ? globalWin.ChatRoomData.Custom.MusicURL.trim()
+      typeof ChatRoomData?.Custom?.MusicURL === "string"
+        ? ChatRoomData.Custom.MusicURL.trim()
         : "";
 
     if (roomUrl) return roomUrl;
 
-    const audio = globalWin.AudioBackgroundMusic as HTMLAudioElement | undefined;
+    const audio = AudioBackgroundMusic;
     if (audio && audio.src && !audio.paused) {
       return audio.src.trim();
     }
@@ -387,9 +383,7 @@ export class MusicPlayer extends CRABS_Base {
 
     const derivedLyricsUrl = deriveSongBirdLyricsUrl(url);
     const fallback = parseMetadataFromUrl(url);
-    const audio = (window as any).AudioBackgroundMusic as
-      | HTMLAudioElement
-      | undefined;
+    const audio = AudioBackgroundMusic;
     const durationSec =
       audio && Number.isFinite(audio.duration) && audio.duration > 0
         ? audio.duration
@@ -699,10 +693,9 @@ export class MusicPlayer extends CRABS_Base {
    * @returns {number} Clamped volume between 0 and 1.
    */
   private getMusicVolume(): number {
-    const globalWin = window as any;
     const raw =
-      globalWin.Player?.AudioSettings?.MusicVolume ??
-      globalWin.AudioBackgroundMusic?.volume ??
+      Player?.AudioSettings?.MusicVolume ??
+      AudioBackgroundMusic?.volume ??
       1;
     return Math.max(0, Math.min(1, Number.isFinite(raw) ? raw : 1));
   }
@@ -720,20 +713,12 @@ export class MusicPlayer extends CRABS_Base {
       this.lastNonZeroVolume = clamped;
     }
 
-    const globalWin = window as any;
-    if (globalWin.Player?.AudioSettings) {
-      globalWin.Player.AudioSettings.MusicVolume = clamped;
-    }
+    Player.AudioSettings.MusicVolume = clamped;
+    AudioBackgroundMusicSetVolume(clamped);
 
-    if (typeof globalWin.AudioBackgroundMusicSetVolume === "function") {
-      globalWin.AudioBackgroundMusicSetVolume(clamped);
-    } else if (globalWin.AudioBackgroundMusic) {
-      globalWin.AudioBackgroundMusic.volume = clamped;
-    }
-
-    if (persist && globalWin.Player?.AudioSettings) {
-      globalWin.ServerAccountUpdate?.QueueData?.({
-        AudioSettings: globalWin.Player.AudioSettings,
+    if (persist) {
+      ServerAccountUpdate?.QueueData?.({
+        AudioSettings: Player.AudioSettings,
       });
     }
   }
@@ -761,9 +746,7 @@ export class MusicPlayer extends CRABS_Base {
       return `<div class="CRABS_music_view"><div class="CRABS_music_lyrics_empty">${escapeHtml(this.t("music.no_music"))}</div></div>`;
     }
 
-    const audio = (window as any).AudioBackgroundMusic as
-      | HTMLAudioElement
-      | undefined;
+    const audio = AudioBackgroundMusic;
     const currentSec =
       audio && Number.isFinite(audio.currentTime) ? audio.currentTime : 0;
     const durationSec =
@@ -932,9 +915,7 @@ export class MusicPlayer extends CRABS_Base {
    * @param {HTMLElement} root - Drawer root element.
    */
   private updatePlaybackTick(root: HTMLElement): void {
-    const audio = (window as any).AudioBackgroundMusic as
-      | HTMLAudioElement
-      | undefined;
+    const audio = AudioBackgroundMusic;
     const track = this.currentTrack;
     if (!track) return;
 

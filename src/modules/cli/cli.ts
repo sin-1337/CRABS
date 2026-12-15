@@ -145,7 +145,7 @@ export class CLI extends CRABS_Base {
         CRABS_Base.currentPerformanceLevel
       ];
       const actualFps = Math.round(
-        1000 / ((window as any).TimerRunInterval || 16.67),
+        1000 / (TimerRunInterval || 16.67),
       );
       ChatRoomSendLocal(
         this.t("perf_status", { level: levelName, fps: actualFps }),
@@ -326,17 +326,10 @@ export class CLI extends CRABS_Base {
             ];
             const partKey =
               bodyPartKeys[Math.floor(Math.random() * bodyPartKeys.length)];
-            const globalWin = window as any;
-            const player = globalWin.Player;
             const playerName =
-              player?.Nickname || player?.Name || "Someone";
+              Player?.Nickname || Player?.Name || "Someone";
 
-            const rawPronoun =
-              typeof player?.GetPronouns === "function"
-                ? player.GetPronouns()
-                : player?.Appearance?.find(
-                    (a: any) => a?.Asset?.Group?.Name === "Pronouns",
-                  )?.Asset?.Name;
+            const rawPronoun = Player.GetPronouns();
             const pronounKey =
               rawPronoun === "SheHer"
                 ? "her"
@@ -350,31 +343,23 @@ export class CLI extends CRABS_Base {
               part: this.t(`crab_easter_egg.body_parts.${partKey}`),
             });
 
-            if (typeof globalWin.CharacterSetFacialExpression === "function" && player) {
-              globalWin.CharacterSetFacialExpression(player, "Eyes", "Closed", 4);
-              globalWin.CharacterSetFacialExpression(player, "Eyebrows", "Soft", 4);
-              globalWin.CharacterSetFacialExpression(player, "Mouth", "Grimace", 4);
-              globalWin.CharacterSetFacialExpression(player, "Blush", "Low", 4);
-              if (typeof globalWin.ChatRoomCharacterUpdate === "function" && globalWin.ChatRoomData) {
-                globalWin.ChatRoomCharacterUpdate(player);
-              }
-            }
+            CharacterSetFacialExpression(Player, "Eyes", "Closed", 4);
+            CharacterSetFacialExpression(Player, "Eyebrows", "Soft", 4);
+            CharacterSetFacialExpression(Player, "Mouth", "Grimace", 4);
+            CharacterSetFacialExpression(Player, "Blush", "Low", 4);
+            ChatRoomCharacterUpdate(Player);
 
-            if (typeof globalWin.ServerSend === "function" && globalWin.ChatRoomData) {
-              globalWin.ServerSend("ChatRoomChat", {
-                Content: "Beep",
-                Type: "Action",
-                Dictionary: [
-                  { Tag: "Beep", Text: "msg" },
-                  { Tag: "发送私聊", Text: "msg" },
-                  { Tag: "Biep", Text: "msg" },
-                  { Tag: "Sonner", Text: "msg" },
-                  { Tag: "msg", Text: msg },
-                ],
-              });
-            } else if (typeof ChatRoomSendLocal === "function") {
-              ChatRoomSendLocal(msg);
-            }
+            ServerSend("ChatRoomChat", {
+              Content: "Beep",
+              Type: "Action",
+              Dictionary: [
+                { Tag: "Beep", Text: "msg" },
+                { Tag: "发送私聊", Text: "msg" },
+                { Tag: "Biep", Text: "msg" },
+                { Tag: "Sonner", Text: "msg" },
+                { Tag: "msg", Text: msg },
+              ],
+            });
             return;
           }
 

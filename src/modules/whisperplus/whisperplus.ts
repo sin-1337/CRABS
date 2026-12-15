@@ -338,14 +338,14 @@ export class WhisperPlus extends CRABS_Base {
    *
    * @param {string} commandArguments - Raw arguments string (lowercased by base game).
    * @param {string} command - Full command line string preserving original casing.
-   * @returns {{ targetCharacter: any | null; memberNumber: number; message: string; error?: string }}
+   * @returns {{ targetCharacter: OnlineCharacter | null; memberNumber: number; message: string; error?: string }}
    * @private
    */
   private resolveTargetAndMessage(
     commandArguments: string,
     command: string,
   ): {
-    targetCharacter: any | null;
+    targetCharacter: OnlineCharacter | null;
     memberNumber: number;
     message: string;
     error?: string;
@@ -375,8 +375,6 @@ export class WhisperPlus extends CRABS_Base {
       };
     }
 
-    const characters: any[] = (window as any).ChatRoomCharacter || [];
-
     // Case 1: First token is an explicit numeric Member Number
     const firstSpaceIndex = raw.search(/\s/);
     const firstToken =
@@ -387,20 +385,20 @@ export class WhisperPlus extends CRABS_Base {
       const message =
         firstSpaceIndex === -1 ? "" : raw.slice(firstSpaceIndex + 1).trim();
       const targetCharacter =
-        characters.find((c) => c?.MemberNumber === memberNumber) || null;
+        ChatRoomCharacter.find((c) => c?.MemberNumber === memberNumber) || null;
 
       return { targetCharacter, memberNumber, message };
     }
 
     // Case 2: Target is specified via Name or Nickname
     const tokens = raw.split(/\s+/);
-    let matchedChar: any = null;
+    let matchedChar: OnlineCharacter | null = null;
     let matchedTokenCount = 0;
 
     const findMatches = (needle: string) => {
       const normalizedNeedle = needle.trim().toLocaleLowerCase();
       if (!normalizedNeedle) return [];
-      return characters.filter(
+      return ChatRoomCharacter.filter(
         (c) =>
           c?.Name?.toLocaleLowerCase() === normalizedNeedle ||
           c?.Nickname?.toLocaleLowerCase() === normalizedNeedle,

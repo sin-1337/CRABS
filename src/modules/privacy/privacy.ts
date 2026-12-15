@@ -113,18 +113,13 @@ export class PrivacyMode extends CRABS_Base {
    * @private
    */
   private registerNativeKeybind(): void {
-    const globalWindow = window as any;
-
-    if (
-      !globalWindow.KeyManager ||
-      !globalWindow.KeyManager.getContext("always")
-    ) {
+    if (!KeyManager.getContext("always")) {
       setTimeout(() => this.registerNativeKeybind(), 500);
       return;
     }
 
-    if (!globalWindow.KeyManager.getCategory("crabs")) {
-      globalWindow.KeyManager.registerCategory({
+    if (!KeyManager.getCategory("crabs")) {
+      KeyManager.registerCategory({
         id: "crabs",
         name: { EN: "CRABS Mod" },
       });
@@ -138,8 +133,8 @@ export class PrivacyMode extends CRABS_Base {
       value: { EN: "Toggle Privacy Mode (Half)" },
     });
 
-    if (!globalWindow.KeyManager.getKeybinding("crabs_privacy_half")) {
-      globalWindow.KeyManager.registerKeybinding({
+    if (!KeyManager.getKeybinding("crabs_privacy_half")) {
+      KeyManager.registerKeybinding({
         id: "crabs_privacy_half",
         action: halfAction,
         description: {
@@ -163,8 +158,8 @@ export class PrivacyMode extends CRABS_Base {
       value: { EN: "Toggle Privacy Mode (Full)" },
     });
 
-    if (!globalWindow.KeyManager.getKeybinding("crabs_privacy_full")) {
-      globalWindow.KeyManager.registerKeybinding({
+    if (!KeyManager.getKeybinding("crabs_privacy_full")) {
+      KeyManager.registerKeybinding({
         id: "crabs_privacy_full",
         action: fullAction,
         description: { EN: "Blanks out the entire screen." },
@@ -201,10 +196,7 @@ export class PrivacyMode extends CRABS_Base {
     }
 
     this.currentMode = mode;
-    const globalWindow = window as any;
-    const inMainChat =
-      globalWindow.CurrentScreen === "ChatRoom" &&
-      globalWindow.CurrentCharacter === null;
+    const inMainChat = CurrentScreen === "ChatRoom" && CurrentCharacter === null;
 
     this.overlay.setAttribute("data-mode", mode);
 
@@ -236,12 +228,7 @@ export class PrivacyMode extends CRABS_Base {
    * @private
    */
   private syncTitle(): void {
-    const globalWindow = window as any;
-    if (typeof globalWindow.NotificationTitleUpdate === "function") {
-      globalWindow.NotificationTitleUpdate();
-    } else if (this.isVisible) {
-      document.title = this.t("window.title") || "Blank.html";
-    }
+    NotificationTitleUpdate();
   }
 
   /**
@@ -257,10 +244,7 @@ export class PrivacyMode extends CRABS_Base {
     this.monitorTimer = window.setInterval(() => {
       if (this.currentMode !== "left") return;
 
-      const globalWindow = window as any;
-      const inMainChat =
-        globalWindow.CurrentScreen === "ChatRoom" &&
-        globalWindow.CurrentCharacter === null;
+      const inMainChat = CurrentScreen === "ChatRoom" && CurrentCharacter === null;
 
       if (!inMainChat && this.isVisible) {
         this.isVisible = false;

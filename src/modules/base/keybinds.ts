@@ -26,10 +26,8 @@ export function registerKeybind(
   actionCallback: () => boolean,
   modifiers: Set<string> = new Set(["Ctrl", "Alt"]),
 ): void {
-  const globalWindow = window as any;
   if (
-    !globalWindow.KeyManager ||
-    !globalWindow.KeyManager.getContext("always")
+    !KeyManager.getContext("always")
   ) {
     setTimeout(
       () =>
@@ -46,8 +44,8 @@ export function registerKeybind(
     return;
   }
 
-  if (!globalWindow.KeyManager.getCategory("crabs")) {
-    globalWindow.KeyManager.registerCategory({
+  if (!KeyManager.getCategory("crabs")) {
+    KeyManager.registerCategory({
       id: "crabs",
       name: { EN: translate("base.keybinds.category") },
     });
@@ -60,7 +58,7 @@ export function registerKeybind(
     writable: true,
   });
 
-  globalWindow.KeyManager.registerKeybinding({
+  KeyManager.registerKeybinding({
     id: id,
     name: { EN: actionName },
     action: () => actionCallback(),
@@ -80,8 +78,7 @@ export function getKeybindString(
   fallback: string = "Unbound",
 ): string {
   try {
-    const globalWindow = window as any;
-    const bind = globalWindow.KeyManager?.getKeybinding?.(bindId);
+    const bind = KeyManager?.getKeybinding?.(bindId);
     if (!bind || !bind.keyCombo) return fallback;
 
     const mods = Array.from(bind.keyCombo.modifiers || []).join(" + ");
@@ -89,7 +86,7 @@ export function getKeybindString(
 
     if (bind.keyCombo.key) {
       keyText =
-        globalWindow.KeybindingManager?.ASCIIKeyboardMap?.[
+        KeybindingManager?.ASCIIKeyboardMap?.[
           bind.keyCombo.key
         ] ?? "";
       if (!keyText) {

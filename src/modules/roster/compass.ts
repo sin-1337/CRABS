@@ -54,7 +54,7 @@ export function clearNameWidthCache(): void {
 
 /** Caches the indicator coordinates so it can be drawn at the absolute end of the frame. */
 export let deferredIndicator: {
-  character: any;
+  character: OnlineCharacter;
   x: number;
   y: number;
   zoom: number;
@@ -71,17 +71,16 @@ export function setDeferredIndicator(
  * Safely resolves tile visibility across legacy and R133+ (MapManager) architectures.
  */
 export function isTileVisible(
-  globalWindow: any,
   x: number,
   y: number,
 ): boolean {
-  if (globalWindow.MapManager?.Map?.isTileVisible) {
-    return globalWindow.MapManager.Map.isTileVisible(x, y);
+  if (MapManager?.Map?.isTileVisible) {
+    return MapManager.Map.isTileVisible(x, y);
   }
-  if (Array.isArray(globalWindow.ChatRoomMapViewVisibilityMask)) {
-    const width = globalWindow.ChatRoomMapViewWidth || 40;
+  if (Array.isArray(ChatRoomMapViewVisibilityMask)) {
+    const width = ChatRoomMapViewWidth || 40;
     const index = x + y * width;
-    return Boolean(globalWindow.ChatRoomMapViewVisibilityMask[index]);
+    return Boolean(ChatRoomMapViewVisibilityMask[index]);
   }
   return true;
 }
@@ -219,43 +218,29 @@ export function syncCanvasHoverToDOM(memberNumber: number | null): void {
  * @param {number} targetId - The MemberNumber of the player to locate.
  */
 export function autoPaginateToPlayer(targetId: number): void {
-  const globalWindow = window as any;
-
   if (
-    globalWindow.CurrentScreen !== "ChatRoom" ||
-    typeof globalWindow.ChatRoomCharacterViewOffset !== "number" ||
-    !Array.isArray(globalWindow.ChatRoomCharacter) ||
-    globalWindow.ChatRoomCharacter.length <= 10
+    CurrentScreen !== "ChatRoom" ||
+    typeof ChatRoomCharacterViewOffset !== "number" ||
+    !Array.isArray(ChatRoomCharacter) ||
+    ChatRoomCharacter.length <= 10
   ) {
     return;
   }
 
-  if (
-    globalWindow.ChatRoomCharacterDrawlist?.some(
-      (c: any) => c.MemberNumber === targetId,
-    )
-  ) {
+  if (ChatRoomCharacterDrawlist?.some(c => c.MemberNumber === targetId)) {
     return;
   }
 
-  const originalOffset = globalWindow.ChatRoomCharacterViewOffset;
-  const charCount = globalWindow.ChatRoomCharacter.length;
+  const originalOffset = ChatRoomCharacterViewOffset;
+  const charCount = ChatRoomCharacter.length;
 
-  const charIndex = globalWindow.ChatRoomCharacter.findIndex(
-    (c: any) => c.MemberNumber === targetId,
-  );
+  const charIndex = ChatRoomCharacter.findIndex(c => c.MemberNumber === targetId);
   if (charIndex !== -1) {
     const expectedOffset = Math.floor(charIndex / 10) * 10;
-    globalWindow.ChatRoomCharacterViewOffset = expectedOffset;
-    if (typeof globalWindow.ChatRoomUpdateDisplay === "function") {
-      globalWindow.ChatRoomUpdateDisplay();
-    }
+    ChatRoomCharacterViewOffset = expectedOffset;
+    ChatRoomUpdateDisplay();
 
-    if (
-      globalWindow.ChatRoomCharacterDrawlist?.some(
-        (c: any) => c.MemberNumber === targetId,
-      )
-    ) {
+    if (ChatRoomCharacterDrawlist?.some(c => c.MemberNumber === targetId)) {
       return;
     }
   }
@@ -264,26 +249,18 @@ export function autoPaginateToPlayer(targetId: number): void {
   let found = false;
 
   for (let offset = 0; offset <= highestValidOffset; offset += 10) {
-    globalWindow.ChatRoomCharacterViewOffset = offset;
-    if (typeof globalWindow.ChatRoomUpdateDisplay === "function") {
-      globalWindow.ChatRoomUpdateDisplay();
-    }
+    ChatRoomCharacterViewOffset = offset;
+    ChatRoomUpdateDisplay();
 
-    if (
-      globalWindow.ChatRoomCharacterDrawlist?.some(
-        (c: any) => c.MemberNumber === targetId,
-      )
-    ) {
+    if (ChatRoomCharacterDrawlist?.some(c => c.MemberNumber === targetId)) {
       found = true;
       break;
     }
   }
 
   if (!found) {
-    globalWindow.ChatRoomCharacterViewOffset = originalOffset;
-    if (typeof globalWindow.ChatRoomUpdateDisplay === "function") {
-      globalWindow.ChatRoomUpdateDisplay();
-    }
+    ChatRoomCharacterViewOffset = originalOffset;
+    ChatRoomUpdateDisplay();
   }
 }
 
@@ -375,26 +352,17 @@ export function drawCompass(
   const targetId = trackedMapPlayer || hoveredMapPlayer;
   if (!targetId || !Settings.instance.data.showMapCompass) return;
 
-  const globalWindow = window as any;
-  if (
-    typeof globalWindow.ChatRoomMapViewIsActive !== "function" ||
-    !globalWindow.ChatRoomMapViewIsActive()
-  )
+  if (!ChatRoomMapViewIsActive())
     return;
 
-  const target = globalWindow.ChatRoomCharacter?.find(
-    (character: any) => character.MemberNumber === targetId,
-  );
-  const player = globalWindow.Player;
+  const target = ChatRoomCharacter?.find(character => character.MemberNumber === targetId);
 
-  if (!target?.MapData?.Pos || !player?.MapData?.Pos) return;
+  if (!target?.MapData?.Pos || !Player?.MapData?.Pos) return;
 
-  const deltaX = target.MapData.Pos.X - player.MapData.Pos.X;
-  const deltaY = target.MapData.Pos.Y - player.MapData.Pos.Y;
+  const deltaX = target.MapData.Pos.X - Player.MapData.Pos.X;
+  const deltaY = target.MapData.Pos.Y - Player.MapData.Pos.Y;
 
-  const canvasContext = (
-    globalWindow.MainCanvas as HTMLCanvasElement
-  )?.getContext("2d");
+  const canvasContext = MainCanvas;
   if (!canvasContext) return;
 
   let arrowX: number;
@@ -403,12 +371,11 @@ export function drawCompass(
   const scale = 0.66;
 
   // Defensive fallback against 0 / NaN range
-  const rawRange = globalWindow.ChatRoomMapViewPerceptionRange;
+  const rawRange = ChatRoomMapViewPerceptionRange;
   const range = typeof rawRange === "number" && rawRange > 0 ? rawRange : 5;
   const tileW = 1000 / (range * 2 + 1);
 
   const isVisible = isTileVisible(
-    globalWindow,
     target.MapData.Pos.X,
     target.MapData.Pos.Y,
   );
@@ -468,28 +435,23 @@ export function drawCompass(
 }
 
 export function drawNameIndicator(
-  character: any,
+  character: OnlineCharacter,
   x: number,
   y: number,
   getColorBrightness: (color: string) => number,
 ): void {
-  const globalWindow = window as any;
-  const canvas = globalWindow.MainCanvas as HTMLCanvasElement | undefined;
-  const canvasContext = canvas?.getContext("2d");
-  if (!canvasContext || !character) return;
+  const canvas = MainCanvas;
+  if (!canvas || !character) return;
 
-  const currentName =
-    typeof globalWindow.CharacterNickname === "function"
-      ? globalWindow.CharacterNickname(character)
-      : character.Nickname || character.Name || "";
+  const currentName = CharacterNickname(character);
 
   let cachedData = nameWidthCache.get(character.MemberNumber);
 
   if (!cachedData || cachedData.name !== currentName) {
-    canvasContext.save();
-    canvasContext.font = "bold 30px Arial";
-    const measuredWidth = canvasContext.measureText(currentName).width;
-    canvasContext.restore();
+    canvas.save();
+    canvas.font = "bold 30px Arial";
+    const measuredWidth = canvas.measureText(currentName).width;
+    canvas.restore();
 
     cachedData = {
       name: currentName,
@@ -528,7 +490,7 @@ export function drawNameIndicator(
   }
 
   drawIndicator(
-    canvasContext,
+    canvas,
     finalArrowX,
     y,
     angle,

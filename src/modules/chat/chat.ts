@@ -125,12 +125,11 @@ export class ChatManager extends CRABS_Base {
         const isWhisper =
           messageElement.classList.contains("ChatMessageWhisper");
 
-        const player = (window as any).Player;
         let memberNumber = senderID;
 
         if (
           isWhisper &&
-          senderID === player?.MemberNumber &&
+          senderID === Player?.MemberNumber &&
           !isNaN(targetID)
         ) {
           memberNumber = targetID;
@@ -196,21 +195,14 @@ export class ChatManager extends CRABS_Base {
         const rawSender = args[2];
         const messageDiv = next(args);
 
-        const globalWindow = window as any;
         let wasAtBottom = true;
 
         try {
           if (!messageDiv || !(messageDiv instanceof HTMLElement))
             return messageDiv;
 
-          const player = globalWindow.Player;
-          if (!player) return messageDiv;
-
           // Check scroll state right after the base game appended the message
-          wasAtBottom =
-            typeof globalWindow.ElementIsScrolledToEnd === "function"
-              ? globalWindow.ElementIsScrolledToEnd("TextAreaChatLog")
-              : true;
+          wasAtBottom = ElementIsScrolledToEnd("TextAreaChatLog");
 
           const highlightMentionsEnabled =
             Settings.instance?.data?.highlightMentions !== false;
@@ -240,7 +232,7 @@ export class ChatManager extends CRABS_Base {
               : (rawSender?.MemberNumber ??
                 parseInt(messageDiv.dataset.sender || "", 10));
 
-          if (senderMemberNumber === player.MemberNumber) return messageDiv;
+          if (senderMemberNumber === Player.MemberNumber) return messageDiv;
 
           // --- COMPILE IGNORE PHRASES ---
           const rawIgnorePhrases = (
@@ -270,8 +262,8 @@ export class ChatManager extends CRABS_Base {
 
           // --- COMPILE MENTION REGEX ---
           const wordsToMatch = [
-            player.Name,
-            player.Nickname,
+            Player.Name,
+            Player.Nickname,
             ...(Settings.instance?.data?.customHighlightWords || "").split(","),
           ]
             .map((rawInput: any) => (rawInput ? String(rawInput).trim() : ""))
@@ -291,7 +283,7 @@ export class ChatManager extends CRABS_Base {
             "gi",
           );
 
-          const playerColor = player.LabelColor || "#FF00FF";
+          const playerColor = Player.LabelColor || "#FF00FF";
           const doInlineColor = colorMatchNamesEnabled;
           const doCapitalize = !!Settings.instance?.data?.capitalizeNames;
           let isMentioned = false;
@@ -431,13 +423,7 @@ export class ChatManager extends CRABS_Base {
               const BrowserNotify = (window as any).Notification;
               if (BrowserNotify && BrowserNotify.permission === "granted") {
                 // Resolve sender name via ChatRoomCharacter list or data attributes
-                const senderCharacter = Array.isArray(
-                  globalWindow.ChatRoomCharacter,
-                )
-                  ? globalWindow.ChatRoomCharacter.find(
-                      (c: any) => c.MemberNumber === senderMemberNumber,
-                    )
-                  : null;
+                const senderCharacter = ChatRoomCharacter.find(c => c.MemberNumber === senderMemberNumber);
 
                 const senderIdentity =
                   senderCharacter?.Nickname ||
@@ -473,17 +459,11 @@ export class ChatManager extends CRABS_Base {
                 "important",
               );
 
-              const isAtBottom =
-                typeof globalWindow.ElementIsScrolledToEnd === "function"
-                  ? globalWindow.ElementIsScrolledToEnd("TextAreaChatLog")
-                  : true;
+              const isAtBottom = ElementIsScrolledToEnd("TextAreaChatLog");
 
-              if (
-                isAtBottom &&
-                typeof globalWindow.ElementScrollToEnd === "function"
-              ) {
+              if (isAtBottom) {
                 setTimeout(() => {
-                  globalWindow.ElementScrollToEnd("TextAreaChatLog");
+                  ElementScrollToEnd("TextAreaChatLog");
                 }, 0);
               }
             }
@@ -491,12 +471,9 @@ export class ChatManager extends CRABS_Base {
         } catch (err) {
           console.error("[CRABS] Error in chat highlight hook", err);
         } finally {
-          if (
-            wasAtBottom &&
-            typeof globalWindow.ElementScrollToEnd === "function"
-          ) {
+          if (wasAtBottom) {
             setTimeout(() => {
-              globalWindow.ElementScrollToEnd("TextAreaChatLog");
+              ElementScrollToEnd("TextAreaChatLog");
             }, 0);
           }
         }

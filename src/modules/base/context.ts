@@ -15,31 +15,15 @@ import { translate } from "./localization";
  * @returns {boolean} True if compass indicators must be suppressed.
  */
 export function isCompassBlocked(): boolean {
-  const globalWindow = window as any;
-  const roomData = globalWindow.ChatRoomData;
-
   // 1. Room-level opt-out tag
   if (
-    Array.isArray(roomData?.BlockCategory) &&
-    roomData.BlockCategory.includes("Location")
+    ChatRoomData?.BlockCategory.includes("Location")
   ) {
     return true;
   }
 
   // 2. Blindness check (Global helper fallback + instance method check)
-  const player = globalWindow.Player;
-  if (player) {
-    if (typeof globalWindow.CharacterGetBlindLevel === "function") {
-      if (globalWindow.CharacterGetBlindLevel(player) > 0) return true;
-    } else if (
-      typeof player.GetBlindLevel === "function" &&
-      player.GetBlindLevel() > 0
-    ) {
-      return true;
-    }
-  }
-
-  return false;
+  return Player.GetBlindLevel() > 0;
 }
 
 /**
@@ -48,11 +32,7 @@ export function isCompassBlocked(): boolean {
  * @returns {boolean} True if player is on a map.
  */
 export function isMap(): boolean {
-  const globalWindow = window as any;
-  return (
-    typeof globalWindow.ChatRoomMapViewIsActive === "function" &&
-    globalWindow.ChatRoomMapViewIsActive()
-  );
+  return ChatRoomMapViewIsActive();
 }
 
 /**
@@ -64,17 +44,13 @@ export function isMap(): boolean {
 export function dropMapKey(
   target: "bronze" | "silver" | "gold" | "all",
 ): boolean {
-  const globalWindow = window as any;
-  const player = globalWindow.Player;
 
   if (!isMap()) {
-    if (typeof globalWindow.ChatRoomSendLocal === "function") {
-      globalWindow.ChatRoomSendLocal(translate("base.dropkeys_not_map"));
-    }
+    ChatRoomSendLocal(translate("base.dropkeys_not_map"));
     return false;
   }
 
-  const pState = player?.MapData?.PrivateState;
+  const pState = Player?.MapData?.PrivateState;
   if (!pState) return false;
 
   let droppedAny = false;
@@ -86,13 +62,11 @@ export function dropMapKey(
     if (pState[keyProp]) {
       pState[keyProp] = false;
       droppedAny = true;
-      if (typeof globalWindow.ChatRoomSendLocal === "function") {
-        globalWindow.ChatRoomSendLocal(
-          translate("base.dropkeys_dropped", {
-            color: translate(`base.keys.${colorKey}`),
-          }),
-        );
-      }
+      ChatRoomSendLocal(
+        translate("base.dropkeys_dropped", {
+          color: translate(`base.keys.${colorKey}`),
+        }),
+      );
     }
   };
 

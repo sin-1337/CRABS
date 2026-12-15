@@ -88,9 +88,8 @@ export class Performance extends CRABS_Base {
    * @private
    */
   private initVFXRegistry(): void {
-    const g = window as any;
-    if (g.DrawSkipVFX) {
-      g.DrawSkipVFX.register((_module: string, _screen: string) => {
+    if (window.DrawSkipVFX) {
+      window.DrawSkipVFX.register((_module: string, _screen: string) => {
         return CRABS_Base.currentPerformanceLevel !== PerformanceLevel.NORMAL;
       });
     }
@@ -103,7 +102,7 @@ export class Performance extends CRABS_Base {
    * @returns Configured target FPS, defaulting to 60.
    */
   private getTargetFps(): number {
-    const nativeMax = (window as any).Player?.GraphicsSettings?.MaxFPS;
+    const nativeMax = Player?.GraphicsSettings?.MaxFPS;
     return nativeMax && nativeMax > 0 ? nativeMax : 60;
   }
 
@@ -283,9 +282,8 @@ export class Performance extends CRABS_Base {
    * @private
    */
   private restoreOriginalRefreshRates(): void {
-    const g = window as any;
-    const animStorage = g.AnimationPersistentStorage;
-    const animTypes = g.AnimationDataTypes;
+    const animStorage = AnimationPersistentStorage;
+    const animTypes = AnimationDataTypes;
 
     if (!animStorage || !animTypes || !animStorage[animTypes.RefreshRate])
       return;
@@ -309,9 +307,8 @@ export class Performance extends CRABS_Base {
    * @param level - Active performance tier governing the throttle cap.
    */
   private applyBaseGameOptimizations(level: PerformanceLevel): void {
-    const g = window as any;
-    const animStorage = g.AnimationPersistentStorage;
-    const animTypes = g.AnimationDataTypes;
+    const animStorage = AnimationPersistentStorage;
+    const animTypes = AnimationDataTypes;
 
     if (!animStorage || !animTypes || !animStorage[animTypes.RefreshRate])
       return;
@@ -360,28 +357,27 @@ export class Performance extends CRABS_Base {
    * lingering backing canvas dimensions to force VRAM reclamation.
    */
   public pruneBaseGameCaches(): void {
-    const g = window as any;
     try {
-      if (typeof g.GLDrawClearCache === "function") {
-        g.GLDrawClearCache();
+      if (typeof window.GLDrawClearCache === "function") {
+        window.GLDrawClearCache();
       }
 
-      if (g.DrawCacheImage && typeof g.DrawCacheImage === "object") {
-        for (const key in g.DrawCacheImage) {
-          const item = g.DrawCacheImage[key];
+      if (window.DrawCacheImage && typeof window.DrawCacheImage === "object") {
+        for (const key in window.DrawCacheImage) {
+          const item = window.DrawCacheImage[key];
           if (item?.canvas instanceof HTMLCanvasElement) {
             item.canvas.width = 0;
             item.canvas.height = 0;
           }
         }
-        g.DrawCacheImage = {};
+        window.DrawCacheImage = {};
       }
 
       if (
-        g.DrawImageBuilderCache &&
-        typeof g.DrawImageBuilderCache === "object"
+        window.DrawImageBuilderCache &&
+        typeof window.DrawImageBuilderCache === "object"
       ) {
-        g.DrawImageBuilderCache = {};
+        window.DrawImageBuilderCache = {};
       }
     } catch (err) {
       console.error("[CRABS] Cache prune failed:", err);
@@ -421,29 +417,28 @@ export class Performance extends CRABS_Base {
    * @returns Key-value dictionary of memory indicators and heap statistics.
    */
   public inspectBaseGameMemory(): Record<string, number | string> {
-    const g = window as any;
     const stats: Record<string, number | string> = {};
 
     // 1. Caches & Storage counts
     stats["DrawCacheImage Entries"] =
-      g.DrawCacheImage && typeof g.DrawCacheImage === "object"
-        ? Object.keys(g.DrawCacheImage).length
+      window.DrawCacheImage && typeof window.DrawCacheImage === "object"
+        ? Object.keys(window.DrawCacheImage).length
         : 0;
 
     stats["GLDrawImageCache Entries"] =
-      g.GLDrawImageCache && typeof g.GLDrawImageCache === "object"
-        ? Object.keys(g.GLDrawImageCache).length
+      window.GLDrawImageCache && typeof window.GLDrawImageCache === "object"
+        ? Object.keys(window.GLDrawImageCache).length
         : 0;
 
     stats["AnimationStorage Keys"] =
-      g.AnimationPersistentStorage &&
-      typeof g.AnimationPersistentStorage === "object"
-        ? Object.keys(g.AnimationPersistentStorage).length
+      window.AnimationPersistentStorage &&
+      typeof window.AnimationPersistentStorage === "object"
+        ? Object.keys(window.AnimationPersistentStorage).length
         : 0;
 
     stats["ImageBuilder Cache"] =
-      g.DrawImageBuilderCache && typeof g.DrawImageBuilderCache === "object"
-        ? Object.keys(g.DrawImageBuilderCache).length
+      window.DrawImageBuilderCache && typeof window.DrawImageBuilderCache === "object"
+        ? Object.keys(window.DrawImageBuilderCache).length
         : 0;
 
     // 2. DOM Elements

@@ -43,11 +43,10 @@ export abstract class CrossMod {
    * Checks if WCE / BCE is installed and active.
    */
   static isWCEInstalled(): boolean {
-    const win = window as any;
     return (
       CrossMod.detectMod("Bondage Club Enhanced") ||
       CrossMod.detectMod("WCE") ||
-      typeof win.fbcSettings !== "undefined"
+      typeof window.fbcSettings !== "undefined"
     );
   }
 
@@ -57,18 +56,15 @@ export abstract class CrossMod {
   static isWCEPastProfilesEnabled(): boolean {
     if (!CrossMod.isWCEInstalled()) return false;
 
-    const win = window as any;
-
     // Method 1: Check if WCE exposed its settings object globally
-    const settings = win.fbcSettings;
+    const settings = window.fbcSettings;
     if (typeof settings !== "undefined" && settings !== null) {
       return settings.pastProfiles !== false;
     }
 
     // Method 2: Fallback check against game commands array
-    const commandsList = win.Commands;
-    if (Array.isArray(commandsList)) {
-      return commandsList.some((cmd: any) => cmd?.Tag === "profiles");
+    if (Array.isArray(Commands)) {
+      return Commands.some(cmd => cmd?.Tag === "profiles");
     }
 
     return false;
@@ -83,12 +79,11 @@ export abstract class CrossMod {
    * Initializes and returns the BCX Mod API instance for CRABS.
    */
   protected static getBcxApi(): any | null {
-    const win = window as any;
-    if (!win.bcx?.getModApi) return null;
+    if (!window.bcx?.getModApi) return null;
 
     if (!CrossMod.bcxModApi) {
       try {
-        CrossMod.bcxModApi = win.bcx.getModApi(
+        CrossMod.bcxModApi = window.bcx.getModApi(
           typeof __NICKNAME__ !== "undefined" ? __NICKNAME__ : "CRABS",
         );
       } catch (err) {
@@ -128,8 +123,7 @@ export abstract class CrossMod {
    */
   protected static getAfcApi(): any | null {
     if (!CrossMod.detectMod("AbundantiaFlorumChromatica")) return null;
-    const win = window as any;
-    return win.Liko?.AFC ?? win.AFC ?? null;
+    return window.Liko?.AFC ?? window.AFC ?? null;
   }
 
   /**
@@ -148,11 +142,10 @@ export abstract class CrossMod {
         return api.sharedSettings.lovers;
       }
 
-      const win = window as any;
       const afcSettings =
-        win.Player?.OnlineSharedSettings?.AFC ??
-        win.Player?.OnlineSettings?.AFC ??
-        win.AFCSettings;
+        Player?.OnlineSharedSettings?.AFC ??
+        Player?.OnlineSettings?.AFC ??
+        window.AFCSettings;
 
       if (Array.isArray(afcSettings?.lovers)) {
         return afcSettings.lovers;
@@ -205,8 +198,7 @@ export abstract class CrossMod {
         return api.getLoverRoom(memberNumber) ?? null;
       }
 
-      const win = window as any;
-      return win.AFCLoversPrivateRoom?.[memberNumber] ?? null;
+      return window.AFCLoversPrivateRoom?.[memberNumber] ?? null;
     } catch {
       return null;
     }
