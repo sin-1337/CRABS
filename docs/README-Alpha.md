@@ -12,11 +12,9 @@
 
 ## 📥 Installation
 
-### FUSAM (Recommended)
-* Install FUSAM if you do not already have it: https://sidiousious.gitlab.io/bc-addon-loader/
-* Find the **ADD-ON** button at the top of the main settings page once you log in.
-* Scroll to the bottom where you will see the **CRABS** addon. In the far right column, select **Stable** (or your preferred branch).
-* Click Save and reload BC.
+### FUSAM (Not available)
+* The Alpha branch is not available in FUSAM.
+
 
 ### User Script (Violentmonkey / Tampermonkey)
 * Click the userscript link: [crabsloader.user.js](https://github.com/sin-1337/CRABS/raw/refs/heads/Alpha/crabsloader.user.js)
@@ -30,6 +28,20 @@ javascript:(()=>{fetch('[https://sin-1337.github.io/CRABS/Alpha/bundle.js](https
 ```
 *(Note: Remove spaces between backticks when copying)*
 Click the bookmark while on the Bondage Club page to load the mod.
+
+---
+
+## 🦀 CRABS Development Philosophy
+
+The core design philosophies of CRABS are as follows:
+1) NEVER crash the game, always fail gracefully
+2) Be a good neighbor, don't break other mods if possible
+3) Impact performance as little as possible, unless the impact is positive
+4) CRABS is not a cheat mod, only quality of life
+5) Respect consent and player wishes
+6) Be well documented
+7) CRABS is optional, do not negatively impact players who don't use it!
+8) Follow Ben's Bondage Club stated mod-rules to the letter!
 
 ---
 
@@ -71,6 +83,17 @@ Automatically detects dark or muddy player name colors and applies a high-contra
 ### 📝 Whisper+
 Send a Whisper across the map at any distance! Automatically attempts to elevate to a standard "beep" if a friend leaves the room before you hit send.
 
+### 🎵 Music Player & Live Lyrics
+Built-in Songbird integration for room background music:
+* Displays track artwork, title, and artist directly inside the drawer's Music tab.
+* Fetches and syncs real-time lyrics (via LRCLIB) and metadata updates on the fly.
+
+### 🕒 Room Departure History
+Tracks the last 50 players who left the room so you can open their WCE profiles, copy their member numbers, or send a quick beep to friends.
+
+### 🎓 Interactive Tutorial
+A guided walkthrough hosted by Sin that introduces the drawer, roster tools, chat highlights, and every settings tab at your own pace.
+
 ### 🤝 Cross-Mod Compatibility
 CRABS is designed to work seamlessly with other popular Bondage Club enhancements:
 * **BCX (Bondage Club Extension):** Respects rules and character state enforcement within the immersive roster.
@@ -80,15 +103,15 @@ CRABS is designed to work seamlessly with other popular Bondage Club enhancement
 
 ## 💻 Core Commands
 
-* <kbd>/roster [argument]</kbd> or <kbd>/crabs</kbd> — The primary command for interacting with the roster system.
+* <kbd>/roster [argument]</kbd> or <kbd>/crabs</kbd>: The primary command for interacting with the roster system.
   * *No argument:* Toggles the side drawer or opens the roster UI.
   * `count`: Displays only the room population statistics.
   * `admins`: Filters the roster to display only room administrators.
   * `vips`: Filters the roster to display only whitelisted room guests.
   * `banner`: Re-renders the room information banner.
   * `help`: Displays the in-game documentation.
-* <kbd>/whisper+ [number] [msg]</kbd> or <kbd>/w+</kbd> — Global whisper system for map rooms. Bypasses range restrictions to message anyone on the map.
-* <kbd>/dropkeys [color/all]</kbd> — Instantly drops specific keys (bronze, silver, gold) or all currently held keys in a map room.
+* <kbd>/whisper+ [number] [msg]</kbd> or <kbd>/w+</kbd>: Global whisper system for map rooms. Bypasses range restrictions to message anyone on the map.
+* <kbd>/dropkeys [color/all]</kbd>: Instantly drops specific keys (bronze, silver, gold) or all currently held keys in a map room.
 
 ---
 

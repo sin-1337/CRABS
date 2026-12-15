@@ -1,0 +1,142 @@
+#CRABS_Banner {
+  color: white;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+#CRABS_Banner * {
+  box-sizing: border-box;
+}
+
+/* Base Table Layout */
+.CRABS_banner {
+  width: 100% !important;
+  border-collapse: collapse;
+  color: white;
+}
+
+.CRABS_banner > tbody > tr > td {
+  padding: 2px;
+  text-align: center;
+  width: auto;
+  height: auto;
+  color: white;
+}
+
+.CRABS_banner_logo_container {
+  min-width: 80px;
+  width: 80px;
+  max-width: 80px;
+}
+
+.CRABS_banner_version_container {
+  max-width: 150px;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+.CRABS_dropdown_label {
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px black;
+  margin-bottom: 4px;
+  display: inline-block;
+}
+
+.CRABS_dropdown {
+  width: 100%;
+  text-align: center;
+  padding: 6px 8px;
+  font-size: 0.9em;
+  background-color: #3a364a;
+  color: white;
+  border: 1px solid #666;
+  border-radius: 6px;
+  appearance: none;
+  background-image: url("https://sin-1337.github.io/CRABS/images/down-arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+}
+
+.CRABS_dropdown:focus {
+  outline: none;
+  border-color: #888;
+  background-color: #504b5d;
+}
+
+.CRABS_banner_rosterlink,
+.CRABS_banner_tutoriallink {
+  color: #ffaa00;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Fix only the oversized popup tooltip text inside the banner */
+#CRABS_Banner .CRABS_tooltip {
+  font-size: 12px !important;
+  line-height: 1.2 !important;
+  font-weight: normal !important;
+  white-space: nowrap !important;
+  padding: 4px 8px !important;
+  text-shadow: none !important;
+}
+
+.CRABS_banner_stats {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 8px;
+  margin: 8px 0 4px 0;
+  font-size: 0.95em;
+}
+
+.CRABS_stat_item {
+  flex: 1 1 0;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  box-sizing: border-box;
+}
+
+/* Draws the thin vertical line centered between segments */
+.CRABS_stat_item + .CRABS_stat_item {
+  border-left: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.CRABS_stat_icon img,
+.CRABS_stat_icon svg {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+}
+
+#CRABS_banner_keys {
+  cursor: pointer;
+}
+
+#CRABS_banner_keys img {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  margin: 0 2px;
+}
+
+/* ==========================================================================
+   MOBILE GLOBAL SCALE DOWN
+   ========================================================================== */
+@media screen and (max-width: 1024px),
+  screen and (max-device-width: 1024px),
+  (pointer: coarse),
+  (orientation: portrait) {
+  .CRABS_banner {
+    zoom: 0.65;
+  }
+}

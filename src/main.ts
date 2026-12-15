@@ -1,247 +1,214 @@
-// main.ts
-// entry point for CRABS
-
-// import section
-import bcModSDK from "bondage-club-mod-sdk";
-import { Banner, WhisperPlus, Roster, Help, Drawer, Settings, Assets, Setup, Notification, Updater, ChatManager, PrivacyMode } from "./modules";
-
-// register the mod
-const CRABS = bcModSDK.registerMod({
-	name: __NICKNAME__,
-	fullName: __NAME__,
-	version: __VERSION__,
-	repository: "https://github.com/sin-1337/CRABS",
-});
-
-// print version early, so you know what version is running even if it fails.
-console.log(`CRABS v${__VERSION__} Loading`); // do not remove
-
-// Initialize all core modules
-const SETTINGS = new Settings(CRABS);
-const BANNER = new Banner(CRABS);
-const WHISPERPLUS = new WhisperPlus(CRABS);
-const ROSTER = new Roster(CRABS);
-const HELP = new Help(CRABS);
-new PrivacyMode(CRABS);
-new ChatManager(CRABS, ROSTER);
-new Drawer(CRABS, ROSTER, HELP, WHISPERPLUS);
-
-// Initialize the crash-proof Setup module to handle lifecycle hooks and room tracking
-const SETUP = new Setup(CRABS, ROSTER, BANNER);
-new Updater(CRABS, __VERSION__);
-
-WHISPERPLUS.setupHooks();
-SETTINGS.syncGameState();
-
-// print version and confirm load success in console
-console.log(`CRABS v${__VERSION__} Loaded`); // do not remove
-
 /**
- * Validates and processes basic mod commands.
+ * CRABS Main Entry Point
  *
- * @param {string} commandArguments - The string of arguments passed to the command.
- * @returns {boolean} Returns true if the command should proceed to the next handler, false otherwise.
+ * Bootstraps the CRABS mod inside the Bondage Club client environment.
+ * Guards against multiple injection vectors (FUSAM, userscripts, bookmarklets),
+ * registers the mod with BCModSDK, wires base-class static delegates,
+ * instantiates core feature modules, binds CLI commands, and activates
+ * runtime state synchronization.
+ *
+ * @module main
  */
-function argcheck(commandArguments: string): boolean {
-	const splitArgs = commandArguments.toLowerCase().split(" ");
-	const arg = splitArgs[0];
 
-	if (arg === "help") {
-		HELP.buildui(HELP.showHelp(), "CRABS_Help");
-		const HELPBUTTON = document.getElementById("CRABS_Help_Icon");
-		if (HELPBUTTON) HELPBUTTON.style.display = "none";
-		return false;
-	} else if (arg === "version") {
-		ChatRoomSendLocal(`${__NAME__} (${__NICKNAME__}) <br>Version: ${__VERSION__}`);
-		return false;
-	} else if (arg === "banner") {
-		SETUP.drawbanner();
-		return false;
-	}
+import bcModSDK from "bondage-club-mod-sdk";
+import {
+  Banner,
+  ChatManager,
+  CLI,
+  Drawer,
+  Help,
+  Performance,
+  PrivacyMode,
+  Roster,
+  Settings,
+  Orchestrator,
+  Updater,
+  WhisperPlus,
+  Tutorial,
+  MusicPlayer,
+} from "modules";
 
-	// Allowlist of words that are allowed to print the roster to the chat log
-	const validPrintArgs = ["print", "count", "admins", "vips", "all"];
+// Global build-time constants injected via bundler (e.g. Rollup / esbuild / Webpack)
+declare const __NICKNAME__: string;
+declare const __NAME__: string;
+declare const __VERSION__: string;
 
-	// If there's no argument, or it's a valid print argument, return true to build the roster
-	if (arg === "" || validPrintArgs.includes(arg)) {
-		return true;
-	}
-
-	// If it's a nonsense word, catch it here and return false so the roster doesn't print
-	ChatRoomSendLocal(`Unrecognized argument: '${arg}'. Try '/roster help'`);
-	return false;
+declare global {
+  interface Window {
+    __CRABS_LOADED__?: boolean;
+    __CRABS_LOADER__?: string;
+    FUSAM?: unknown;
+    fusam?: unknown;
+    unsafeWindow?: Window;
+    CRABS?: {
+      sdk: ReturnType<typeof bcModSDK.registerMod>;
+      settings: Settings;
+      drawer: Drawer;
+      banner: Banner;
+      whisperPlus: WhisperPlus;
+      roster: Roster;
+      help: Help;
+      tutorial: Tutorial;
+      orchestrator: Orchestrator;
+      performance: Performance;
+      music: MusicPlayer;
+    };
+  }
 }
 
 /**
- * Redirects a command to its corresponding action.
+ * Inspects the execution context, global namespace markers, active script tags,
+ * and current call stack frames to identify which loader or injection method
+ * triggered script execution.
  *
- * @param {string} command - The tag of the command to redirect.
- * @param {string} commandArguments - The arguments to pass to the command action.
+ * @function detectLoaderMethod
+ * @returns {string} Human-readable descriptor of the identified loader mechanism.
+ */
+function detectLoaderMethod(): string {
+  // Check for FUSAM global exposure
+  if (
+    typeof window.FUSAM !== "undefined" ||
+    typeof window.fusam !== "undefined"
+  ) {
+    return "FUSAM Mod Manager";
+  }
+
+  // Inspect the active script tag source if present
+  const currentScript = document.currentScript as HTMLScriptElement | null;
+  if (currentScript?.src) {
+    if (
+      currentScript.src.startsWith("blob:") ||
+      currentScript.src.startsWith("data:")
+    ) {
+      return "Userscript Manager (Blob/Data Injection)";
+    }
+    if (
+      currentScript.src.includes("tampermonkey") ||
+      currentScript.src.includes("violentmonkey")
+    ) {
+      return "Userscript Manager";
+    }
+    return `External Script (${currentScript.src})`;
+  }
+
+  // Inspect stack trace signatures
+  const stack = new Error().stack || "";
+  if (
+    stack.includes("chrome-extension://") ||
+    stack.includes("moz-extension://")
+  ) {
+    return "Browser Extension Direct Inject";
+  }
+  if (stack.includes("userscript.html") || stack.includes("tampermonkey")) {
+    return "Userscript Manager";
+  }
+
+  return "Console / Bookmarklet / Direct Injection";
+}
+
+// ─────────────────────────────────────────────────────────────
+// Bootstrap Entry Guard & Initialization Routine
+// ─────────────────────────────────────────────────────────────
+
+/**
+ * Primary self-executing bootstrap routine. Validates single-instance execution
+ * guards, registers with BCModSDK, mounts submodules, and exposes the global debug API.
+ *
+ * @function bootstrap
  * @returns {void}
  */
-function commandRedirect(command: string, commandArguments: string): void {
-	for (let [_unused, COMMAND] of Commands.entries()) {
-		if (COMMAND.Tag === command) {
-			COMMAND.Action(commandArguments, command);
-			break;
-		}
-	}
-}
+(() => {
+  // Check both internal window marker and BCModSDK registry
+  const isAlreadyRegistered =
+    typeof bcModSDK !== "undefined" &&
+    bcModSDK.getModsInfo().some((mod) => mod.name === __NICKNAME__);
 
-// implements the whisper+ command
-CommandCombine([
-	{
-		Tag: "whisper+",
-		Description: "Enables the /whisper+ command that does global whisper in a map room",
-		Action: (commandArguments: string, command: string) => {
-			WHISPERPLUS.whisperplus(commandArguments, command);
-		},
-	},
-]);
+  if (window.__CRABS_LOADED__ || isAlreadyRegistered) {
+    const currentLoader = detectLoaderMethod();
+    const originalLoader = window.__CRABS_LOADER__ || "Unknown Origin";
 
-// implements the /w+ command as a synonym for the whisper+ command
-CommandCombine([
-	{
-		Tag: "w+",
-		Description:
-			"Enables the /w+ command that does global whisper in a map room",
-		Action: (commandArguments: string) => {
-			commandRedirect("whisper+", commandArguments);
-		},
-	},
-]);
+    console.warn(
+      `[CRABS] Injection collision detected: Attempted reload via "${currentLoader}", ` +
+        `but CRABS is already active (originally loaded via "${originalLoader}"). Aborting.`,
+    );
+    return;
+  }
 
-// implements the /crabs command as a synonym for /roster
-CommandCombine([
-	{
-		Tag: "crabs",
-		Description: "Open the CRABS Roster.",
-		Action: (commandArguments: string) => {
-			commandRedirect("roster", commandArguments);
-		},
-	},
-]);
+  // Record active loader context and set guard flag
+  const loaderMethod = detectLoaderMethod();
+  window.__CRABS_LOADED__ = true;
+  window.__CRABS_LOADER__ = loaderMethod;
 
-// who the heck knows what this does... clearly Sin was sleep deprived.
-CommandCombine([
-	{
-		Tag: "crab",
-		Description: "Uh oh! Sin left a highly unstable debug command in! It's highly volatile, could do just about anything... even make noise!",
-		Action: (commandArguments: string) => {
-			const trimmedArgs = commandArguments.trim().toLowerCase();
+  console.log(`[CRABS] Bootstrapping v${__VERSION__} (via ${loaderMethod})`);
 
-			if (!trimmedArgs) {
-				const noArgMessages = [
-					"The crab is confused. Maybe try telling it what to do?",
-					"The crab clicks its claws at you. Maybe try giving it an argument?",
-					"A tiny crab scuttles by, ignores you, and disappears into a hole. It seems to want a command.",
-					"You shout at the crab. It does nothing. It looks like it's waiting for a specific word.",
-					"The crab is currently on lunch break. Try back later with some instructions.",
-					"ERROR: Crab not found. Please provide an argument to locate the crab.",
-				];
-				ChatRoomSendLocal(noArgMessages[Math.floor(Math.random() * noArgMessages.length)]);
-				return;
-			}
+  // Register the mod instance with Bondage Club Mod SDK
+  const CRABS = bcModSDK.registerMod({
+    name: __NICKNAME__,
+    fullName: __NAME__,
+    version: __VERSION__,
+    repository: "https://github.com/sin-1337/CRABS",
+  });
 
-			if (trimmedArgs === "rave") {
-				Assets.PlayAudio("rave");
-				Drawer.RaveTab();
-				Notification.send({
-					message: "🦀 RAVE TIME! 🦀",
-					image: "rave",
-					duration: 10000
-				});
-				return;
-			}
+  // ─────────────────────────────────────────────────────────────
+  // Module Instantiation
+  // ─────────────────────────────────────────────────────────────
 
-			const failMessages = [
-				`Trying it... nope, not that one.`,
-				`The crab looks confused. '${commandArguments}'? Is that even a word?`,
-				`You try to make the crab ${commandArguments}. It pinches you in response. Ouch!`,
-				`The crab tries its best to ${commandArguments}, but it just ends up spinning in circles.`,
-				"The crab remains unimpressed.",
-			];
-			ChatRoomSendLocal(failMessages[Math.floor(Math.random() * failMessages.length)]);
-		},
-	},
-]);
+  const SETTINGS = new Settings(CRABS);
+  Settings.onLanguageChanged = () => {
+    Orchestrator.redrawBanner();
+  };
 
-// implements the /roster command
-CommandCombine([
-	{
-		Tag: "roster",
-		Description: "Open the CRABS Roster.",
-		Action: (commandArguments: string) => {
-			if (Settings.instance.data.rosterOpensDrawer && !commandArguments) {
-				Drawer.updateVisibility();
-				Drawer.toggle();
-				return;
-			}
+  const BANNER = new Banner(CRABS);
+  const WHISPERPLUS = new WhisperPlus(CRABS);
+  const ROSTER = new Roster(CRABS);
+  const HELP = new Help(CRABS);
+  const TUTORIAL = new Tutorial(CRABS);
+  const DRAWER = new Drawer(CRABS);
+  const MUSIC = new MusicPlayer(CRABS);
 
-			if (argcheck(commandArguments)) {
-				ROSTER.buildui(ROSTER.buildroster(commandArguments), "CRABS_Roster");
+  new PrivacyMode(CRABS);
+  new ChatManager(CRABS, ROSTER);
 
-				// call this to set the whisper plus event in the roster ui
-				WHISPERPLUS.buildui();
-				ROSTER.initScrollingOverflow();
-			}
-			const elements = document.querySelectorAll<HTMLDivElement>(
-				"div.ChatMessageNonDialogue",
-			);
+  // Lifecycle manager handling room transitions and safe hook recovery
+  const ORCHESTRATOR = new Orchestrator(CRABS, ROSTER, BANNER);
+  new Updater(CRABS, __VERSION__);
+  const PERFORMANCE = new Performance(CRABS);
 
-			elements.forEach((element) => {
-				element.style.overflow = "visible";
-			});
-		},
-	},
-]);
+  // Register command-line interface commands
+  new CLI({
+    crabs: CRABS,
+    whisperPlus: WHISPERPLUS,
+    roster: ROSTER,
+    help: HELP,
+    orchestrator: ORCHESTRATOR,
+    performance: PERFORMANCE,
+    tutorial: TUTORIAL,
+  });
 
-// implements /dropkeys command
-CommandCombine([
-	{
-		Tag: "dropkeys",
-		Description:
-			"Drops the specified keys: gold, silver, or bronze. You can also use all.",
-		Action: (commandArguments: string) => {
-			const splitArgs = commandArguments.toLowerCase().split(" ");
-			if (splitArgs.length < 1) {
-				ChatRoomSendLocal(
-					`You must supply which key to drop, or 'all' to drop them all.`,
-				);
-				return;
-			}
-			if (!ChatRoomMapViewIsActive()) {
-				ChatRoomSendLocal(`Key only work on a map...`);
-				return;
-			}
-			for (let index = 0; index < splitArgs.length; index++) {
-				if (splitArgs[index] == "bronze" || splitArgs[index] == "all") {
-					if (Player.MapData.PrivateState.HasKeyBronze) {
-						Player.MapData.PrivateState.HasKeyBronze = false;
-						ChatRoomSendLocal(`Bronze key dropped.`);
-					}
-				}
-				if (splitArgs[index] == "silver" || splitArgs[index] == "all") {
-					if (Player.MapData.PrivateState.HasKeySilver) {
-						Player.MapData.PrivateState.HasKeySilver = false;
-						ChatRoomSendLocal(`Silver key dropped.`);
-					}
-				}
-				if (splitArgs[index] == "gold" || splitArgs[index] == "all") {
-					if (Player.MapData.PrivateState.HasKeyGold) {
-						Player.MapData.PrivateState.HasKeyGold = false;
-						ChatRoomSendLocal(`Gold key dropped.`);
-					}
-				}
-				if (
-					splitArgs[index] != "bronze" &&
-					splitArgs[index] != "silver" &&
-					splitArgs[index] != "gold" &&
-					splitArgs[index] != "all"
-				) {
-					ChatRoomSendLocal(`Argument '${splitArgs[index]}', was not understood.`);
-				}
-			}
-		},
-	},
-]);
+  // ─────────────────────────────────────────────────────────────
+  // Post-Init Hook Activation & State Sync
+  // ─────────────────────────────────────────────────────────────
+
+  WHISPERPLUS.setupHooks();
+  SETTINGS.syncGameState();
+
+  // Expose mod handles to DevTools console (supports userscript sandboxes)
+  const targetWindow =
+    typeof window.unsafeWindow !== "undefined" ? window.unsafeWindow : window;
+
+  targetWindow.CRABS = {
+    sdk: CRABS,
+    settings: SETTINGS,
+    drawer: DRAWER,
+    banner: BANNER,
+    whisperPlus: WHISPERPLUS,
+    roster: ROSTER,
+    help: HELP,
+    tutorial: TUTORIAL,
+    orchestrator: ORCHESTRATOR,
+    performance: PERFORMANCE,
+    music: MUSIC,
+  };
+
+  console.log(`CRABS v${__VERSION__} Loaded successfully`);
+})();

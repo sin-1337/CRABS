@@ -1,0 +1,291 @@
+<div class="CRABS_help_container" id="crabs_help_top">
+  <div id="CRABS_help_main">
+  <div class="CRABS_help_title_container">
+    <div id="CRABS_help_secret_logo" class="CRABS_help_secret_logo">{{Logo}}</div>
+    <div class="CRABS_help_title">{{Help_Title}}</div>
+    <div style="margin-top: 0.5rem; display: flex; justify-content: center; gap: 0.85rem; align-items: center;">
+      <a href="https://github.com/sin-1337/CRABS/blob/{{Branch}}/changelog.md" target="_blank" class="CRABS_changelog_link">{{t:header.view_changelog}}</a>
+      <span style="opacity: 0.45;">•</span>
+      <a href="javascript:void(0);" id="CRABS_help_tutorial_link" class="CRABS_changelog_link">{{t:header.start_tutorial}}</a>
+    </div>
+  </div>
+  <!-- Table of Contents -->
+  <nav class="CRABS_help_toc">
+    <a href="#crabs_help_features" class="CRABS_toc_chip">{{t:sections.key_features}}</a>
+    <a href="#crabs_help_status" class="CRABS_toc_chip">{{t:sections.status_badges}}</a>
+    <a href="#crabs_help_relations" class="CRABS_toc_chip">{{t:sections.relational_icons}}</a>
+    <a href="#crabs_help_integrations" class="CRABS_toc_chip">{{t:sections.integrations}}</a>
+    <a href="#crabs_help_commands" class="CRABS_toc_chip">{{t:sections.core_commands}}</a>
+    <a href="#crabs_help_interactions" class="CRABS_toc_chip">{{t:sections.interactions}}</a>
+    <a href="#crabs_help_settings" class="CRABS_toc_chip">{{t:sections.settings_overview}}</a>
+  </nav>
+  <!-- Key Features Grid (Hidden: directly below TOC) -->
+  <div id="crabs_help_features" class="CRABS_help_section">
+    <div class="CRABS_help_header">
+      <span>{{t:sections.key_features}}</span>
+    </div>
+    <div class="CRABS_feature_grid">
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.drawer_title}}</div>
+        <div class="CRABS_help_description">{{t:features.drawer_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.music_title}}</div>
+        <div class="CRABS_help_description">{{t:features.music_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.history_title}}</div>
+        <div class="CRABS_help_description">{{t:features.history_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.compass_title}}</div>
+        <div class="CRABS_help_description">{{t:features.compass_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.keys_title}}</div>
+        <div class="CRABS_help_description">{{t:features.keys_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.whisper_title}}</div>
+        <div class="CRABS_help_description">{{t:features.whisper_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.normalizer_title}}</div>
+        <div class="CRABS_help_description">{{t:features.normalizer_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.chat_title}}</div>
+        <div class="CRABS_help_description">{{t:features.chat_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.notifications_title}}</div>
+        <div class="CRABS_help_description">{{t:features.notifications_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.privacy_title}}</div>
+        <div class="CRABS_help_description">{{t:features.privacy_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.performance_title}}</div>
+        <div class="CRABS_help_description">{{t:features.performance_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.crossmod_title}}</div>
+        <div class="CRABS_help_description">{{t:features.crossmod_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.i18n_title}}</div>
+        <div class="CRABS_help_description">{{t:features.i18n_desc}}</div>
+      </div>
+    </div>
+  </div>
+  <!-- Status & Badges -->
+  <div id="crabs_help_status" class="CRABS_help_section">
+    <div class="CRABS_help_header">
+      <span>{{t:sections.status_badges}}</span>
+      <a href="#crabs_help_top" class="CRABS_help_back_to_top" title="{{t:controls.back_to_top}}">▲ {{t:controls.back_to_top}}</a>
+    </div>
+    <div class="CRABS_help_grid">
+      <div class="CRABS_help_item">{{Badge_Admin}} {{t:badges.admin}}</div>
+      <div class="CRABS_help_item">{{Badge_VIP}} {{t:badges.vip}}</div>
+      <div class="CRABS_help_item">{{Badge_Player}} {{t:badges.player}}</div>
+    </div>
+    <div class="CRABS_help_description" style="margin-top: 1.2rem;">
+      {{t:status.indicators_desc}}
+    </div>
+  </div>
+  <!-- Relational Icons -->
+  <div id="crabs_help_relations" class="CRABS_help_section">
+    <div class="CRABS_help_header">
+      <span>{{t:sections.relational_icons}}</span>
+      <a href="#crabs_help_top" class="CRABS_help_back_to_top" title="{{t:controls.back_to_top}}">▲ {{t:controls.back_to_top}}</a>
+    </div>
+    <div class="CRABS_help_grid">
+      <div class="CRABS_help_item">{{Icon_You}} {{t:relations.you}}</div>
+      <div class="CRABS_help_item">{{Icon_Owner}} {{t:relations.owner}}</div>
+      <div class="CRABS_help_item">{{Icon_Sub}} {{t:relations.sub}}</div>
+      <div class="CRABS_help_item">{{Icon_Trial}} {{t:relations.trial}}</div>
+      <div class="CRABS_help_item">{{Icon_Lover}} {{t:relations.lover}}</div>
+      <div class="CRABS_help_item">{{Icon_Family}} {{t:relations.family}}</div>
+      <div class="CRABS_help_item">{{Icon_Friend}} {{t:relations.friend}}</div>
+      <div class="CRABS_help_item">{{Icon_Whitelist}} {{t:relations.whitelist}}</div>
+      <div class="CRABS_help_item">{{Icon_Blacklist}} {{t:relations.blacklist}}</div>
+      <div class="CRABS_help_item">{{Icon_Ghost}} {{t:relations.ghost}}</div>
+    </div>
+  </div>
+  <!-- Integrations Section -->
+  <div id="crabs_help_integrations" class="CRABS_help_section">
+    <div class="CRABS_help_header">
+      <span>{{t:sections.integrations}}</span>
+      <a href="#crabs_help_top" class="CRABS_help_back_to_top" title="{{t:controls.back_to_top}}">▲ {{t:controls.back_to_top}}</a>
+    </div>
+    <div class="CRABS_integration_list">
+      <div class="CRABS_integration_item">
+        <div class="CRABS_integration_lead">
+          <span class="CRABS_mod_indicator {{Status_BCTweaks}}"></span>
+          <span class="CRABS_mod_name">BCTweaks</span>
+        </div>
+        <div class="CRABS_integration_detail">
+          {{Icon_BestFriend}}
+          <span>{{t:relations.bestfriend}}</span>
+        </div>
+      </div>
+      <div class="CRABS_integration_item">
+        <div class="CRABS_integration_lead">
+          <span class="CRABS_mod_indicator {{Status_AFC}}"></span>
+          <span class="CRABS_mod_name">AFC</span>
+        </div>
+        <div class="CRABS_integration_detail">
+          {{Icon_LoverExtended}}
+          <span>{{t:relations.lover_extended}}</span>
+        </div>
+      </div>
+      <div class="CRABS_integration_item">
+        <div class="CRABS_integration_lead">
+          <span class="CRABS_mod_indicator {{Status_WCE}}"></span>
+          <span class="CRABS_mod_name">WCE</span>
+        </div>
+        <div class="CRABS_integration_detail">
+          <span class="CRABS_help_description">{{t:integrations.wce_desc}}</span>
+        </div>
+      </div>
+      <div class="CRABS_integration_item">
+        <div class="CRABS_integration_lead">
+          <span class="CRABS_mod_indicator {{Status_BCX}}"></span>
+          <span class="CRABS_mod_name">BCX</span>
+        </div>
+        <div class="CRABS_integration_detail">
+          <span class="CRABS_help_description">{{t:integrations.bcx_desc}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Core Commands -->
+  <div id="crabs_help_commands" class="CRABS_help_section">
+    <div class="CRABS_help_header">
+      <span>{{t:sections.core_commands}}</span>
+      <a href="#crabs_help_top" class="CRABS_help_back_to_top" title="{{t:controls.back_to_top}}">▲ {{t:controls.back_to_top}}</a>
+    </div>
+    <div class="CRABS_help_feature">
+      <span class="CRABS_help_command">/crabs [subcommand]</span>
+      <div class="CRABS_help_description">
+        {{t:commands.crabs_desc}}
+      </div>
+      <div class="CRABS_help_arguments">
+        <b>{{t:commands.args_label}}</b><br>
+        • <span class="CRABS_help_command">roster</span> - {{t:commands.arg_roster}}<br>
+        • <span class="CRABS_help_command">history</span> - {{t:commands.arg_history}}<br>
+        • <span class="CRABS_help_command">keys</span> - {{t:commands.arg_keys}}<br>
+        • <span class="CRABS_help_command">banner</span> - {{t:commands.arg_banner}}<br>
+        • <span class="CRABS_help_command">help</span> - {{t:commands.arg_help}}
+      </div>
+    </div>
+    <div class="CRABS_help_feature">
+      <span class="CRABS_help_command">/whisper+ [number] [msg]</span> or <span class="CRABS_help_command">/w+</span>
+      <div class="CRABS_help_description">
+        {{t:commands.whisper_desc}}
+      </div>
+    </div>
+    <div class="CRABS_help_feature">
+      <span class="CRABS_help_command">/dropkeys [color|all]</span>
+      <div class="CRABS_help_description">
+        {{t:commands.dropkeys_desc}}
+      </div>
+    </div>
+  </div>
+  <!-- Interactions & Navigation -->
+  <div id="crabs_help_interactions" class="CRABS_help_section">
+    <div class="CRABS_help_header">
+      <span>{{t:sections.interactions}}</span>
+      <a href="#crabs_help_top" class="CRABS_help_back_to_top" title="{{t:controls.back_to_top}}">▲ {{t:controls.back_to_top}}</a>
+    </div>
+    <ul class="CRABS_help_list">
+      <li>{{t:interactions.click_badge}}</li>
+      <li>{{t:interactions.click_name}}</li>
+      <li>{{t:interactions.click_id}}</li>
+      <li>{{t:interactions.history_panel}}</li>
+      <li>{{t:interactions.music_panel}}</li>
+      <li>{{t:interactions.font_hover}}</li>
+      <li>{{t:interactions.key_panel}}</li>
+      <li>{{t:interactions.live_sorting}}</li>
+      <li>{{t:interactions.drawer_layouts}}</li>
+      <li>{{t:interactions.reverse_hover}}</li>
+      <li>{{t:interactions.shortcuts}}</li>
+    </ul>
+  </div>
+  <!-- Settings Detailed Overview -->
+  <div id="crabs_help_settings" class="CRABS_help_section" style="border-bottom: none;">
+    <div class="CRABS_help_header">
+      <span>{{t:sections.settings_overview}}</span>
+      <a href="#crabs_help_top" class="CRABS_help_back_to_top" title="{{t:controls.back_to_top}}">▲ {{t:controls.back_to_top}}</a>
+    </div>
+    <div class="CRABS_help_description" style="margin-bottom: 1rem;">
+      {{Settings_Intro}}
+    </div>
+    <div class="CRABS_help_subheader">{{t:sections.general}}</div>
+    <ul class="CRABS_help_list">
+      <li>{{t:settings_guide.general_update}}</li>
+      <li>{{t:settings_guide.general_perf_mode}}</li>
+      <li>{{t:settings_guide.general_banner}}</li>
+      <li>{{t:settings_guide.general_halo}}</li>
+      <li>{{t:settings_guide.general_keybinds}}</li>
+    </ul>
+    <div class="CRABS_help_subheader">{{t:sections.drawer}}</div>
+    <ul class="CRABS_help_list">
+      <li>{{t:settings_guide.drawer_enable}}</li>
+      <li>{{t:settings_guide.drawer_toggle_cmd}}</li>
+      <li>{{t:settings_guide.drawer_tab}}</li>
+      <li>{{t:settings_guide.drawer_logo_anim}}</li>
+      <li>{{t:settings_guide.drawer_compact}}</li>
+      <li>{{t:settings_guide.drawer_close_whisper}}</li>
+      <li>{{t:settings_guide.drawer_close_chat}}</li>
+      <li>{{t:settings_guide.drawer_focus}}</li>
+      <li>{{t:settings_guide.drawer_autoscroll}}</li>
+    </ul>
+    <div class="CRABS_help_subheader">{{t:sections.immersion}}</div>
+    <ul class="CRABS_help_list">
+      <li>{{t:settings_guide.immersion_lock}}</li>
+      <li>{{t:settings_guide.immersion_blind}}</li>
+      <li>{{t:settings_guide.immersion_gag}}</li>
+      <li>{{t:settings_guide.immersion_bcx}}</li>
+    </ul>
+    <div class="CRABS_help_subheader">{{t:sections.maps}}</div>
+    <ul class="CRABS_help_list">
+      <li>{{t:settings_guide.maps_compass}}</li>
+      <li>{{t:settings_guide.maps_superzoom}}</li>
+    </ul>
+    <div class="CRABS_help_subheader">{{t:sections.chat}}</div>
+    <ul class="CRABS_help_list">
+      <li>{{t:settings_guide.chat_mentions}}</li>
+      <li>{{t:settings_guide.chat_notifications}}</li>
+      <li>{{t:settings_guide.chat_caps_match}}</li>
+      <li>{{t:settings_guide.chat_color_match}}</li>
+      <li>{{t:settings_guide.chat_custom_words}}</li>
+      <li>{{t:settings_guide.chat_ignore_phrases}}</li>
+      <li>{{t:settings_guide.chat_highlight_color}}</li>
+      <li>{{t:settings_guide.chat_auto_beep}}</li>
+      <li>{{t:settings_guide.chat_whisper_always}}</li>
+      <li>{{t:settings_guide.chat_whisper_regular_elevate}}</li>
+      <li>{{t:settings_guide.chat_links}}</li>
+      <li>{{t:settings_guide.chat_normalize_font}}</li>
+    </ul>
+    <div class="CRABS_help_subheader">{{t:sections.config}}</div>
+    <ul class="CRABS_help_list">
+      <li>{{t:settings_guide.config_cloud_sync}}</li>
+      <li>{{t:settings_guide.config_delete_server}}</li>
+      <li>{{t:settings_guide.config_export_import}}</li>
+    </ul>
+  </div>
+  </div>
+  <!-- Secret CRABS Checklist Dashboard -->
+  <div id="CRABS_checklist_panel" class="CRABS_checklist_panel" style="display: none;">
+    <div class="CRABS_checklist_header">
+      <div class="CRABS_checklist_title">{{t:checklist.title}}</div>
+      <div class="CRABS_checklist_actions">
+        <input id="CRABS_checklist_code_input" class="CRABS_checklist_code_input" type="text" autocomplete="off" spellcheck="false" />
+        <button id="CRABS_checklist_back" class="CRABS_checklist_back_btn" type="button">{{t:checklist.back_to_help}}</button>
+      </div>
+    </div>
+    <div id="CRABS_checklist_rows" class="CRABS_checklist_rows"></div>
+  </div>
+</div>

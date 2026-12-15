@@ -1,0 +1,1942 @@
+{
+    "headers": {
+        "chapters": {
+            "en": "Chapters",
+            "cn": "章节",
+            "de": "Kapitel",
+            "fr": "Chapitres",
+            "ru": "Главы",
+            "tw": "章節",
+            "uk": "Розділи"
+        }
+    },
+    "chapters": {
+        "basics": {
+            "en": "Welcome",
+            "cn": "欢迎",
+            "de": "Willkommen",
+            "fr": "Bienvenue",
+            "ru": "Добро пожаловать",
+            "tw": "歡迎",
+            "uk": "Ласкаво просимо"
+        },
+        "banner": {
+            "en": "Room Banner",
+            "cn": "房间横幅",
+            "de": "Raumbanner",
+            "fr": "Bannière de salle",
+            "ru": "Баннер комнаты",
+            "tw": "房間橫幅",
+            "uk": "Банер кімнати"
+        },
+        "drawer": {
+            "en": "Roster Drawer",
+            "cn": "名单抽屉",
+            "de": "Roster-Schublade",
+            "fr": "Tiroir du roster",
+            "ru": "Выдвижная панель",
+            "tw": "名單抽屜",
+            "uk": "Висувна панель"
+        },
+        "hover": {
+            "en": "Hover & Tracking",
+            "cn": "悬停与追踪",
+            "de": "Hover & Verfolgung",
+            "fr": "Survol et suivi",
+            "ru": "Наведение и слежение",
+            "tw": "懸停與追蹤",
+            "uk": "Наведення та стеження"
+        },
+        "keys": {
+            "en": "Map Keys",
+            "cn": "地图钥匙",
+            "de": "Kartenschlüssel",
+            "fr": "Clés de carte",
+            "ru": "Ключи карты",
+            "tw": "地圖鑰匙",
+            "uk": "Ключі карти"
+        },
+        "settings": {
+            "en": "Settings Guide",
+            "cn": "设置指南",
+            "de": "Einstellungs-Guide",
+            "fr": "Guide des paramètres",
+            "ru": "Руководство по настройкам",
+            "tw": "設定指南",
+            "uk": "Посібник з налаштувань"
+        },
+        "reference": {
+            "en": "Commands & Help",
+            "cn": "命令与帮助",
+            "de": "Befehle & Hilfe",
+            "fr": "Commandes et aide",
+            "ru": "Команды и справка",
+            "tw": "指令與幫助",
+            "uk": "Команди та довідка"
+        }
+    },
+    "sections": {
+        "settings_overview": {
+            "en": "Overview & Buttons",
+            "cn": "概览与按钮",
+            "de": "Übersicht & Buttons",
+            "fr": "Aperçu et boutons",
+            "ru": "Обзор и кнопки",
+            "tw": "概覽與按鈕",
+            "uk": "Огляд і кнопки"
+        },
+        "settings_general": {
+            "en": "General",
+            "cn": "通用",
+            "de": "Allgemein",
+            "fr": "Général",
+            "ru": "Общие",
+            "tw": "通用",
+            "uk": "Загальні"
+        },
+        "settings_drawer": {
+            "en": "Drawer",
+            "cn": "抽屉",
+            "de": "Schublade",
+            "fr": "Tiroir",
+            "ru": "Панель",
+            "tw": "抽屜",
+            "uk": "Панель"
+        },
+        "settings_immersion": {
+            "en": "Immersion",
+            "cn": "沉浸模式",
+            "de": "Immersion",
+            "fr": "Immersion",
+            "ru": "Погружение",
+            "tw": "沉浸模式",
+            "uk": "Занурення"
+        },
+        "settings_maps": {
+            "en": "Maps",
+            "cn": "地图",
+            "de": "Karten",
+            "fr": "Cartes",
+            "ru": "Карты",
+            "tw": "地圖",
+            "uk": "Карти"
+        },
+        "settings_chat": {
+            "en": "Chat & Highlights",
+            "cn": "聊天与高亮",
+            "de": "Chat & Hervorhebung",
+            "fr": "Chat et surbrillance",
+            "ru": "Чат и подсветка",
+            "tw": "聊天與高亮",
+            "uk": "Чат і підсвічування"
+        },
+        "settings_config": {
+            "en": "Config & Sync",
+            "cn": "配置与同步",
+            "de": "Konfiguration & Sync",
+            "fr": "Config et synchro",
+            "ru": "Конфиг и синхронизация",
+            "tw": "配置與同步",
+            "uk": "Конфіг і синхронізація"
+        }
+    },
+    "controls": {
+        "prev": {
+            "en": "Back",
+            "cn": "返回",
+            "de": "Zurück",
+            "fr": "Retour",
+            "ru": "Назад",
+            "tw": "返回",
+            "uk": "Назад"
+        },
+        "next": {
+            "en": "Next",
+            "cn": "下一步",
+            "de": "Weiter",
+            "fr": "Suivant",
+            "ru": "Далее",
+            "tw": "下一步",
+            "uk": "Далі"
+        },
+        "finish": {
+            "en": "Finish",
+            "cn": "完成",
+            "de": "Fertig",
+            "fr": "Terminer",
+            "ru": "Готово",
+            "tw": "完成",
+            "uk": "Готово"
+        },
+        "close": {
+            "en": "Close Tutorial",
+            "cn": "关闭教程",
+            "de": "Tutorial schließen",
+            "fr": "Fermer le tutoriel",
+            "ru": "Закрыть обучение",
+            "tw": "關閉教學",
+            "uk": "Закрити навчання"
+        }
+    },
+    "skits": {
+        "backtrack": {
+            "0": {
+                "en": "Okay, let's revisit that!",
+                "cn": "好的，我们再看一遍！",
+                "de": "Okay, schauen wir uns das nochmal an!",
+                "fr": "D'accord, revoyons cela !",
+                "ru": "Хорошо, давай вернёмся к этому!",
+                "tw": "好的，我們再看一遍！",
+                "uk": "Гаразд, повернімося до цього!"
+            },
+            "1": {
+                "en": "Sure, let me go over that again!",
+                "cn": "当然，我再讲一遍！",
+                "de": "Klar, ich erkläre das nochmal!",
+                "fr": "Bien sûr, laisse-moi réexpliquer !",
+                "ru": "Конечно, сейчас повторю!",
+                "tw": "當然，我再講一遍！",
+                "uk": "Звісно, зараз повторю!"
+            },
+            "2": {
+                "en": "Alright then, I'll repeat that for you.",
+                "cn": "好吧，那我为你重复一遍。",
+                "de": "Na gut, dann wiederhole ich das für dich.",
+                "fr": "Très bien, je vais répéter ça pour toi.",
+                "ru": "Ладно, повторю для тебя ещё раз.",
+                "tw": "好吧，那我為你重複一遍。",
+                "uk": "Гаразд, повторю для тебе ще раз."
+            },
+            "3": {
+                "en": "No problem! Let's take another look at that.",
+                "cn": "没问题！我们再看看那部分。",
+                "de": "Kein Problem! Schauen wir uns das nochmal an.",
+                "fr": "Pas de souci ! Jetons-y un autre coup d'œil.",
+                "ru": "Без проблем! Давай посмотрим ещё раз.",
+                "tw": "沒問題！我們再看看那部分。",
+                "uk": "Без проблем! Погляньмо ще раз."
+            },
+            "4": {
+                "en": "Happy to rewind! Let's check that one more time.",
+                "cn": "很乐意倒带！我们再检查一遍。",
+                "de": "Gerne spule ich zurück! Schauen wir nochmal.",
+                "fr": "Avec plaisir ! Revérifions ça ensemble.",
+                "ru": "С радостью отмотаю назад! Проверим ещё разок.",
+                "tw": "很樂意倒帶！我們再檢查一遍。",
+                "uk": "Із радістю перемотаю назад! Перевірмо ще раз."
+            }
+        },
+        "poke_body": {
+            "0": {
+                "en": "Hey, don't click on me, that's annoying!",
+                "cn": "喂，别点我啦，很烦的！",
+                "de": "Hey, klick mich nicht an, das nervt!",
+                "fr": "Hé, ne me clique pas dessus, c'est agaçant !",
+                "ru": "Эй, не тыкай в меня, это раздражает!",
+                "tw": "喂，別點我啦，很煩的！",
+                "uk": "Гей, не тицяй у мене, це дратує!"
+            },
+            "1": {
+                "en": "Excuse me! My dress is not a button!",
+                "cn": "不好意思！我的裙子不是按钮！",
+                "de": "Entschuldigung! Mein Kleid ist kein Knopf!",
+                "fr": "Excuse-moi ! Ma robe n'est pas un bouton !",
+                "ru": "Простите! Моё платье не кнопка!",
+                "tw": "不好意思！我的裙子不是按鈕！",
+                "uk": "Перепрошую! Моя сукня не кнопка!"
+            },
+            "2": {
+                "en": "Hey! Stop poking me, I'm trying to teach you!",
+                "cn": "喂！别戳我了，我在认真教你呢！",
+                "de": "Hey! Hör auf zu pieksen, ich versuche dir etwas beizubringen!",
+                "fr": "Hé ! Arrête de me piquer, j'essaie de t'apprendre !",
+                "ru": "Эй! Хватит тыкать, я тут вообще-то учу тебя!",
+                "tw": "喂！別戳我了，我在認真教你呢！",
+                "uk": "Гей! Годі тицяти, я тут взагалі-то тебе вчу!"
+            }
+        },
+        "poke_tickle": {
+            "0": {
+                "en": "Eeek! That tickles!",
+                "cn": "呀！好痒呀！",
+                "de": "Iiiek! Das kitzelt!",
+                "fr": "Hiii ! Ça chatouille !",
+                "ru": "Ай! Щекотно же!",
+                "tw": "呀！好癢呀！",
+                "uk": "Ай! Лоскотно ж!"
+            },
+            "1": {
+                "en": "Ahaha, stooop! I'm super ticklish!",
+                "cn": "啊哈哈，停下！我超怕痒的！",
+                "de": "Ahaha, hör auf! Ich bin super kitzlig!",
+                "fr": "Ahaha, arrête ! Je suis hyper chatouilleuse !",
+                "ru": "Ахаха, хватит! Я жутко щекотливая!",
+                "tw": "啊哈哈，停下！我超怕癢的！",
+                "uk": "Ахаха, припини! Я страшенно боюся лоскоту!"
+            },
+            "2": {
+                "en": "Hihihi, hey! Watch where you're poking, that tickles!",
+                "cn": "嘻嘻嘻，喂！看清楚再戳啦，好痒！",
+                "de": "Hihihi, hey! Pass auf wo du piekst, das kitzelt!",
+                "fr": "Hihihi, hé ! Fais attention où tu cliques, ça chatouille !",
+                "ru": "Хи-хи-хи, эй! Смотри куда тыкаешь, щекотно!",
+                "tw": "嘻嘻嘻，喂！看清楚再戳啦，好癢！",
+                "uk": "Хі-хі-хі, гей! Дивись куди тицяєш, лоскотно!"
+            },
+            "3": {
+                "en": "Eep! N-no fair, that really tickles!",
+                "cn": "咿！不、不公平，真的好痒！",
+                "de": "Iiep! N-nicht fair, das kitzelt wirklich!",
+                "fr": "Oups ! C-c'est pas juste, ça chatouille vraiment !",
+                "ru": "Ой! Н-нечестно, правда щекотно!",
+                "tw": "咿！不、不公平，真的好癢！",
+                "uk": "Ой! Н-нечесно, справді лоскотно!"
+            }
+        },
+        "chest": {
+            "0": {
+                "en": "Hey, don't click me there!",
+                "cn": "喂，别点我那里！",
+                "de": "Hey, klick mich da nicht an!",
+                "fr": "Hé, ne clique pas là !",
+                "ru": "Эй, не нажимай туда!",
+                "tw": "喂，別點我那裡！",
+                "uk": "Гей, не натискай туди!"
+            },
+            "1": {
+                "en": "Pervert! That's bad touch!",
+                "cn": "变态！这是乱摸！",
+                "de": "Perverser! Das ist unanständig!",
+                "fr": "Pervers ! Touche pas à ça !",
+                "ru": "Извращенец! Руки прочь!",
+                "tw": "變態！這是亂摸！",
+                "uk": "Збоченець! Руки геть!"
+            },
+            "2": {
+                "en": "NO! I'm not that kind of girl!",
+                "cn": "不行！我才不是那种女生！",
+                "de": "NEIN! So ein Mädchen bin ich nicht!",
+                "fr": "NON ! Je ne suis pas ce genre de fille !",
+                "ru": "НЕТ! Я не такая девушка!",
+                "tw": "不行！我才不是那種女生！",
+                "uk": "НІ! Я не така дівчина!"
+            },
+            "3": {
+                "en": "Excuse me?! Eyes up here, mister!",
+                "cn": "喂？！眼睛往上看啦！",
+                "de": "Entschuldigung?! Augen nach oben!",
+                "fr": "Pardon ?! Les yeux plus haut !",
+                "ru": "Простите?! Глаза повыше!",
+                "tw": "喂？！眼睛往上看啦！",
+                "uk": "Перепрошую?! Очі вище!"
+            },
+            "4": {
+                "en": "Hands off! That is definitely not part of the UI!",
+                "cn": "拿开！那绝对不是 UI 的一部分！",
+                "de": "Hände weg! Das gehört definitiv nicht zur UI!",
+                "fr": "Bas les pattes ! Ce n'est clairement pas dans l'interface !",
+                "ru": "Убери руки! Это точно не часть интерфейса!",
+                "tw": "拿開！那絕對不是 UI 的一部分！",
+                "uk": "Прибери руки! Це точно не частина інтерфейсу!"
+            }
+        },
+        "crotch": {
+            "0": {
+                "en": "That's sexual harassment!",
+                "cn": "这可是性骚扰哦！",
+                "de": "Das ist sexuelle Belästigung!",
+                "fr": "C'est du harcèlement sexuel !",
+                "ru": "Это же домогательство!",
+                "tw": "這可是性騷擾哦！",
+                "uk": "Це ж домагання!"
+            },
+            "1": {
+                "en": "Hey! Keep your cursor to yourself!",
+                "cn": "喂！管好你的鼠标光标！",
+                "de": "Hey! Behalte deinen Mauszeiger für dich!",
+                "fr": "Hé ! Garde ton curseur pour toi !",
+                "ru": "Эй! Держи свой курсор при себе!",
+                "tw": "喂！管好你的滑鼠游標！",
+                "uk": "Гей! Тримай свій курсор при собі!"
+            },
+            "2": {
+                "en": "W-what do you think you're clicking?! Knock it off!",
+                "cn": "你、你在乱点哪里啊？！快停下！",
+                "de": "W-was denkst du, wo du hinklickst?! Hör auf damit!",
+                "fr": "Q-qu'est-ce que tu crois toucher ?! Arrête ça !",
+                "ru": "Ч-что ты там нажимаешь?! Прекрати!",
+                "tw": "你、你在亂點哪裡啊？！快停下！",
+                "uk": "Щ-що ти там натискаєш?! Припини!"
+            },
+            "3": {
+                "en": "Oh no you don't! That is way out of bounds!",
+                "cn": "休想！那里绝对越界了！",
+                "de": "Oh nein, das tust du nicht! Das geht viel zu weit!",
+                "fr": "Oh que non ! C'est complètement hors limites !",
+                "ru": "Даже не думай! Это уже совсем перебор!",
+                "tw": "休想！那裡絕對越界了！",
+                "uk": "Навіть не думай! Це вже зовсім за межею!"
+            },
+            "4": {
+                "en": "Seriously?! Behave yourself or I'm telling!",
+                "cn": "认真的吗？！再不乖我就要告状了！",
+                "de": "Ernsthaft?! Benimm dich, sonst petze ich!",
+                "fr": "Sérieusement ?! Tiens-toi bien ou je vais le dire !",
+                "ru": "Серьёзно?! Веди себя прилично, а то пожалуюсь!",
+                "tw": "認真的嗎？！再不乖我就要告狀了！",
+                "uk": "Серйозно?! Поводься чемно, бо поскаржуся!"
+            }
+        },
+        "repeat_no": {
+            "0": {
+                "en": "No!",
+                "cn": "不行！",
+                "de": "Nein!",
+                "fr": "Non !",
+                "ru": "Нет!",
+                "tw": "不行！",
+                "uk": "Ні!"
+            },
+            "1": {
+                "en": "I said NO!",
+                "cn": "我说了不行！",
+                "de": "Ich habe NEIN gesagt!",
+                "fr": "J'ai dit NON !",
+                "ru": "Я сказала НЕТ!",
+                "tw": "我說了不行！",
+                "uk": "Я сказала НІ!"
+            },
+            "2": {
+                "en": "Stop it! I mean it!",
+                "cn": "停下！我是认真的！",
+                "de": "Hör auf! Ich meine es ernst!",
+                "fr": "Arrête ! Je suis sérieuse !",
+                "ru": "Прекрати! Я серьёзно!",
+                "tw": "停下！我是認真的！",
+                "uk": "Припини! Я серйозно!"
+            },
+            "3": {
+                "en": "Nuh-uh! Knock it off!",
+                "cn": "才不要！快住手！",
+                "de": "Nichts da! Hör auf damit!",
+                "fr": "Pas question ! Arrête ça !",
+                "ru": "Ни за что! Прекрати!",
+                "tw": "才不要！快住手！",
+                "uk": "Нізащо! Припини!"
+            }
+        },
+        "indignant": {
+            "0": {
+                "en": "Hey, come on now, this isn't funny. Knock that off!",
+                "cn": "喂，够了哦，这一点也不好笑。快停下！",
+                "de": "Hey, komm schon, das ist nicht lustig. Hör auf damit!",
+                "fr": "Hé, ça suffit maintenant, ce n'est pas drôle. Arrête !",
+                "ru": "Эй, ну хватит уже, это не смешно. Прекрати!",
+                "tw": "喂，夠了哦，這一點也不好笑。快停下！",
+                "uk": "Гей, ну годі вже, це не смішно. Припини!"
+            },
+            "1": {
+                "en": "Seriously, stop messing around and pay attention!",
+                "cn": "真的，别再捣乱了，专心听讲！",
+                "de": "Ernsthaft, hör auf herumzualbern und pass auf!",
+                "fr": "Sérieusement, arrête de faire l'idiot et fais attention !",
+                "ru": "Серьёзно, хватит баловаться и слушай внимательно!",
+                "tw": "真的，別再搗亂了，專心聽講！",
+                "uk": "Справді, годі бешкетувати й слухай уважно!"
+            }
+        },
+        "turned_upset": {
+            "0": {
+                "en": "Hmph! I'm not looking at you until you behave!",
+                "cn": "哼！在你会乖之前我才不理你呢！",
+                "de": "Hmpf! Ich schau dich erst wieder an, wenn du dich benimmst!",
+                "fr": "Hmph ! Je ne te regarde plus tant que tu ne te tiens pas bien !",
+                "ru": "Хмпф! Я на тебя не посмотрю, пока не начнёшь вести себя хорошо!",
+                "tw": "哼！在妳會乖之前我才不理妳呢！",
+                "uk": "Хмпф! Я на тебе не подивлюся, доки не почнеш поводитися чемно!"
+            },
+            "1": {
+                "en": "Fine! Talk to my back if you're going to be like that!",
+                "cn": "好啊！你要这样的话就对着我的背说话吧！",
+                "de": "Na schön! Dann sprich eben mit meinem Rücken!",
+                "fr": "Très bien ! Parle à mon dos si tu veux faire comme ça !",
+                "ru": "Ну и ладно! Говори с моей спиной, раз так себя ведёшь!",
+                "tw": "好啊！你要這樣的話就對著我的背說話吧！",
+                "uk": "Ну й гаразд! Говори до моєї спини, раз так поводишся!"
+            }
+        },
+        "angry_exit": {
+            "0": {
+                "en": "That does it! You come back when you're ready to pay attention! We're done here!",
+                "cn": "受够了！等你准备好认真听讲再来吧！我们结束了！",
+                "de": "Das reicht! Komm wieder, wenn du bereit bist aufzupassen! Wir sind fertig hier!",
+                "fr": "Ça suffit ! Reviens quand tu seras prêt à faire attention ! On a fini ici !",
+                "ru": "С меня хватит! Возвращайся, когда будешь готов слушать! Разговор окончен!",
+                "tw": "受夠了！等你準備好認真聽講再來吧！我們結束了！",
+                "uk": "Із мене досить! Повертайся, коли будеш готовий слухати! Розмову закінчено!"
+            }
+        },
+        "sore_resume": {
+            "0": {
+                "en": "Ouch, you big meanie! I'm still sore, you know!",
+                "cn": "哎呀，大坏蛋！人家现在还痛呢！",
+                "de": "Aua, du Gemeiner! Mir tut es immer noch weh, weißt du!",
+                "fr": "Aïe, grand méchant ! J'ai encore mal, tu sais !",
+                "ru": "Ой, какой же ты злюка! У меня до сих пор болит!",
+                "tw": "哎呀，大壞蛋！人家現在還痛呢！",
+                "uk": "Ой, який же ти злюка! У мене досі болить!"
+            },
+            "1": {
+                "en": "That wasn't very nice! Now how am I supposed to teach like this?!",
+                "cn": "你太坏了！这样人家还怎么教课嘛？！",
+                "de": "Das war gar nicht nett! Wie soll ich denn so unterrichten?!",
+                "fr": "Ce n'était pas gentil ! Comment veux-tu que j'enseigne comme ça ?!",
+                "ru": "Это было совсем не мило! Как мне теперь урок вести?!",
+                "tw": "你太壞了！這樣人家還怎麼教課嘛？！",
+                "uk": "Це було зовсім не мило! Як мені тепер урок вести?!"
+            },
+            "2": {
+                "en": "Ow, oww! You'd better behave yourself this time, okay?!",
+                "cn": "痛、痛死啦！这次你最好乖一点哦？！",
+                "de": "Au, aua! Diesmal benimmst du dich gefälligst, okay?!",
+                "fr": "Aïe, ouille ! Tu as intérêt à bien te tenir cette fois, d'accord ?!",
+                "ru": "Ой, ай! В этот раз веди себя хорошо, ладно?!",
+                "tw": "痛、痛死啦！這次你最好乖一點哦？！",
+                "uk": "Ой, ай! Цього разу поводься чемно, гаразд?!"
+            },
+            "3": {
+                "en": "Hmph! My poor behind still stings! Please actually pay attention now!",
+                "cn": "哼！人家屁股还火辣辣的呢！这次请好好听讲！",
+                "de": "Hmpf! Mein armer Po brennt immer noch! Bitte pass jetzt wirklich auf!",
+                "fr": "Hmph ! Mon pauvre derrière pique encore ! Fais attention maintenant !",
+                "ru": "Хмпф! Моя бедная попа всё ещё горит! Пожалуйста, слушай внимательно!",
+                "tw": "哼！人家屁股還火辣辣的呢！這次請好好聽講！",
+                "uk": "Хмпф! Моя бідна дупка досі пече! Будь ласка, слухай уважно!"
+            },
+            "4": {
+                "en": "M-meanie! I'm trusting you to keep your cursor to yourself this time!",
+                "cn": "坏、坏蛋！我相信你这次会管好光标的！",
+                "de": "G-Gemeiner! Ich vertraue dir, dass du deinen Mauszeiger diesmal bei dir behältst!",
+                "fr": "M-méchant ! Je te fais confiance pour garder ton curseur tranquille cette fois !",
+                "ru": "З-злюка! Надеюсь, в этот раз ты удержишь свой курсор при себе!",
+                "tw": "壞、壞蛋！我相信你這次會管好游標的！",
+                "uk": "З-злюка! Сподіваюся, цього разу ти триматимеш свій курсор при собі!"
+            }
+        },
+        "sore_recover": {
+            "0": {
+                "en": "Okay then, deep breath... let's get back on track!",
+                "cn": "好吧，深呼吸……我们回到正题吧！",
+                "de": "Na gut, tief durchatmen... kommen wir zurück zum Thema!",
+                "fr": "Bon, grande inspiration... reprenons le fil !",
+                "ru": "Ладно, глубокий вдох... давай вернёмся к уроку!",
+                "tw": "好吧，深呼吸……我們回到正題吧！",
+                "uk": "Гаразд, глибокий вдих... повернімося до уроку!"
+            },
+            "1": {
+                "en": "Alright, shaking it off! Let's get back to the tutorial.",
+                "cn": "好啦，振作起来！我们继续教程吧。",
+                "de": "Also gut, abgeschüttelt! Zurück zum Tutorial.",
+                "fr": "Allez, je me ressaisis ! Retournons au tutoriel.",
+                "ru": "Ладно, проехали! Возвращаемся к обучению.",
+                "tw": "好啦，振作起來！我們繼續教學吧。",
+                "uk": "Гаразд, забули! Повертаємося до навчання."
+            },
+            "2": {
+                "en": "Hmph... anyway, let's pick up where we left off.",
+                "cn": "哼……不管怎样，我们从上次停下的地方继续吧。",
+                "de": "Hmpf... wie auch immer, machen wir dort weiter, wo wir aufgehört haben.",
+                "fr": "Hmph... bref, reprenons là où on s'était arrêtés.",
+                "ru": "Хмпф... в общем, продолжим с того места, где остановились.",
+                "tw": "哼……不管怎樣，我們從上次停下的地方繼續吧。",
+                "uk": "Хмпф... у будь-якому разі, продовжимо з того місця, де зупинилися."
+            },
+            "3": {
+                "en": "Okay, putting that behind us! Let's get back to business.",
+                "cn": "好吧，翻篇了！我们言归正传吧。",
+                "de": "Okay, Schwamm drüber! Zurück zum Wesentlichen.",
+                "fr": "Bon, passons là-dessus ! Revenons aux choses sérieuses.",
+                "ru": "Ладно, оставим это позади! Вернёмся к делу.",
+                "tw": "好吧，翻篇了！我們言歸正傳吧。",
+                "uk": "Гаразд, залишимо це позаду! Повернімося до справи."
+            }
+        },
+        "resume_welcome": {
+            "0": {
+                "en": "Welcome back to the tutorial! Ready to keep going?",
+                "cn": "欢迎回到教程！准备好继续了吗？",
+                "de": "Willkommen zurück zum Tutorial! Bereit weiterzumachen?",
+                "fr": "Bon retour dans le tutoriel ! Prêt à continuer ?",
+                "ru": "С возвращением на обучение! Готов продолжить?",
+                "tw": "歡迎回到教學！準備好繼續了嗎？",
+                "uk": "З поверненням до навчання! Готовий продовжити?"
+            },
+            "1": {
+                "en": "Yay, you're back! Let's jump right back in.",
+                "cn": "耶，你回来啦！我们马上继续吧。",
+                "de": "Juhu, du bist zurück! Machen wir direkt weiter.",
+                "fr": "Youpi, te revoilà ! Reprenons tout de suite.",
+                "ru": "Ура, ты вернулся! Давай сразу продолжим.",
+                "tw": "耶，你回來啦！我們馬上繼續吧。",
+                "uk": "Ура, ти повернувся! Продовжуймо одразу."
+            },
+            "2": {
+                "en": "Welcome back! I saved your spot right where you left off.",
+                "cn": "欢迎回来！我一直帮你留着上次的进度呢。",
+                "de": "Willkommen zurück! Ich habe deinen Platz genau dort freigehalten.",
+                "fr": "Bon retour ! Je t'ai gardé ta place exactement où tu étais.",
+                "ru": "С возвращением! Я сохранила твоё место прямо там, где ты остановился.",
+                "tw": "歡迎回來！我一直幫你留著上次的進度呢。",
+                "uk": "З поверненням! Я зберегла твоє місце саме там, де ти зупинився."
+            },
+            "3": {
+                "en": "Good to see you again! Let's continue our CRABS tour.",
+                "cn": "很高兴再次见到你！我们继续 CRABS 之旅吧。",
+                "de": "Schön, dich wiederzusehen! Setzen wir unsere CRABS-Tour fort.",
+                "fr": "Contente de te revoir ! Poursuivons notre tour de CRABS.",
+                "ru": "Рада снова тебя видеть! Продолжим наше знакомство с CRABS.",
+                "tw": "很高興再次見到你！我們繼續 CRABS 之旅吧。",
+                "uk": "Рада знову тебе бачити! Продовжимо наше знайомство з CRABS."
+            }
+        },
+        "resume_where": {
+            "0": {
+                "en": "Now where were we again? Oh, I know!",
+                "cn": "刚才我们讲到哪儿来着？哦，我想起来了！",
+                "de": "Wo waren wir noch gleich? Ach ja, ich hab's!",
+                "fr": "Où en étions-nous déjà ? Oh, je sais !",
+                "ru": "Так, на чём мы остановились? О, точно!",
+                "tw": "剛才我們講到哪兒來著？哦，我想起來了！",
+                "uk": "Так, на чому ми зупинилися? О, точно!"
+            },
+            "1": {
+                "en": "Let me check my notes... aha, right here!",
+                "cn": "让我看看笔记……啊哈，就是这里！",
+                "de": "Lass mich kurz nachsehen... aha, genau hier!",
+                "fr": "Laisse-moi vérifier mes notes... aha, juste ici !",
+                "ru": "Дай-ка посмотрю в заметках... ага, вот здесь!",
+                "tw": "讓我看看筆記……啊哈，就是這裡！",
+                "uk": "Дай-но гляну в нотатки... ага, ось тут!"
+            },
+            "2": {
+                "en": "Hmm, let's see... oh right, we were just looking at this part!",
+                "cn": "嗯，我看看……对啦，我们刚才正好看到这里！",
+                "de": "Hmm, mal sehen... oh richtig, wir waren gerade bei diesem Teil!",
+                "fr": "Hmm, voyons... ah oui, nous étions justement sur cette partie !",
+                "ru": "Хм, посмотрим... ах да, мы как раз разбирали этот раздел!",
+                "tw": "嗯，我看看……對啦，我們剛才正好看到這裡！",
+                "uk": "Гм, подивимося... ах так, ми якраз розбирали цей розділ!"
+            },
+            "3": {
+                "en": "Hold on, flipping through my script... got it!",
+                "cn": "等一下，我翻翻讲稿……找到了！",
+                "de": "Moment, ich blättere kurz zurück... gefunden!",
+                "fr": "Attends, je feuillette mes fiches... trouvé !",
+                "ru": "Секунду, листаю сценарий... нашла!",
+                "tw": "等一下，我翻翻講稿……找到了！",
+                "uk": "Секунду, гортаю сценарій... знайшла!"
+            }
+        },
+        "completed_resume": {
+            "0": {
+                "en": "Oh, you're back after finishing the tutorial! You just can't get enough of me, huh? Let's skip the intros and jump right back in!",
+                "cn": "哦，你明明都看完教程了又回来啦！是不是太喜欢我了呀？那我们就跳过开场白，直接开始吧！",
+                "de": "Oh, du bist nach dem Abschluss des Tutorials schon wieder da! Du bekommst wohl nicht genug von mir, was? Überspringen wir die Vorstellung und legen los!",
+                "fr": "Oh, te revoilà après avoir fini le tutoriel ! Tu n'arrives décidément pas à te passer de moi, hein ? Sautons les présentations et reprenons !",
+                "ru": "О, ты вернулся после прохождения обучения! Никак не можешь без меня, да? Давай пропустим вступление и сразу к делу!",
+                "tw": "喔，你明明都看完教學了又回來啦！是不是太喜歡我了呀？那我們就跳過開場白，直接開始吧！",
+                "uk": "О, ти повернувся після завершення навчання! Ніяк не можеш без мене, еге ж? Пропустімо вступ і переходьмо до справи!"
+            },
+            "1": {
+                "en": "Welcome back! I see you already finished the tutorial, so let's skip the introductions and take you right back through it!",
+                "cn": "欢迎回来！我看你已经完成过教程了，那我们就跳过自我介绍，直接带你再逛一遍吧！",
+                "de": "Willkommen zurück! Ich sehe, du hast das Tutorial schon abgeschlossen. Überspringen wir die Einleitung und gehen wir es direkt noch einmal durch!",
+                "fr": "Bon retour ! Je vois que tu as déjà terminé le tutoriel, alors passons les introductions et refaisons le tour ensemble !",
+                "ru": "С возвращением! Вижу, ты уже прошёл обучение, так что пропустим знакомство и сразу пробежимся по нему снова!",
+                "tw": "歡迎回來！我看你已經完成過教學了，那我們就跳過自我介紹，直接帶你再逛一遍吧！",
+                "uk": "З поверненням! Бачу, ти вже пройшов навчання, тож пропустімо знайомство і знову пройдемося ним!"
+            },
+            "2": {
+                "en": "Back for another round? Since we've already met, I'll skip my intro and get us straight to the good stuff!",
+                "cn": "再来复习一遍吗？既然我们早就认识啦，我就跳过自我介绍，直接带你进入重点吧！",
+                "de": "Bereit für eine weitere Runde? Da wir uns schon kennen, überspringe ich meine Vorstellung und komme direkt zum Wesentlichen!",
+                "fr": "De retour pour un second tour ? Comme on se connaît déjà, je passe mon intro et on va droit à l'essentiel !",
+                "ru": "На второй круг? Раз мы уже знакомы, я пропущу представление и сразу перейду к самому интересному!",
+                "tw": "再來複習一遍嗎？既然我們早就認識啦，我就跳過自我介紹，直接帶你進入重點吧！",
+                "uk": "На друге коло? Оскільки ми вже знайомі, я пропущу знайомство і перейду одразу до найцікавішого!"
+            },
+            "3": {
+                "en": "Aww, missed me already? Since you completed the tutorial once, let's skip the welcome slides and start fresh!",
+                "cn": "哇，这么快就想我了吗？既然你已经完整看了一遍，我们就跳过欢迎页，直接重新开始吧！",
+                "de": "Aww, hast du mich schon vermisst? Da du das Tutorial schon einmal durchgespielt hast, überspringen wir die Begrüßung!",
+                "fr": "Aww, je te manquais déjà ? Puisque tu as déjà fini le tutoriel, sautons les diapositives d'accueil et repartons !",
+                "ru": "Ой, уже соскучился по мне? Раз ты уже прошёл обучение, пропустим приветствие и начнём заново!",
+                "tw": "哇，這麼快就想我了嗎？既然你已經完整看了一遍，我們就跳過歡迎頁，直接重新開始吧！",
+                "uk": "Ой, уже скучив за мною? Оскільки ти вже пройшов навчання, пропустімо вітальні слайди й почнімо заново!"
+            }
+        },
+        "gang_dunce_seq": {
+            "0": {
+                "en": "Hey, why do they keep pushing back? Are they stupid or something?",
+                "cn": "喂，他们干嘛一直点返回啊？是不是笨啊？",
+                "de": "Hey, warum drücken die ständig zurück? Sind die blöd oder so?",
+                "fr": "Hé, pourquoi ils appuient toujours sur retour ? Ils sont bêtes ou quoi ?",
+                "ru": "Эй, чего это они всё время жмут назад? Совсем глупые, что ли?",
+                "tw": "喂，他們幹嘛一直點返回啊？是不是笨啊？",
+                "uk": "Гей, чого це вони весь час тиснуть назад? Зовсім дурні, чи що?"
+            },
+            "1": {
+                "en": "No, that's mean! They just need a little extra guidance, that's all.",
+                "cn": "才不是，那样说太坏了！他们只是需要一点额外指导而已。",
+                "de": "Nein, das ist gemein! Sie brauchen nur ein bisschen extra Hilfe, das ist alles.",
+                "fr": "Non, c'est méchant ! Ils ont juste besoin d'un peu plus d'aide, c'est tout.",
+                "ru": "Нет, это грубо! Им просто нужно чуть больше подсказок, вот и всё.",
+                "tw": "才不是，那樣說太壞了！他們只是需要一點額外指導而已。",
+                "uk": "Ні, це грубо! Їм просто треба трохи більше підказок, ось і все."
+            },
+            "2": {
+                "en": "I think they are idiots who can't tell the back and forward buttons apart.",
+                "cn": "我看他们就是分不清返回和前进按钮的笨蛋。",
+                "de": "Ich glaube, das sind Idioten, die Zurück und Weiter nicht unterscheiden können.",
+                "fr": "Je pense que ce sont des idiots qui ne distinguent pas retour et suivant.",
+                "ru": "По-моему, они просто болваны, которые путают кнопки назад и вперёд.",
+                "tw": "我看他們就是分不清返回和前進按鈕的笨蛋。",
+                "uk": "Як на мене, вони просто бовдури, які плутають кнопки назад і вперед."
+            },
+            "3": {
+                "en": "Gang! Be nice!",
+                "cn": "Gang！礼貌点！",
+                "de": "Gang! Sei nett!",
+                "fr": "Gang ! Sois gentille !",
+                "ru": "Gang! Будь вежливее!",
+                "tw": "Gang！禮貌點！",
+                "uk": "Gang! Будь чемнішою!"
+            },
+            "4": {
+                "en": "I'm gonna go get these idiots a special hat!",
+                "cn": "我要去给这群笨蛋拿一顶特别的帽子！",
+                "de": "Ich hole diesen Idioten mal einen ganz besonderen Hut!",
+                "fr": "Je vais chercher un chapeau spécial pour ces idiots !",
+                "ru": "Пойду-ка принесу этим умникам особую шапочку!",
+                "tw": "我要去給這群笨蛋拿一頂特別的帽子！",
+                "uk": "Піду-но принесу цим розумникам особливу шапочку!"
+            },
+            "5": {
+                "en": "Don't worry about Gang, she's just a big meanie! I know you can do it, you got this!",
+                "cn": "别理 Gang，她就是个大坏蛋！我知道你一定能行，加油！",
+                "de": "Mach dir nichts aus Gang, sie ist nur fies! Ich weiß, du schaffst das!",
+                "fr": "Ne fais pas attention à Gang, elle est juste méchante ! Je sais que tu peux y arriver !",
+                "ru": "Не обращай внимания на Gang, она просто вредная! Я знаю, у тебя всё получится!",
+                "tw": "別理 Gang，她就是個大壞蛋！我知道你一定能行，加油！",
+                "uk": "Не зважай на Gang, вона просто шкідлива! Я знаю, у тебе все вийде!"
+            },
+            "8": {
+                "en": "I'm putting this where it belongs.",
+                "cn": "我要把它戴在它该在的地方。",
+                "de": "Ich setze ihn genau dorthin, wo er hingehört.",
+                "fr": "Je le mets là où il doit être.",
+                "ru": "Надеваю его туда, где ему самое место.",
+                "tw": "我要把它戴在它該在的地方。",
+                "uk": "Надягаю його туди, де йому саме місце."
+            },
+            "9": {
+                "en": "Wait, what?! Why me?!",
+                "cn": "等、等等？！为什么是我？！",
+                "de": "W-was?! Warum ich?!",
+                "fr": "Attends, quoi ?! Pourquoi moi ?!",
+                "ru": "Погоди, что?! Почему я?!",
+                "tw": "等、等等？！為什麼是我？！",
+                "uk": "Стривай, що?! Чому я?!"
+            },
+            "10": {
+                "en": "Well, you were a bad teacher.",
+                "cn": "谁让你是个糟糕的老师呢。",
+                "de": "Weil du eine schlechte Lehrerin warst.",
+                "fr": "Eh bien, tu étais une mauvaise prof.",
+                "ru": "Ну, ты была плохим учителем.",
+                "tw": "誰讓你是個糟糕的老師呢。",
+                "uk": "Ну, ти була поганою вчителькою."
+            },
+            "12": {
+                "en": "WHY IS EVERYONE BEING SO MEAN TO ME TODAY!",
+                "cn": "为什么今天大家都要这样欺负我！",
+                "de": "WARUM SIND HEUTE ALLE SO GEMEIN ZU MIR!",
+                "fr": "POURQUOI TOUT LE MONDE EST SI MÉCHANT AVEC MOI AUJOURD'HUI !",
+                "ru": "ПОЧЕМУ ВСЕ СЕГОДНЯ ТАКИЕ ЗЛЫЕ КО МНЕ!",
+                "tw": "為什麼今天大家都要這樣欺負我！",
+                "uk": "ЧОМУ ВСІ СЬОГОДНІ ТАКІ ЗЛІ ДО МЕНЕ!"
+            },
+            "13": {
+                "en": "Now, where were we?",
+                "cn": "好了，我们刚才讲到哪里了？",
+                "de": "Also, wo waren wir stehen geblieben?",
+                "fr": "Bon, où en étions-nous ?",
+                "ru": "Так, на чём мы остановились?",
+                "tw": "好了，我們剛才講到哪裡了？",
+                "uk": "Тож на чому ми зупинилися?"
+            }
+        },
+        "gang_dunce_snark": {
+            "0": {
+                "en": "Found it! Extra pointy, just the right size for a couple of button-mashing boneheads!",
+                "cn": "找到啦！超尖的，正好适合几个只会乱按按钮的呆瓜！",
+                "de": "Gefunden! Extra spitz, genau richtig für ein paar Knöpfchen-drückende Hohlköpfe!",
+                "fr": "Trouvé ! Bien pointu, parfait pour une bande de têtes de linotte !",
+                "ru": "Нашла! Самый острый, в самый раз для любителей тыкать куда попало!",
+                "tw": "找到啦！超尖的，正好適合幾個只會亂按按鈕的呆瓜！",
+                "uk": "Знайшла! Найгостріший, якраз для любителів тицяти куди завгодно!"
+            },
+            "1": {
+                "en": "Look what I brought! A crown fit for the smartest student in the room!",
+                "cn": "快看我带了什么！最配屋里最聪明学生的皇冠！",
+                "de": "Schau mal, was ich mitgebracht habe! Eine Krone für den klügsten Schüler im Raum!",
+                "fr": "Regarde ce que j'ai apporté ! Une couronne digne de l'élève le plus malin !",
+                "ru": "Глянь, что я принесла! Корона для самого умного ученика в комнате!",
+                "tw": "快看我帶了什麼！最配屋裡最聰明學生的皇冠！",
+                "uk": "Глянь, що я принесла! Корона для найрозумнішого учня в кімнаті!"
+            },
+            "2": {
+                "en": "Ta-da! If you're gonna keep hitting Back like a broken record, somebody's gotta wear this!",
+                "cn": "锵锵！既然你们像复读机一样狂按返回，总得有人戴上这个吧！",
+                "de": "Tada! Wer ständig wie kaputt auf Zurück hämmert, muss eben das hier tragen!",
+                "fr": "Ta-da ! Si tu cliques sur Retour en boucle, quelqu'un va devoir porter ça !",
+                "ru": "Та-да! Раз уж вы заклинили на кнопке Назад, кому-то придётся это надеть!",
+                "tw": "鏘鏘！既然你們像復讀機一樣狂按返回，總得有人戴上這個吧！",
+                "uk": "Та-да! Раз уже заклинили на кнопці Назад, комусь доведеться це надіти!"
+            }
+        },
+        "sin_defuse": {
+            "0": {
+                "en": "G-Gang, please put that away! They're trying their best!",
+                "cn": "G-Gang，快收起来啦！他们已经很努力了！",
+                "de": "G-Gang, bitte pack das weg! Sie geben sich doch Mühe!",
+                "fr": "G-Gang, range ça s'il te plaît ! Ils font de leur mieux !",
+                "ru": "G-Gang, убери это, пожалуйста! Они правда стараются!",
+                "tw": "G-Gang，快收起來啦！他們已經很努力了！",
+                "uk": "G-Gang, прибери це, будь ласка! Вони справді стараються!"
+            },
+            "1": {
+                "en": "We do NOT need that hat! Nobody here is a dunce, okay?!",
+                "cn": "我们不需要那顶帽子！这里才没有笨蛋呢，好吗？！",
+                "de": "Wir brauchen diesen Hut NICHT! Hier ist niemand ein Dummkopf, okay?!",
+                "fr": "On n'a PAS besoin de ce chapeau ! Personne ici n'est un idiot, d'accord ?!",
+                "ru": "Нам НЕ нужна эта шапка! Тут никто не глупый, ясно?!",
+                "tw": "我們不需要那頂帽子！這裡才沒有笨蛋呢，好嗎？！",
+                "uk": "Нам НЕ потрібна ця шапка! Тут ніхто не дурний, ясно?!"
+            },
+            "2": {
+                "en": "Come on, Gang, leave them alone! They're just reviewing the slides!",
+                "cn": "拜托了 Gang，别闹了！他们只是在复习幻灯片而已！",
+                "de": "Komm schon, Gang, lass sie in Ruhe! Sie schauen sich nur die Folien nochmal an!",
+                "fr": "Allez, Gang, laisse-les tranquilles ! Ils revoient juste les diapositives !",
+                "ru": "Ну хватит, Gang, отстань от них! Они просто пересматривают слайды!",
+                "tw": "拜託了 Gang，別鬧了！他們只是在複習投影片而已！",
+                "uk": "Ну годі, Gang, відчепися від них! Вони просто переглядають слайди!"
+            }
+        },
+        "sin_dunce_sad": {
+            "0": {
+                "en": "But... I thought I was doing good...",
+                "cn": "可是……我还以为我教得挺好的……",
+                "de": "Aber... ich dachte, ich mache das gut...",
+                "fr": "Mais... je pensais que je m'en sortais bien...",
+                "ru": "Но... я же думала, что хорошо справляюсь...",
+                "tw": "可是……我還以為我教得挺好的……",
+                "uk": "Але... я ж думала, що добре справляюся..."
+            },
+            "1": {
+                "en": "I'm trying really hard to be a good teacher though...",
+                "cn": "明明人家很努力想当个好老师的……",
+                "de": "Ich gebe mir doch so viel Mühe, eine gute Lehrerin zu sein...",
+                "fr": "J'essaie pourtant tellement d'être une bonne prof...",
+                "ru": "Я ведь так стараюсь быть хорошей учительницей...",
+                "tw": "明明人家很努力想當個好老師的……",
+                "uk": "Я ж так стараюся бути хорошою вчителькою..."
+            },
+            "2": {
+                "en": "Why did she put this on me?! I wasn't even pressing Back...",
+                "cn": "她干嘛把帽子戴我头上啊？！按返回的又不是我……",
+                "de": "Warum hat sie mir den aufgesetzt?! Ich habe doch gar nicht Zurück gedrückt...",
+                "fr": "Pourquoi elle m'a mis ça ?! Ce n'est même pas moi qui appuyais sur Retour...",
+                "ru": "Зачем она надела это на меня?! Я ведь даже не нажимала Назад...",
+                "tw": "她幹嘛把帽子戴我頭上啊？！按返回的又不是我……",
+                "uk": "Навіщо вона наділа це на мене?! Я ж навіть не натискала Назад..."
+            }
+        }
+    },
+    "steps": {
+        "welcome": {
+            "default": {
+                "en": "Welcome to the CRABS tutorial! Thanks for coming! Let's take a quick walk through the banner, roster drawer, hover tricks, map keys, and settings.",
+                "cn": "欢迎来到 CRABS 教程！感谢你的到来！让我们快速浏览横幅、名单抽屉、悬停技巧、地图钥匙和设置。",
+                "de": "Willkommen beim CRABS-Tutorial! Danke fürs Vorbeischauen! Machen wir einen kurzen Rundgang durch Banner, Schublade, Hover-Tricks, Kartenschlüssel und Einstellungen.",
+                "fr": "Bienvenue dans le tutoriel CRABS ! Merci d'être venu ! Faisons un rapide tour de la bannière, du tiroir, des effets au survol, des clés et des paramètres.",
+                "ru": "Добро пожаловать в обучение CRABS! Спасибо, что заглянул! Давай быстро пройдёмся по баннеру, панели списка, эффектам наведения, ключам карты и настройкам.",
+                "tw": "歡迎來到 CRABS 教學！感謝你的到來！讓我們快速瀏覽橫幅、名單抽屜、懸停技巧、地圖鑰匙和設定。",
+                "uk": "Ласкаво просимо до навчання CRABS! Дякуємо, що завітав! Швиденько пройдемося по банеру, панелі списку, ефектах наведення, ключах карти та налаштуваннях."
+            },
+            "back": {
+                "en": "Right back to the start! Happy to run through the whole introduction again whenever you like.",
+                "cn": "回到起点啦！随时都可以再陪你重温一遍完整的介绍。",
+                "de": "Ganz zurück zum Anfang! Gerne gehe ich die Einführung jederzeit nochmal mit dir durch.",
+                "fr": "De retour au début ! Je suis ravie de refaire toute l'introduction quand tu veux.",
+                "ru": "Возвращаемся в самое начало! Всегда рада повторить введение ещё раз.",
+                "tw": "回到起點啦！隨時都可以再陪你重溫一遍完整的介紹。",
+                "uk": "Повертаємося на самий початок! Завжди рада повторити вступ ще раз."
+            },
+            "resume": {
+                "en": "Welcome back! Ready to jump back in and tour through the rest of the mod?",
+                "cn": "欢迎回来！准备好继续参观这个模组的其余功能了吗？",
+                "de": "Willkommen zurück! Bereit, weiter durch den Rest des Mods zu touren?",
+                "fr": "Bon retour ! Prêt à reprendre la visite du reste du mod ?",
+                "ru": "С возвращением! Готов продолжить знакомство с остальными функциями мода?",
+                "tw": "歡迎回來！準備好繼續參觀這個模組的其餘功能了嗎？",
+                "uk": "З поверненням! Готовий продовжити знайомство з рештою функцій мода?"
+            }
+        },
+        "intro_sin": {
+            "default": {
+                "en": "Hiya! For those of you who don't know me, I'm Sin, the author of the CRABS mod! I'm very pleased to make your acquaintance! Let's get you familiar with everything.",
+                "cn": "嗨呀！还不认识我的朋友们，我叫 Sin，就是 CRABS 模组的作者！很高兴认识你！让我带你了解一下吧。",
+                "de": "Hallöchen! Für alle, die mich noch nicht kennen: Ich bin Sin, die Autorin des CRABS-Mods! Sehr erfreut! Lass mich dir alles zeigen.",
+                "fr": "Coucou ! Pour ceux qui ne me connaissent pas encore, je suis Sin, l'auteure du mod CRABS ! Ravie de faire ta connaissance ! Laisse-moi te montrer tout ça.",
+                "ru": "Привет! Для тех, кто меня ещё не знает: я Sin, автор мода CRABS! Очень приятно познакомиться! Давай я всё тебе покажу.",
+                "tw": "嗨呀！還不認識我的朋友們，我叫 Sin，就是 CRABS 模組的作者！很高興認識你！讓我帶你了解一下吧。",
+                "uk": "Привіт! Для тих, хто мене ще не знає: я Sin, авторка мода CRABS! Дуже приємно познайомитися! Давай я все тобі покажу."
+            },
+            "back": {
+                "en": "Nice to meet you again! I'm Sin, creator of CRABS, and I'm happy to walk you through the mod.",
+                "cn": "很高兴再次见到你！我是 CRABS 的作者 Sin，很乐意带你了解这个模组。",
+                "de": "Schön, dich wiederzusehen! Ich bin Sin, die Schöpferin von CRABS, und führe dich gerne durch den Mod.",
+                "fr": "Ravie de te revoir ! Je suis Sin, créatrice de CRABS, et je suis ravie de te présenter le mod.",
+                "ru": "Рада снова встретиться! Я Sin, создательница CRABS, и с радостью проведу тебя по моду.",
+                "tw": "很高興再次見到你！我是 CRABS 的作者 Sin，很樂意帶你了解這個模組。",
+                "uk": "Рада знову зустрітися! Я Sin, авторка CRABS, і з радістю проведу тебе по моду."
+            },
+            "resume": {
+                "en": "Welcome back! I'm Sin, the author of CRABS. Ready to pick up where we left off?",
+                "cn": "欢迎回来！我是 CRABS 的作者 Sin。准备好从上次停下的地方继续了吗？",
+                "de": "Willkommen zurück! Ich bin Sin, die Autorin von CRABS. Bereit, dort weiterzumachen, wo wir aufgehört haben?",
+                "fr": "Bon retour ! Je suis Sin, l'auteure de CRABS. Prêt à reprendre là où on s'était arrêtés ?",
+                "ru": "С возвращением! Я Sin, автор CRABS. Готов продолжить с того места, где мы остановились?",
+                "tw": "歡迎回來！我是 CRABS 的作者 Sin。準備好從上次停下的地方繼續了嗎？",
+                "uk": "З поверненням! Я Sin, авторка CRABS. Готовий продовжити з того місця, де ми зупинилися?"
+            }
+        },
+        "tutorial_reopen": {
+            "default": {
+                "en": "If you want to get back to this tutorial at any time, you can find a link in the CRABS help menu.",
+                "cn": "如果你想随时回到这个教程，可以在 CRABS 帮助菜单里找到入口链接。",
+                "de": "Wenn du jederzeit zu diesem Tutorial zurückkehren möchtest, findest du einen Link im CRABS-Hilfemenü.",
+                "fr": "Si tu veux revenir à ce tutoriel à tout moment, tu trouveras un lien dans le menu d'aide de CRABS.",
+                "ru": "Если захочешь вернуться к этому обучению в любое время, ссылку можно найти в меню справки CRABS.",
+                "tw": "如果你想隨時回到這個教學，可以在 CRABS 說明選單裡找到入口連結。",
+                "uk": "Якщо захочеш повернутися до цього навчання будь-коли, посилання можна знайти в меню довідки CRABS."
+            },
+            "back": {
+                "en": "Remember, you can always reopen this tutorial from the CRABS help menu.",
+                "cn": "记住哦，你随时都能从 CRABS 帮助菜单重新打开这个教程。",
+                "de": "Denk daran, du kannst dieses Tutorial jederzeit über das CRABS-Hilfemenü wieder öffnen.",
+                "fr": "N'oublie pas que tu peux toujours rouvrir ce tutoriel depuis le menu d'aide de CRABS.",
+                "ru": "Помни, ты всегда можешь снова открыть это обучение из меню справки CRABS.",
+                "tw": "記住喔，你隨時都能從 CRABS 說明選單重新打開這個教學。",
+                "uk": "Пам'ятай, ти завжди можеш знову відкрити це навчання з меню довідки CRABS."
+            },
+            "resume": {
+                "en": "You can always jump back into this tutorial anytime from the CRABS help menu.",
+                "cn": "你随时都可以从 CRABS 帮助菜单再次进入这个教程。",
+                "de": "Du kannst dieses Tutorial jederzeit über das CRABS-Hilfemenü erneut aufrufen.",
+                "fr": "Tu peux toujours relancer ce tutoriel à tout moment depuis le menu d'aide de CRABS.",
+                "ru": "Ты всегда можешь вернуться в это обучение из меню справки CRABS.",
+                "tw": "你隨時都可以從 CRABS 說明選單再次進入這個教學。",
+                "uk": "Ти завжди можеш повернутися до цього навчання з меню довідки CRABS."
+            }
+        },
+        "tutorial_guide_close": {
+            "default": {
+                "en": "To quit this tutorial at any time, you can click this X button {{icon:close}} in the upper right or press Escape on your keyboard. Your spot is saved automatically if you want to resume later!",
+                "cn": "想随时退出本教程，可以点击右上角的关闭按钮 {{icon:close}} 或按键盘上的 Esc 键。系统会自动保存你的进度以便下次继续！",
+                "de": "Um dieses Tutorial jederzeit zu beenden, klicke auf das X {{icon:close}} oben rechts oder drücke Escape auf deiner Tastatur. Dein Fortschritt wird automatisch gespeichert!",
+                "fr": "Pour quitter ce tutoriel à tout moment, clique sur le bouton X {{icon:close}} en haut à droite ou appuie sur Échap. Ta progression est sauvegardée automatiquement !",
+                "ru": "Чтобы выйти из обучения в любой момент, нажми кнопку X {{icon:close}} в правом верхнем углу или клавишу Escape. Твой прогресс сохранится автоматически!",
+                "tw": "想隨時退出本教學，可以點擊右上角的關閉按鈕 {{icon:close}} 或按鍵盤上的 Esc 鍵。系統會自動保存你的進度以便下次繼續！",
+                "uk": "Щоб вийти з навчання в будь-який момент, натисни кнопку X {{icon:close}} у правому верхньому куті або клавішу Escape. Твій прогрес збережеться автоматично!"
+            },
+            "back": {
+                "en": "Need to step away? Click the X button {{icon:close}} in the upper right or press Escape anytime to close and save your spot.",
+                "cn": "需要暂离吗？随时点击右上角的 X 按钮 {{icon:close}} 或按 Esc 即可关闭并保存进度。",
+                "de": "Musst du kurz weg? Klicke jederzeit auf das X {{icon:close}} oben rechts oder drücke Escape zum Speichern und Schließen.",
+                "fr": "Besoin de faire une pause ? Clique sur le X {{icon:close}} en haut à droite ou appuie sur Échap pour fermer et sauvegarder.",
+                "ru": "Нужно отойти? Нажми X {{icon:close}} в правом верхнем углу или Escape в любой момент, чтобы закрыть и сохранить прогресс.",
+                "tw": "需要暫離嗎？隨時點擊右上角的 X 按鈕 {{icon:close}} 或按 Esc 即可關閉並保存進度。",
+                "uk": "Треба відійти? Натисни X {{icon:close}} у правому верхньому куті або Escape у будь-який момент, щоб закрити й зберегти прогрес."
+            },
+            "resume": {
+                "en": "Welcome back! Remember you can close anytime with the X button {{icon:close}} in the upper right or Escape.",
+                "cn": "欢迎回来！记得随时都可以用右上角的 X 按钮 {{icon:close}} 或 Esc 退出教程。",
+                "de": "Willkommen zurück! Denke daran, dass du jederzeit mit dem X {{icon:close}} oben rechts oder Escape beenden kannst.",
+                "fr": "Bon retour ! N'oublie pas que tu peux fermer à tout moment avec le X {{icon:close}} en haut à droite ou Échap.",
+                "ru": "С возвращением! Помни, что выйти можно в любой момент кнопкой X {{icon:close}} вверху справа или клавишей Escape.",
+                "tw": "歡迎回來！記得隨時都可以用右上角的 X 按鈕 {{icon:close}} 或 Esc 退出教學。",
+                "uk": "З поверненням! Пам'ятай, що вийти можна в будь-який момент кнопкою X {{icon:close}} угорі праворуч або клавішею Escape."
+            }
+        },
+        "tutorial_guide": {
+            "default": {
+                "en": "Over on the left is the Chapters menu! You can click any chapter or Settings subsection there to jump straight to whatever you want to learn about.",
+                "cn": "左边是章节菜单！你可以点击任意章节或设置子栏目，直接跳转到你想了解的内容。",
+                "de": "Links befindet sich das Kapitelmenü! Klicke dort auf ein beliebiges Kapitel oder einen Einstellungs-Unterpunkt, um direkt dorthin zu springen.",
+                "fr": "À gauche se trouve le menu des chapitres ! Tu peux cliquer sur n'importe quel chapitre ou sous-section des paramètres pour y accéder directement.",
+                "ru": "Слева находится меню глав! Нажми на любую главу или подраздел настроек, чтобы сразу перейти к нужному разделу.",
+                "tw": "左邊是章節選單！你可以點擊任意章節或設定子欄目，直接跳轉到你想了解的內容。",
+                "uk": "Ліворуч розташоване меню розділів! Натисни на будь-який розділ або підрозділ налаштувань, щоб одразу перейти до потрібної теми."
+            },
+            "back": {
+                "en": "Use the Chapters menu on the left whenever you want to jump straight to a specific section!",
+                "cn": "想直接跳到特定部分时，随时使用左侧的章节菜单即可！",
+                "de": "Nutze jederzeit das Kapitelmenü links, um direkt zu einem bestimmten Abschnitt zu springen!",
+                "fr": "Utilise le menu des chapitres à gauche dès que tu veux sauter directement à une section précise !",
+                "ru": "Используй меню глав слева, чтобы в любой момент перейти к нужному разделу!",
+                "tw": "想直接跳到特定部分時，隨時使用左側的章節選單即可！",
+                "uk": "Використовуй меню розділів ліворуч, щоб у будь-який момент перейти до потрібного розділу!"
+            },
+            "resume": {
+                "en": "Back again! You can use the Chapters menu on the left to jump straight to any section.",
+                "cn": "又见面啦！你可以使用左侧的章节菜单直接跳转到任何部分。",
+                "de": "Da sind wir wieder! Über das Kapitelmenü links kannst du direkt zu jedem Abschnitt springen.",
+                "fr": "Nous revoilà ! Tu peux utiliser le menu des chapitres à gauche pour sauter à n'importe quelle section.",
+                "ru": "И снова привет! Через меню глав слева ты можешь сразу перейти к любому разделу.",
+                "tw": "又見面啦！你可以使用左側的章節選單直接跳轉到任何部分。",
+                "uk": "І знову привіт! Через меню розділів ліворуч ти можеш одразу перейти до будь-якого розділу."
+            }
+        },
+        "tutorial_guide_nav": {
+            "default": {
+                "en": "And down here in the lower left are your Back and Next buttons! You can also use your Left and Right arrow keys to step forward or back at your own pace.",
+                "cn": "左下角是返回和下一步按钮！你也可以用键盘的左、右方向键按自己的节奏翻页。",
+                "de": "Und hier unten links sind deine Zurück- und Weiter-Buttons! Du kannst auch die linke und rechte Pfeiltaste nutzen, um in deinem Tempo zu blättern.",
+                "fr": "Et ici en bas à gauche se trouvent les boutons Retour et Suivant ! Tu peux aussi utiliser les flèches gauche et droite du clavier à ton rythme.",
+                "ru": "А вот здесь внизу слева находятся кнопки Назад и Далее! Можно также использовать стрелки влево и вправо на клавиатуре.",
+                "tw": "左下角是返回和下一步按鈕！你也可以用鍵盤的左、右方向鍵按自己的節奏翻頁。",
+                "uk": "А ось тут унизу ліворуч розташовані кнопки Назад і Далі! Також можна користуватися стрілками ліворуч і праворуч на клавіатурі."
+            },
+            "back": {
+                "en": "Use Back and Next in the lower left, or your Left and Right arrow keys, to move through the tour.",
+                "cn": "使用左下角的返回和下一步，或者左、右方向键来浏览教程。",
+                "de": "Nutze Zurück und Weiter unten links oder die Pfeiltasten links/rechts, um durch die Tour zu navigieren.",
+                "fr": "Utilise Retour et Suivant en bas à gauche, ou les flèches gauche et droite, pour parcourir le guide.",
+                "ru": "Используй Назад и Далее внизу слева или стрелки влево/вправо для навигации.",
+                "tw": "使用左下角的返回和下一步，或者左、右方向鍵來瀏覽教學。",
+                "uk": "Використовуй Назад і Далі внизу ліворуч або стрілки ліворуч/праворуч для навігації."
+            },
+            "resume": {
+                "en": "Back again! Use Back and Next down in the lower left (or Left/Right arrows) to step through the tutorial.",
+                "cn": "回来啦！用左下角的返回和下一步（或左右方向键）就能轻松翻页。",
+                "de": "Zurück! Mit Zurück und Weiter unten links (oder den Pfeiltasten) blätterst du durch das Tutorial.",
+                "fr": "Rebonjour ! Utilise Retour et Suivant en bas à gauche (ou les flèches) pour avancer dans le tutoriel.",
+                "ru": "Снова здесь! Пользуйся кнопками Назад и Далее внизу слева (или стрелками), чтобы листать обучение.",
+                "tw": "回來啦！用左下角的返回和下一步（或左右方向鍵）就能輕鬆翻頁。",
+                "uk": "Знову тут! Користуйся кнопками Назад і Далі внизу ліворуч (або стрілками), щоб гортати навчання."
+            }
+        },
+        "banners": {
+            "default": {
+                "en": "Whenever you join a room, this optional info banner pops up showing your item permission, the room name, and live counts, plus quick links to Help {{icon:help}}, Settings {{icon:settings}}, or /crabs. It updates automatically when you swap to a map, and you can disable it anytime in Settings!",
+                "cn": "每次加入房间时，这个可选的信息横幅就会弹出，显示物品权限、房间名称和实时人数，还有帮助 {{icon:help}}、设置 {{icon:settings}} 或 /crabs 的快捷链接。切换到地图时它会自动更新，你也可以随时在设置中关闭它！",
+                "de": "Beim Betreten eines Raums erscheint dieses optionale Infobanner mit Gegenstandserlaubnis, Raumnamen, Live-Zahlen und Schnelllinks zu Hilfe {{icon:help}}, Einstellungen {{icon:settings}} oder /crabs. Es aktualisiert sich beim Kartenwechsel automatisch und lässt sich jederzeit in den Einstellungen deaktivieren!",
+                "fr": "En rejoignant une salle, cette bannière optionnelle affiche la permission d'objets, le nom de la salle, les compteurs et des raccourcis vers l'aide {{icon:help}}, les paramètres {{icon:settings}} ou /crabs. Elle se met à jour sur la carte et peut être désactivée dans les paramètres !",
+                "ru": "При входе в комнату появляется этот необязательный баннер с правами на предметы, названием комнаты, счётчиками и ссылками на справку {{icon:help}}, настройки {{icon:settings}} или /crabs. Он сам обновляется при переходе на карту, и его можно отключить в настройках!",
+                "tw": "每次加入房間時，這個可選的資訊橫幅就會彈出，顯示物品權限、房間名稱和即時人數，還有幫助 {{icon:help}}、設定 {{icon:settings}} 或 /crabs 的快捷連結。切換到地圖時它會自動更新，你也可以隨時在設定中關閉它！",
+                "uk": "Під час входу до кімнати з'являється цей необов'язковий банер із правами на предмети, назвою кімнати, лічильниками та посиланнями на довідку {{icon:help}}, налаштування {{icon:settings}} або /crabs. Він сам оновлюється на карті, і його можна вимкнути в налаштуваннях!"
+            },
+            "back": {
+                "en": "Like I mentioned, this optional banner keeps room permissions, live counts, and quick shortcuts handy, and you can turn it off in Settings.",
+                "cn": "如前所述，这个可选横幅让房间权限、实时人数和快捷方式随时可见，也可以在设置中关闭。",
+                "de": "Wie erwähnt hält das optionale Banner Raumrechte, Live-Zahlen und Kurzbefehle bereit und lässt sich in den Einstellungen abschalten.",
+                "fr": "Comme mentionné, cette bannière optionnelle garde les permissions, compteurs et raccourcis à portée de main, et peut être désactivée.",
+                "ru": "Как я говорила, этот необязательный баннер держит под рукой права, счётчики и быстрые ссылки, и отключается в настройках.",
+                "tw": "如前所述，這個可選橫幅讓房間權限、即時人數和快捷方式隨時可見，也可以在設定中關閉。",
+                "uk": "Як я казала, цей необов'язковий банер тримає під рукою права, лічильники та швидкі посилання, і вимикається в налаштуваннях."
+            },
+            "resume": {
+                "en": "Welcome back! We were looking at the optional room banner. It displays item permissions, live counts, and quick shortcuts whenever you join.",
+                "cn": "欢迎回来！我们刚才在看可选的房间横幅，它会在进入房间时显示权限、实时人数和快捷入口。",
+                "de": "Willkommen zurück! Wir haben uns das optionale Raumbanner angesehen, das Rechte, Live-Zahlen und Kurzbefehle anzeigt.",
+                "fr": "Bon retour ! Nous regardions la bannière de salle optionnelle qui affiche permissions, compteurs et raccourcis.",
+                "ru": "С возвращением! Мы смотрели необязательный баннер комнаты, показывающий права, счётчики и быстрые ссылки.",
+                "tw": "歡迎回來！我們剛才在看可選的房間橫幅，它會在進入房間時顯示權限、即時人數和快捷入口。",
+                "uk": "З поверненням! Ми дивилися необов'язковий банер кімнати, який показує права, лічильники та швидкі посилання."
+            }
+        },
+        "drawer_open": {
+            "default": {
+                "en": "To slide out the Roster Drawer, click the CRABS tab tucked on the right edge of the screen, press {{drawerBind}}, or type /crabs in chat.",
+                "cn": "要滑出名单抽屉，可以点击屏幕右边缘的 CRABS 标签页、按下 {{drawerBind}}，或在聊天中输入 /crabs。",
+                "de": "Um die Roster-Schublade herauszuziehen, klicke auf den CRABS-Tab am rechten Bildschirmrand, drücke {{drawerBind}} oder tippe /crabs in den Chat.",
+                "fr": "Pour ouvrir le tiroir du roster, clique sur l'onglet CRABS au bord droit de l'écran, appuie sur {{drawerBind}} ou tape /crabs dans le chat.",
+                "ru": "Чтобы выдвинуть панель списка, нажми на ярлычок CRABS у правого края экрана, нажми {{drawerBind}} или введи /crabs в чат.",
+                "tw": "要滑出名單抽屜，可以點擊螢幕右邊緣的 CRABS 標籤頁、按下 {{drawerBind}}，或在聊天中輸入 /crabs。",
+                "uk": "Щоб висунути панель списку, натисни на ярличок CRABS біля правого краю екрана, натисни {{drawerBind}} або введи /crabs у чат."
+            },
+            "back": {
+                "en": "You can bring the drawer out anytime with the edge tab, {{drawerBind}}, or the /crabs command.",
+                "cn": "你可以随时通过边缘标签、{{drawerBind}} 或 /crabs 命令打开抽屉。",
+                "de": "Du kannst die Schublade jederzeit über den Rand-Tab, {{drawerBind}} oder /crabs öffnen.",
+                "fr": "Tu peux ouvrir le tiroir à tout moment via l'onglet latéral, {{drawerBind}} ou la commande /crabs.",
+                "ru": "Панель можно открыть в любой момент через боковой ярлык, {{drawerBind}} или команду /crabs.",
+                "tw": "你可以隨時透過邊緣標籤、{{drawerBind}} 或 /crabs 指令打開抽屜。",
+                "uk": "Панель можна відкрити будь-коли через бічний ярлик, {{drawerBind}} або команду /crabs."
+            },
+            "resume": {
+                "en": "Here we are! We were about to open the Roster Drawer using the edge tab, {{drawerBind}}, or /crabs.",
+                "cn": "到这儿啦！我们正准备用边缘标签、{{drawerBind}} 或 /crabs 打开名单抽屉。",
+                "de": "Hier sind wir! Wir wollten gerade die Roster-Schublade per Rand-Tab, {{drawerBind}} oder /crabs öffnen.",
+                "fr": "Nous y voilà ! On allait ouvrir le tiroir avec l'onglet, {{drawerBind}} ou /crabs.",
+                "ru": "Вот и мы! Мы как раз собирались открыть панель через ярлык, {{drawerBind}} или /crabs.",
+                "tw": "到這兒啦！我們正準備用邊緣標籤、{{drawerBind}} 或 /crabs 打開名單抽屜。",
+                "uk": "Ось і ми! Ми якраз збиралися відкрити панель через ярлик, {{drawerBind}} або /crabs."
+            }
+        },
+        "drawer_counters": {
+            "default": {
+                "en": "Along the drawer's top bar, you have quick buttons for Help {{icon:help}}, Settings {{icon:settings}}, Layout {{icon:menu_cards}}, History {{icon:history}}, and Music {{icon:music}} (note that the Music button only appears when music is actively playing in the room), followed by live counts for room admins, occupants, online friends, and total players online.",
+                "cn": "在抽屉顶部栏，有帮助 {{icon:help}}、设置 {{icon:settings}}、布局 {{icon:menu_cards}}、历史 {{icon:history}} 和音乐 {{icon:music}} 快捷按钮（注意：只有房间正在播放音乐时才会显示音乐按钮），接着是房间管理员、房间人数、在线好友和全服在线总人数。",
+                "de": "In der oberen Leiste der Schublade gibt es Buttons für Hilfe {{icon:help}}, Einstellungen {{icon:settings}}, Layout {{icon:menu_cards}}, Verlauf {{icon:history}} und Musik {{icon:music}} (der Musik-Button erscheint nur, wenn im Raum Musik läuft), gefolgt von Live-Zahlen für Admins, Raumgäste, Freunde und alle Spieler online.",
+                "fr": "Dans la barre supérieure du tiroir se trouvent Aide {{icon:help}}, Paramètres {{icon:settings}}, Disposition {{icon:menu_cards}}, Historique {{icon:history}} et Musique {{icon:music}} (le bouton Musique n'apparaît que si de la musique joue), suivis des compteurs d'admins, occupants, amis et joueurs en ligne.",
+                "ru": "На верхней панели есть кнопки Справки {{icon:help}}, Настроек {{icon:settings}}, Вида {{icon:menu_cards}}, Истории {{icon:history}} и Музыки {{icon:music}} (кнопка Музыки появляется только когда в комнате играет музыка), а также счётчики админов, игроков в комнате, друзей и общего онлайна.",
+                "tw": "在抽屜頂部欄，有幫助 {{icon:help}}、設定 {{icon:settings}}、佈局 {{icon:menu_cards}}、歷史 {{icon:history}} 和音樂 {{icon:music}} 快捷按鈕（注意：只有房間正在播放音樂時才會顯示音樂按鈕），接著是房間管理員、房間人數、線上好友和全服線上總人數。",
+                "uk": "На верхній панелі є кнопки Довідки {{icon:help}}, Налаштувань {{icon:settings}}, Вигляду {{icon:menu_cards}}, Історії {{icon:history}} та Музики {{icon:music}} (кнопка Музики з'являється лише коли в кімнаті грає музика), а також лічильники адмінів, гравців у кімнаті, друзів і загального онлайну."
+            },
+            "back": {
+                "en": "The drawer header gives you quick tool icons (including Music {{icon:music}} when music is playing) and live counts for admins, room occupants, friends, and total online users.",
+                "cn": "抽屉顶部提供快捷工具图标（播放音乐时还会显示 {{icon:music}}）以及管理员、房间人数、好友和总在线人数。",
+                "de": "Der Header bietet Schnell-Icons (inklusive Musik {{icon:music}} bei aktiver Musik) und Live-Zahlen für Admins, Gäste, Freunde und Spieler online.",
+                "fr": "L'en-tête offre des icônes rapides (dont Musique {{icon:music}} si active) et les compteurs d'admins, occupants, amis et joueurs en ligne.",
+                "ru": "Шапка даёт быстрые иконки (включая Музыку {{icon:music}}, если она играет) и живые счётчики админов, гостей, друзей и онлайна.",
+                "tw": "抽屜頂部提供快捷工具圖示（播放音樂時還會顯示 {{icon:music}}）以及管理員、房間人數、好友和總線上人數。",
+                "uk": "Шапка дає швидкі іконки (включно з Музикою {{icon:music}}, якщо вона грає) та живі лічильники адмінів, гостей, друзів і онлайну."
+            },
+            "resume": {
+                "en": "Welcome back! Up in the drawer header, you've got tool icons and live counts of room admins, players, friends, and online users.",
+                "cn": "欢迎回来！抽屉顶部有各种工具图标以及管理员、玩家、好友和全服在线人数统计。",
+                "de": "Willkommen zurück! Oben im Header hast du Werkzeug-Icons und Live-Zahlen zu Admins, Spielern, Freunden und Online-Nutzern.",
+                "fr": "Bon retour ! En haut du tiroir, tu as les icônes d'outils et les compteurs d'admins, joueurs, amis et utilisateurs en ligne.",
+                "ru": "С возвращением! В шапке панели собраны иконки инструментов и живые счётчики админов, игроков, друзей и общего онлайна.",
+                "tw": "歡迎回來！抽屜頂部有各種工具圖示以及管理員、玩家、好友和全服線上人數統計。",
+                "uk": "З поверненням! У шапці панелі зібрані іконки інструментів і живі лічильники адмінів, гравців, друзів та загального онлайну."
+            }
+        },
+        "drawer_cards": {
+            "default": {
+                "en": "Each roster card shows a Badge icon (like the shield {{icon:admin}} for room admins; check the Help screen for all Badge icons), relationship icons {{icon:friend}}, and gag {{icon:gagLight}}, blindfold {{icon:blindLight}}, and deaf {{icon:deafLight}} indicators. Click an ID to copy it, click a Badge to focus them, or click a name to start a Whisper+!",
+                "cn": "每张名单卡片都会显示徽章图标（如代表房间管理员的盾牌 {{icon:admin}}；可在帮助中查看所有徽章）、关系图标 {{icon:friend}}，以及口塞 {{icon:gagLight}}、眼罩 {{icon:blindLight}} 和耳塞 {{icon:deafLight}} 状态。点击 ID 可复制，点击徽章可聚焦头像，点击名字即可发送 Whisper+！",
+                "de": "Jede Karte zeigt ein Abzeichen (z. B. das Schild {{icon:admin}} für Raum-Admins; alle Abzeichen stehen in der Hilfe), Beziehungs-Icons {{icon:friend}} sowie Knebel- {{icon:gagLight}}, Augenbinden- {{icon:blindLight}} und Taubheits-Icons {{icon:deafLight}}. Klicke eine ID zum Kopieren, ein Abzeichen zum Fokussieren oder einen Namen für Whisper+!",
+                "fr": "Chaque carte affiche un badge (comme le bouclier {{icon:admin}} pour les admins ; vois l'aide pour tous les badges), des icônes de relation {{icon:friend}}, et les états bâillon {{icon:gagLight}}, bandeau {{icon:blindLight}} et surdité {{icon:deafLight}}. Clique sur l'ID pour copier, le badge pour focaliser, ou le nom pour Whisper+ !",
+                "ru": "На каждой карточке показан значок (например, щит {{icon:admin}} для админов; все значки описаны в справке), иконки отношений {{icon:friend}}, а также индикаторы кляпа {{icon:gagLight}}, повязки {{icon:blindLight}} и глухоты {{icon:deafLight}}. Нажми на ID для копирования, на значок для фокуса или на имя для Whisper+!",
+                "tw": "每張名單卡片都會顯示徽章圖示（如代表房間管理員的盾牌 {{icon:admin}}；可在幫助中查看所有徽章）、關係圖示 {{icon:friend}}，以及口塞 {{icon:gagLight}}、眼罩 {{icon:blindLight}} 和耳塞 {{icon:deafLight}} 狀態。點擊 ID 可複製，點擊徽章可聚焦頭像，點擊名字即可發送 Whisper+！",
+                "uk": "На кожній картці показано значок (наприклад, щит {{icon:admin}} для адмінів; усі значки є в довідці), іконки стосунків {{icon:friend}}, а також індикатори кляпа {{icon:gagLight}}, пов'язки {{icon:blindLight}} і глухоти {{icon:deafLight}}. Натисни на ID для копіювання, на значок для фокуса чи на ім'я для Whisper+!"
+            },
+            "back": {
+                "en": "Cards show Badges like the admin shield {{icon:admin}}, relationship icons, and status icons: click the ID to copy, the Badge to focus, or the name to whisper.",
+                "cn": "卡片显示管理员盾牌 {{icon:admin}} 等徽章、关系和状态图标：点 ID 复制、点徽章聚焦、点名字密语。",
+                "de": "Karten zeigen Abzeichen wie das Admin-Schild {{icon:admin}}, Beziehungen und Status-Icons: ID kopieren, Abzeichen fokussieren, Name flüstern.",
+                "fr": "Les cartes affichent badges (bouclier admin {{icon:admin}}), relations et états : ID pour copier, badge pour focaliser, nom pour chuchoter.",
+                "ru": "Карточки показывают значки (например, щит админа {{icon:admin}}), связи и статусы: ID копирует, значок фокусирует, имя открывает шёпот.",
+                "tw": "卡片顯示管理員盾牌 {{icon:admin}} 等徽章、關係和狀態圖示：點 ID 複製、點徽章聚焦、點名字密語。",
+                "uk": "Картки показують значки (наприклад, щит адміна {{icon:admin}}), зв'язки та статуси: ID копіює, значок фокусує, ім'я відкриває шепіт."
+            },
+            "resume": {
+                "en": "Picking up on roster cards: click an ID to copy it, click the Badge to focus their avatar, or click their name to whisper!",
+                "cn": "继续讲名单卡片：点击 ID 可复制，点击徽章可聚焦角色，点击名字就能发送 Whisper+！",
+                "de": "Weiter bei den Karten: ID zum Kopieren klicken, Abzeichen zum Fokussieren oder Namen für Whisper+!",
+                "fr": "Suite sur les cartes : clique sur l'ID pour copier, sur le badge pour focaliser, ou sur le nom pour Whisper+ !",
+                "ru": "Продолжаем про карточки: клик по ID копирует его, по значку фокусирует аватар, а по имени открывает Whisper+!",
+                "tw": "繼續講名單卡片：點擊 ID 可複製，點擊徽章可聚焦角色，點擊名字就能發送 Whisper+！",
+                "uk": "Продовжуємо про картки: клік по ID копіює його, по значку фокусує аватар, а по імені відкриває Whisper+!"
+            }
+        },
+        "drawer_controls": {
+            "default": {
+                "en": "Use the layout button {{icon:menu_cards}} to cycle between Grid, Stack, and Compact card views, and use the sort button {{icon:sort}} and dropdown on the top right to sort by room order, roles, or relationships.",
+                "cn": "点击布局按钮 {{icon:menu_cards}} 可在网格、堆叠和紧凑视图之间循环切换；右上角的排序按钮 {{icon:sort}} 和下拉菜单可按房间顺序、角色或关系排序。",
+                "de": "Mit dem Layout-Button {{icon:menu_cards}} wechselst du zwischen Raster-, Stapel- und Kompaktansicht; Sortier-Button {{icon:sort}} und Dropdown oben rechts sortieren nach Raumreihenfolge, Rollen oder Beziehungen.",
+                "fr": "Utilise le bouton de disposition {{icon:menu_cards}} pour alterner entre Grille, Pile et Compact, et le bouton de tri {{icon:sort}} en haut à droite pour trier par ordre, rôles ou relations.",
+                "ru": "Кнопка вида {{icon:menu_cards}} переключает карточки между Сеткой, Списком и Компактным видом, а кнопка сортировки {{icon:sort}} и список справа вверху сортируют по порядку входа, ролям или отношениям.",
+                "tw": "點擊佈局按鈕 {{icon:menu_cards}} 可在網格、堆疊和緊湊視圖之間循環切換；右上角的排序按鈕 {{icon:sort}} 和下拉選單可按房間順序、角色或關係排序。",
+                "uk": "Кнопка вигляду {{icon:menu_cards}} перемикає картки між Сіткою, Списком і Компактним виглядом, а кнопка сортування {{icon:sort}} і список праворуч угорі сортують за порядком входу, ролями чи стосунками."
+            },
+            "back": {
+                "en": "Feel free to cycle card layouts with {{icon:menu_cards}} and sort by room order, roles, or relationships anytime.",
+                "cn": "随时用 {{icon:menu_cards}} 切换卡片布局，并按房间顺序、角色或关系排序。",
+                "de": "Wechsle jederzeit das Layout mit {{icon:menu_cards}} und sortiere nach Raumreihenfolge, Rollen oder Beziehungen.",
+                "fr": "Change de disposition avec {{icon:menu_cards}} et trie par ordre, rôles ou relations quand tu veux.",
+                "ru": "Меняй вид карточек кнопкой {{icon:menu_cards}} и сортируй по порядку, ролям или отношениям в любой момент.",
+                "tw": "隨時用 {{icon:menu_cards}} 切換卡片佈局，並按房間順序、角色或關係排序。",
+                "uk": "Змінюй вигляд карток кнопкою {{icon:menu_cards}} та сортуй за порядком, ролями чи стосунками будь-коли."
+            },
+            "resume": {
+                "en": "Welcome back! We were customizing the drawer using the layout cycle button {{icon:menu_cards}} and the sorting dropdown.",
+                "cn": "欢迎回来！我们刚才在用布局切换按钮 {{icon:menu_cards}} 和排序下拉菜单自定义抽屉。",
+                "de": "Willkommen zurück! Wir haben gerade die Schublade mit Layout-Button {{icon:menu_cards}} und Sortiermenü angepasst.",
+                "fr": "Bon retour ! On personnalisait le tiroir avec le bouton de disposition {{icon:menu_cards}} et le menu de tri.",
+                "ru": "С возвращением! Мы как раз настраивали панель с помощью кнопки вида {{icon:menu_cards}} и сортировки.",
+                "tw": "歡迎回來！我們剛才在用佈局切換按鈕 {{icon:menu_cards}} 和排序下拉選單自訂抽屜。",
+                "uk": "З поверненням! Ми якраз налаштовували панель за допомогою кнопки вигляду {{icon:menu_cards}} і сортування."
+            }
+        },
+        "music_player": {
+            "default": {
+                "en": "When music is actively playing in the room, the blue music note {{icon:music}} appears in the drawer header. Clicking it opens the integrated Music panel, showing Songbird track info, a seek bar, volume slider, and lyrics when available.",
+                "cn": "当房间正在播放音乐时，抽屉顶部会出现蓝色音符 {{icon:music}}。点击它会打开内置音乐面板，显示 Songbird 曲目信息、进度条、音量滑块以及可用的歌词。",
+                "de": "Wenn im Raum Musik läuft, erscheint die blaue Musiknote {{icon:music}} im Header. Ein Klick öffnet das integrierte Musik-Panel mit Songbird-Infos, Suchleiste, Lautstärkeregler und Songtext.",
+                "fr": "Quand de la musique joue dans la salle, la note bleue {{icon:music}} apparaît dans l'en-tête. Cliquer dessus ouvre le lecteur intégré avec infos Songbird, barre de progression, volume et paroles.",
+                "ru": "Когда в комнате играет музыка, в шапке появляется синяя нота {{icon:music}}. Нажатие открывает встроенную панель музыки с треком Songbird, полосой перемотки, громкостью и текстом песни.",
+                "tw": "當房間正在播放音樂時，抽屜頂部會出現藍色音符 {{icon:music}}。點擊它會打開內建音樂面板，顯示 Songbird 曲目資訊、進度條、音量滑桿以及可用的歌詞。",
+                "uk": "Коли в кімнаті грає музика, у шапці з'являється синя нота {{icon:music}}. Натискання відкриває вбудовану панель музики з треком Songbird, смугою перемотки, гучністю та текстом пісні."
+            },
+            "back": {
+                "en": "When music is playing, the blue music note {{icon:music}} opens the integrated player for track progress, volume control, and lyrics.",
+                "cn": "播放音乐时，蓝色音符 {{icon:music}} 会打开内置播放器，查看进度、音量和歌词。",
+                "de": "Bei laufender Musik öffnet die blaue Note {{icon:music}} den Player für Fortschritt, Lautstärke und Texte.",
+                "fr": "Quand la musique joue, la note bleue {{icon:music}} ouvre le lecteur pour progression, volume et paroles.",
+                "ru": "Когда играет музыка, синяя нота {{icon:music}} открывает плеер с прогрессом, громкостью и текстом.",
+                "tw": "播放音樂時，藍色音符 {{icon:music}} 會打開內建播放器，查看進度、音量和歌詞。",
+                "uk": "Коли грає музика, синя нота {{icon:music}} відкриває плеєр із прогресом, гучністю та текстом."
+            },
+            "resume": {
+                "en": "Back again! Whenever music is playing, the blue music note {{icon:music}} in the header opens the Music panel.",
+                "cn": "回来啦！只要正在播放音乐，顶部的蓝色音符 {{icon:music}} 就能打开音乐面板。",
+                "de": "Wieder da! Sobald Musik läuft, öffnet die blaue Note {{icon:music}} im Header das Musik-Panel.",
+                "fr": "De retour ! Dès qu'il y a de la musique, la note bleue {{icon:music}} ouvre le panneau Musique.",
+                "ru": "Снова здесь! Когда играет музыка, синяя нота {{icon:music}} в шапке открывает панель музыки.",
+                "tw": "回來啦！只要正在播放音樂，頂部的藍色音符 {{icon:music}} 就能打開音樂面板。",
+                "uk": "Знову тут! Коли грає музика, синя нота {{icon:music}} у шапці відкриває панель музики."
+            }
+        },
+        "history_panel": {
+            "default": {
+                "en": "Click the green clock icon {{icon:history}} in the drawer header to view the last 50 people who left the room. You can copy their IDs, send a quick beep to friends, or open their WCE profiles (provided WCE is installed and enabled)!",
+                "cn": "点击抽屉顶部的绿色时钟图标 {{icon:history}}，可查看最近离开房间的 50 个人。你可以复制他们的 ID、给好友快速发 Beep，或打开他们的 WCE 个人资料（前提是已安装并启用 WCE）！",
+                "de": "Klicke auf die grüne Uhr {{icon:history}} im Header, um die letzten 50 Personen zu sehen, die den Raum verlassen haben. Du kannst IDs kopieren, Freunde anpiepsen oder WCE-Profile öffnen (sofern WCE installiert und aktiv ist)!",
+                "fr": "Clique sur l'horloge verte {{icon:history}} dans l'en-tête pour voir les 50 dernières personnes parties. Tu peux copier leurs IDs, biper des amis ou ouvrir leurs profils WCE (si WCE est installé et activé) !",
+                "ru": "Нажми на зелёные часы {{icon:history}} в шапке, чтобы увидеть последние 50 вышедших игроков. Можно копировать их ID, отправлять Beep друзьям или открывать профили WCE (если мод WCE установлен и включён)!",
+                "tw": "點擊抽屜頂部的綠色時鐘圖示 {{icon:history}}，可查看最近離開房間的 50 個人。你可以複製他們的 ID、給好友快速發 Beep，或打開他們的 WCE 個人資料（前提是已安裝並啟用 WCE）！",
+                "uk": "Натисни на зелений годинник {{icon:history}} у шапці, щоб побачити останніх 50 гравців, які вийшли. Можна копіювати їхні ID, надсилати Beep друзям або відкривати профілі WCE (якщо мод WCE встановлено й увімкнено)!"
+            },
+            "back": {
+                "en": "The green clock {{icon:history}} opens Departure History so you can check the last 50 visitors, copy IDs, beep friends, or view WCE profiles if WCE is enabled.",
+                "cn": "绿色时钟 {{icon:history}} 会打开离开历史，查看最近 50 位访客、复制 ID、发 Beep 或在启用 WCE 时查看资料。",
+                "de": "Die grüne Uhr {{icon:history}} öffnet den Verlauf für die letzten 50 Besucher, IDs, Beeps und WCE-Profile (falls aktiv).",
+                "fr": "L'horloge verte {{icon:history}} ouvre l'historique des 50 derniers visiteurs, IDs, beeps et profils WCE si activé.",
+                "ru": "Зелёные часы {{icon:history}} открывают историю последних 50 посетителей, копирование ID, Beep и профили WCE.",
+                "tw": "綠色時鐘 {{icon:history}} 會打開離開歷史，查看最近 50 位訪客、複製 ID、發 Beep 或在啟用 WCE 時查看資料。",
+                "uk": "Зелений годинник {{icon:history}} відкриває історію останніх 50 відвідувачів, копіювання ID, Beep і профілі WCE."
+            },
+            "resume": {
+                "en": "Back again! The green clock icon {{icon:history}} opens Departure History for the last 50 departed players.",
+                "cn": "回来啦！绿色时钟图标 {{icon:history}} 可以打开最近 50 位离开玩家的离开历史记录。",
+                "de": "Zurück! Die grüne Uhr {{icon:history}} öffnet den Besuchsverlauf für die letzten 50 gegangenen Spieler.",
+                "fr": "Rebonjour ! L'horloge verte {{icon:history}} ouvre l'historique des 50 derniers départs.",
+                "ru": "И снова привет! Зелёные часы {{icon:history}} открывают историю последних 50 ушедших игроков.",
+                "tw": "回來啦！綠色時鐘圖示 {{icon:history}} 可以打開最近 50 位離開玩家的離開歷史記錄。",
+                "uk": "І знову привіт! Зелений годинник {{icon:history}} відкриває історію останніх 50 гравців, що пішли."
+            }
+        },
+        "hover_focus": {
+            "default": {
+                "en": "Hovering over a card or chat name lights up that player's Focus Halo in the room, and in Map rooms, points a 3D compass straight toward them (click the card's compass icon {{icon:compass}} to lock tracking). Hovering also decodes fancy stylized fonts in chat!",
+                "cn": "将鼠标悬停在卡片或聊天名字上会在房间中点亮该玩家的聚焦光环；在地图房间中还会将 3D 指南针指向他们（点击卡片上的指南针图标 {{icon:compass}} 可锁定追踪）。悬停还能直接解码花哨的艺术字体！",
+                "de": "Fährst du mit der Maus über eine Karte oder einen Chatnamen, leuchtet der Fokus-Halo dieses Spielers auf; auf Karten zeigt ein 3D-Kompass auf ihn (klicke {{icon:compass}} auf der Karte zum Fixieren). Hover dekodiert auch verschnörkelte Chat-Schriften!",
+                "fr": "Survoler une carte ou un nom dans le chat allume son halo de focus, et sur les cartes pointe une boussole 3D vers lui (clique sur {{icon:compass}} pour verrouiller). Le survol décode aussi les polices fantaisistes !",
+                "ru": "Наведение на карточку или имя в чате подсвечивает ореол фокуса вокруг игрока, а на картах направляет на него 3D-компас (нажми на иконку компаса {{icon:compass}} для фиксации). Также наведение расшифровывает вычурные шрифты в чате!",
+                "tw": "將滑鼠懸停在卡片或聊天名字上會在房間中點亮該玩家的聚焦光環；在地圖房間中還會將 3D 指南針指向他們（點擊卡片上的指南針圖示 {{icon:compass}} 可鎖定追蹤）。懸停還能直接解碼花俏的藝術字體！",
+                "uk": "Наведення на картку чи ім'я в чаті підсвічує ореол фокуса навколо гравця, а на картах спрямовує на нього 3D-компас (натисни на іконку компаса {{icon:compass}} для фіксації). Також наведення розшифровує химерні шрифти в чаті!"
+            },
+            "back": {
+                "en": "Hovering highlights avatars with a Focus Halo, aims the 3D map compass {{icon:compass}}, and decodes stylized chat fonts.",
+                "cn": "悬停会点亮聚焦光环、指向 3D 地图指南针 {{icon:compass}} 并解码花哨字体。",
+                "de": "Hover aktiviert Fokus-Halo, richtet den 3D-Kompass {{icon:compass}} aus und dekodiert Zierschriften.",
+                "fr": "Le survol allume le halo, pointe la boussole 3D {{icon:compass}} et décode les polices stylisées.",
+                "ru": "Наведение включает ореол, направляет 3D-компас {{icon:compass}} и расшифровывает стилизованные шрифты.",
+                "tw": "懸停會點亮聚焦光環、指向 3D 地圖指南針 {{icon:compass}} 並解碼花俏字體。",
+                "uk": "Наведення вмикає ореол, спрямовує 3D-компас {{icon:compass}} і розшифровує стилізовані шрифти."
+            },
+            "resume": {
+                "en": "Welcome back! We were covering hover effects: Focus Halos, 3D map compass {{icon:compass}} tracking, and font decoding.",
+                "cn": "欢迎回来！我们刚才在讲悬停效果：聚焦光环、3D 地图指南针 {{icon:compass}} 追踪和字体解码。",
+                "de": "Willkommen zurück! Wir waren bei den Hover-Effekten: Fokus-Halo, 3D-Kompass {{icon:compass}} und Schriftdekodierung.",
+                "fr": "Bon retour ! On parlait du survol : halo de focus, boussole 3D {{icon:compass}} et décodage de polices.",
+                "ru": "С возвращением! Мы обсуждали эффекты наведения: ореол фокуса, 3D-компас {{icon:compass}} и расшифровку шрифтов.",
+                "tw": "歡迎回來！我們剛才在講懸停效果：聚焦光環、3D 地圖指南針 {{icon:compass}} 追蹤和字體解碼。",
+                "uk": "З поверненням! Ми обговорювали ефекти наведення: ореол фокуса, 3D-компас {{icon:compass}} і розшифровку шрифтів."
+            }
+        },
+        "reverse_compass": {
+            "default": {
+                "en": "It works in reverse, too! Hover over any character avatar in the room or map, and the drawer automatically scrolls to and highlights their card, just like my card glowing here.",
+                "cn": "反过来也行！把鼠标悬停在房间或地图中的任意角色头像上，抽屉就会自动滚动并高亮她的卡片，就像这里高亮显示我的卡片一样。",
+                "de": "Das klappt auch umgekehrt! Fahre über einen Avatar im Raum oder auf der Karte, und die Schublade scrollt automatisch zu seiner Karte und hebt sie hervor, genau wie meine hier.",
+                "fr": "Ça marche aussi dans l'autre sens ! Survole n'importe quel avatar dans la salle ou sur la carte, et le tiroir défile et surligne sa carte, comme la mienne ici.",
+                "ru": "И наоборот тоже работает! Наведи курсор на любой аватар в комнате или на карте, и панель сама прокрутится и подсветит карточку, прямо как мою здесь.",
+                "tw": "反過來也行！把滑鼠懸停在房間或地圖中的任意角色頭像上，抽屜就會自動滾動並高亮她的卡片，就像這裡高亮顯示我的卡片一樣。",
+                "uk": "І навпаки теж працює! Наведи курсор на будь-який аватар у кімнаті чи на карті, і панель сама прокрутиться та підсвітить картку, прямо як мою тут."
+            },
+            "back": {
+                "en": "Hovering over an avatar in the scene automatically finds and highlights their card in the drawer.",
+                "cn": "在场景中悬停某位角色时，抽屉会自动定位并高亮她的卡片。",
+                "de": "Beim Überfahren eines Avatars in der Szene wird dessen Karte automatisch in der Schublade hervorgehoben.",
+                "fr": "Survoler un avatar dans la scène trouve et surligne automatiquement sa carte dans le tiroir.",
+                "ru": "Наведение на аватар в сцене автоматически находит и подсвечивает карточку в панели.",
+                "tw": "在場景中懸停某位角色時，抽屜會自動定位並高亮她的卡片。",
+                "uk": "Наведення на аватар у сцені автоматично знаходить і підсвічує картку в панелі."
+            },
+            "resume": {
+                "en": "Picking back up with Reverse Compass: hovering an avatar in the room automatically scrolls to and highlights their card.",
+                "cn": "继续讲反向指南针：悬停房间里的头像时，抽屉会自动滚动到对应卡片。",
+                "de": "Weiter mit dem Rückwärts-Kompass: Überfahren eines Avatars scrollt automatisch zur passenden Karte.",
+                "fr": "Suite avec la boussole inversée : survoler un avatar fait défiler jusqu'à sa carte.",
+                "ru": "Продолжаем про обратный компас: наведение на аватар в комнате автоматически прокручивает список к его карточке.",
+                "tw": "繼續講反向指南針：懸停房間裡的頭像時，抽屜會自動滾動到對應卡片。",
+                "uk": "Продовжуємо про зворотний компас: наведення на аватар у кімнаті автоматично прокручує список до його картки."
+            }
+        },
+        "chat_mentions": {
+            "default": {
+                "en": "Whenever someone mentions you or a custom word in chat, the message highlights in your chosen color and tints your name inline, as shown here! You can also enable desktop notifications for when you're tabbed out.",
+                "cn": "每当有人在聊天中提到你或自定义词汇时，消息会以你选择的颜色高亮，并给你的名字内联上色，就像这里一样！切出标签页时还可以开启桌面通知。",
+                "de": "Wenn dich jemand oder ein eigenes Wort im Chat erwähnt, wird die Nachricht in deiner Farbe markiert und dein Name inline gefärbt, wie hier! Für den Hintergrund gibt es auch Desktop-Benachrichtigungen.",
+                "fr": "Dès que quelqu'un te mentionne ou utilise un mot personnalisé, le message est surligné et ton nom coloré en ligne, comme ici ! Tu peux aussi activer les notifications bureau.",
+                "ru": "Когда кто-то упоминает тебя или твоё слово в чате, сообщение подсвечивается выбранным цветом, а твоё имя окрашивается прямо в строке, как здесь! Также можно включить уведомления рабочего стола.",
+                "tw": "每當有人在聊天中提到你或自訂詞彙時，訊息會以你選擇的顏色高亮，並給你的名字內聯上色，就像這裡一樣！切出分頁時還可以開啟桌面通知。",
+                "uk": "Коли хтось згадує тебе або твоє слово в чаті, повідомлення підсвічується вибраним кольором, а твоє ім'я забарвлюється прямо в рядку, як тут! Також можна ввімкнути сповіщення робочого столу."
+            },
+            "back": {
+                "en": "Mention highlights tint matching messages, color your name inline, and can send desktop notifications if you're tabbed out.",
+                "cn": "提及高亮会标记匹配消息、内联着色名字，并可在切出窗口时发送桌面通知。",
+                "de": "Erwähnungen heben Nachrichten hervor, färben deinen Namen inline und können Desktop-Hinweise senden.",
+                "fr": "Les mentions surlignent les messages, colorent ton nom et peuvent envoyer des alertes bureau.",
+                "ru": "Подсветка упоминаний выделяет сообщения, красит имя в строке и может слать системные уведомления.",
+                "tw": "提及高亮會標記匹配訊息、內聯著色名字，並可在切出視窗時發送桌面通知。",
+                "uk": "Підсвічування згадок виділяє повідомлення, фарбує ім'я в рядку й може надсилати системні сповіщення."
+            },
+            "resume": {
+                "en": "Back with me? We were covering mention highlights, inline name coloring, and background desktop notifications.",
+                "cn": "回来啦？我们刚才在讲提及高亮、内联名字着色和后台桌面通知。",
+                "de": "Wieder da? Wir sprachen über Hervorhebungen, Inline-Namensfärbung und Desktop-Benachrichtigungen.",
+                "fr": "De retour ? On parlait des mentions, de la coloration du nom et des notifications bureau.",
+                "ru": "Снова с нами? Мы говорили о подсветке упоминаний, окраске имени и фоновых уведомлениях.",
+                "tw": "回來啦？我們剛才在講提及高亮、內聯名字著色和後台桌面通知。",
+                "uk": "Знову з нами? Ми говорили про підсвічування згадок, забарвлення імені та фонові сповіщення."
+            }
+        },
+        "whisper_plus": {
+            "default": {
+                "en": "Whisper+ bypasses distance limits on maps! Plus, if a friend steps out before you hit send, it can automatically elevate your whisper into an account beep.",
+                "cn": "Whisper+ 可以无视地图距离限制！而且如果好友在你发送前离开了房间，它还能自动将密语升级为账号 Beep。",
+                "de": "Whisper+ umgeht Entfernungsbegrenzungen auf Karten! Und wenn ein Freund vor dem Absenden geht, wird dein Flüstern automatisch zum Account-Beep.",
+                "fr": "Whisper+ ignore les limites de distance sur les cartes ! Et si un ami part avant l'envoi, ton chuchotement devient automatiquement un Beep.",
+                "ru": "Whisper+ обходит ограничение дальности на картах! А если друг вышел до отправки, шёпот может сам превратиться в Beep.",
+                "tw": "Whisper+ 可以無視地圖距離限制！而且如果好友在你發送前離開了房間，它還能自動將密語升級為帳號 Beep。",
+                "uk": "Whisper+ обходить обмеження дальності на картах! А якщо друг вийшов до надсилання, шепіт може сам перетворитися на Beep."
+            },
+            "back": {
+                "en": "Whisper+ reaches anywhere across a map, and can turn into an account beep if a friend leaves mid-chat.",
+                "cn": "Whisper+ 在地图上任意位置都能发送，好友中途离开时还能转为账号 Beep。",
+                "de": "Whisper+ funktioniert überall auf Karten und wird zum Beep, falls ein Freund zwischendurch geht.",
+                "fr": "Whisper+ fonctionne partout sur les cartes et peut devenir un Beep si un ami quitte la salle.",
+                "ru": "Whisper+ работает по всей карте и превращается в Beep, если друг уходит во время переписки.",
+                "tw": "Whisper+ 在地圖上任意位置都能發送，好友中途離開時還能轉為帳號 Beep。",
+                "uk": "Whisper+ працює по всій карті та перетворюється на Beep, якщо друг виходить під час листування."
+            },
+            "resume": {
+                "en": "Welcome back! We were discussing Whisper+. It works anywhere on maps and can auto-beep friends who step out.",
+                "cn": "欢迎回来！我们刚才在讲 Whisper+，它无视地图距离且支持好友离开自动转 Beep。",
+                "de": "Willkommen zurück! Es ging um Whisper+, das überall auf Karten geht und bei Bedarf automatisch piepst.",
+                "fr": "Bon retour ! On discutait de Whisper+, qui fonctionne partout sur les cartes avec auto-Beep.",
+                "ru": "С возвращением! Мы обсуждали Whisper+, который работает везде на картах и умеет сам переключаться на Beep.",
+                "tw": "歡迎回來！我們剛才在講 Whisper+，它無視地圖距離且支援好友離開自動轉 Beep。",
+                "uk": "З поверненням! Ми обговорювали Whisper+, який працює всюди на картах і вміє сам перемикатися на Beep."
+            }
+        },
+        "map_keys": {
+            "default": {
+                "en": "In map rooms, any Bronze {{icon:keyBronze}}, Silver {{icon:keySilver}}, or Gold {{icon:keyGold}} keys you're holding appear right in the drawer header. Click those key icons anytime to manage them!",
+                "cn": "在地图房间中，你持有的青铜 {{icon:keyBronze}}、白银 {{icon:keySilver}} 或黄金 {{icon:keyGold}} 钥匙会显示在抽屉顶部。随时点击这些钥匙图标即可管理它们！",
+                "de": "In Kartenräumen erscheinen deine Bronze- {{icon:keyBronze}}, Silber- {{icon:keySilver}} oder Goldschlüssel {{icon:keyGold}} im Header der Schublade. Klicke jederzeit darauf, um sie zu verwalten!",
+                "fr": "Dans les salles à carte, tes clés Bronze {{icon:keyBronze}}, Argent {{icon:keySilver}} ou Or {{icon:keyGold}} s'affichent dans l'en-tête. Clique dessus pour les gérer !",
+                "ru": "В комнатах с картой бронзовые {{icon:keyBronze}}, серебряные {{icon:keySilver}} и золотые {{icon:keyGold}} ключи отображаются прямо в шапке панели. Нажми на них в любой момент!",
+                "tw": "在地圖房間中，你持有的青銅 {{icon:keyBronze}}、白銀 {{icon:keySilver}} 或黃金 {{icon:keyGold}} 鑰匙會顯示在抽屜頂部。隨時點擊這些鑰匙圖示即可管理它們！",
+                "uk": "У кімнатах із картою бронзові {{icon:keyBronze}}, срібні {{icon:keySilver}} та золоті {{icon:keyGold}} ключі відображаються прямо в шапці панелі. Натисни на них у будь-який момент!"
+            },
+            "back": {
+                "en": "Collected Bronze {{icon:keyBronze}}, Silver {{icon:keySilver}}, and Gold {{icon:keyGold}} keys show up in the drawer header. Just click them to open the key panel.",
+                "cn": "收集到的青铜 {{icon:keyBronze}}、白银 {{icon:keySilver}} 和黄金 {{icon:keyGold}} 钥匙会显示在抽屉顶部，点击即可打开钥匙面板。",
+                "de": "Gesammelte Bronze- {{icon:keyBronze}}, Silber- {{icon:keySilver}} und Goldschlüssel {{icon:keyGold}} erscheinen im Header und öffnen das Schlüssel-Panel.",
+                "fr": "Les clés Bronze {{icon:keyBronze}}, Argent {{icon:keySilver}} et Or {{icon:keyGold}} apparaissent dans l'en-tête pour ouvrir le panneau des clés.",
+                "ru": "Собранные ключи ({{icon:keyBronze}}, {{icon:keySilver}}, {{icon:keyGold}}) видны в шапке панели: клик открывает управление ключами.",
+                "tw": "收集到的青銅 {{icon:keyBronze}}、白銀 {{icon:keySilver}} 和黃金 {{icon:keyGold}} 鑰匙會顯示在抽屜頂部，點擊即可打開鑰匙面板。",
+                "uk": "Зібрані ключі ({{icon:keyBronze}}, {{icon:keySilver}}, {{icon:keyGold}}) видно в шапці панелі: клік відкриває керування ключами."
+            },
+            "resume": {
+                "en": "Welcome back! In map rooms, your held keys appear in the drawer header for quick access.",
+                "cn": "欢迎回来！在地图房间中，你持有的钥匙会显示在抽屉顶部方便快捷操作。",
+                "de": "Willkommen zurück! Auf Karten erscheinen deine Schlüssel direkt im Header.",
+                "fr": "Bon retour ! Sur les cartes, tes clés apparaissent dans l'en-tête du tiroir.",
+                "ru": "С возвращением! В картовых комнатах твои ключи показаны прямо в шапке панели.",
+                "tw": "歡迎回來！在地圖房間中，你持有的鑰匙會顯示在抽屜頂部方便快捷操作。",
+                "uk": "З поверненням! У картових кімнатах твої ключі показано прямо в шапці панелі."
+            }
+        },
+        "keys_panel": {
+            "default": {
+                "en": "Clicking the header keys opens this Keys panel, where you can drop Bronze {{icon:keyBronze}}, Silver {{icon:keySilver}}, Gold {{icon:keyGold}}, or All Keys with a single click, with no chat commands required!",
+                "cn": "点击顶部钥匙后会打开这个钥匙面板，只需点一下就能丢弃青铜 {{icon:keyBronze}}、白银 {{icon:keySilver}}、黄金 {{icon:keyGold}} 或全部钥匙，完全无需输入命令！",
+                "de": "Ein Klick auf die Schlüssel öffnet dieses Panel, in dem du Bronze- {{icon:keyBronze}}, Silber- {{icon:keySilver}}, Gold- {{icon:keyGold}} oder alle Schlüssel mit einem Klick ablegst!",
+                "fr": "Cliquer sur les clés ouvre ce panneau pour jeter Bronze {{icon:keyBronze}}, Argent {{icon:keySilver}}, Or {{icon:keyGold}} ou toutes les clés en un clic, sans commande !",
+                "ru": "Нажатие открывает панель ключей, где можно в один клик сбросить бронзовый {{icon:keyBronze}}, серебряный {{icon:keySilver}}, золотой {{icon:keyGold}} или все ключи без всяких команд!",
+                "tw": "點擊頂部鑰匙後會打開這個鑰匙面板，只需點一下就能丟棄青銅 {{icon:keyBronze}}、白銀 {{icon:keySilver}}、黃金 {{icon:keyGold}} 或全部鑰匙，完全無需輸入指令！",
+                "uk": "Натискання відкриває панель ключів, де можна в один клік скинути бронзовий {{icon:keyBronze}}, срібний {{icon:keySilver}}, золотий {{icon:keyGold}} або всі ключі без жодних команд!"
+            },
+            "back": {
+                "en": "The Keys panel lets you drop individual keys or clear them all at once with one click.",
+                "cn": "钥匙面板让你可以一键丢弃单个钥匙或全部清空。",
+                "de": "Im Schlüssel-Panel legst du einzelne oder alle Schlüssel mit einem Klick ab.",
+                "fr": "Le panneau des clés permet de jeter une clé précise ou toutes d'un seul clic.",
+                "ru": "Панель ключей позволяет сбросить отдельные ключи или все сразу одним кликом.",
+                "tw": "鑰匙面板讓你可以一鍵丟棄單個鑰匙或全部清空。",
+                "uk": "Панель ключів дає змогу скинути окремі ключі або всі одразу одним кліком."
+            },
+            "resume": {
+                "en": "Picking back up on the Keys panel: drop Bronze, Silver, Gold, or All Keys in one click.",
+                "cn": "继续讲钥匙面板：一键丢弃青铜、白银、黄金或全部钥匙。",
+                "de": "Weiter beim Schlüssel-Panel: Bronze, Silber, Gold oder alle Schlüssel mit einem Klick ablegen.",
+                "fr": "Suite sur le panneau des clés : jette Bronze, Argent, Or ou toutes les clés en un clic.",
+                "ru": "Продолжаем про панель ключей: сбрасывай бронзовый, серебряный, золотой или все ключи одним кликом.",
+                "tw": "繼續講鑰匙面板：一鍵丟棄青銅、白銀、黃金或全部鑰匙。",
+                "uk": "Продовжуємо про панель ключів: скидай бронзовий, срібний, золотий або всі ключі одним кліком."
+            }
+        },
+        "settings_overview": {
+            "default": {
+                "en": "Click the gear icon {{icon:settings}} to open Settings, where every toggle saves the moment you click it. Use the top tabs to switch sections, and use the three upper-right buttons to Reset all settings to default, jump straight back to the Chat Room, or exit back to the Extensions menu.",
+                "cn": "点击齿轮图标 {{icon:settings}} 打开设置，每项开关点击即刻生效。使用顶部标签切换不同页面，右上角的三个按钮分别用于恢复默认设置、直接返回聊天室，或退出到扩展程序菜单。",
+                "de": "Klicke das Zahnrad {{icon:settings}} für die Einstellungen, jede Änderung speichert sofort. Nutze die Tabs oben zum Wechseln und die drei Buttons oben rechts zum Zurücksetzen, Zurückkehren in den Chatraum oder Verlassen zum Erweiterungsmenü.",
+                "fr": "Clique sur l'engrenage {{icon:settings}} pour les paramètres, tout est enregistré immédiatement. Utilise les onglets en haut pour naviguer, et les trois boutons en haut à droite pour réinitialiser, retourner en salle de chat ou revenir aux extensions.",
+                "ru": "Нажми на шестерёнку {{icon:settings}}, чтобы открыть настройки: всё сохраняется мгновенно. Верхние вкладки переключают разделы, а три кнопки справа вверху сбрасывают настройки, возвращают в комнату чата или выходят в меню расширений.",
+                "tw": "點擊齒輪圖示 {{icon:settings}} 打開設定，每項開關點擊即刻生效。使用頂部標籤切換不同頁面，右上角的三個按鈕分別用於恢復預設設定、直接返回聊天室，或退出到擴充功能選單。",
+                "uk": "Натисни на шестерню {{icon:settings}}, щоб відкрити налаштування: усе зберігається миттєво. Верхні вкладки перемикають розділи, а три кнопки праворуч угорі скидають налаштування, повертають у кімнату чату або виходять у меню розширень."
+            },
+            "back": {
+                "en": "In Settings, every change saves immediately. The three upper-right buttons Reset to defaults, return directly to your Chat Room, or exit to the Extensions page.",
+                "cn": "在设置中所有改动都会立即保存。右上角三个按钮分别是恢复默认、返回聊天室或退出到扩展页面。",
+                "de": "In den Einstellungen wird alles sofort gespeichert. Die drei Buttons oben rechts setzen zurück, kehren in den Chat zurück oder gehen zu den Erweiterungen.",
+                "fr": "Dans les paramètres, tout est sauvé instantanément. Les trois boutons en haut à droite réinitialisent, retournent au chat ou aux extensions.",
+                "ru": "В настройках всё сохраняется сразу. Три кнопки справа вверху сбрасывают всё, возвращают в чат или в меню расширений.",
+                "tw": "在設定中所有改動都會立即保存。右上角三個按鈕分別是恢復預設、返回聊天室或退出到擴充頁面。",
+                "uk": "У налаштуваннях усе зберігається одразу. Три кнопки праворуч угорі скидають усе, повертають у чат або в меню розширень."
+            },
+            "resume": {
+                "en": "Here in Settings, every change applies immediately. Use the tabs to switch sections, or the three top-right buttons to Reset, return to Chat, or exit to Extensions.",
+                "cn": "在设置页面中所有改动即时生效。使用标签切换栏目，或用右上角三个按钮重置、返回聊天或退出。",
+                "de": "Hier in den Einstellungen greift alles sofort. Tabs wechseln Bereiche, die drei Buttons oben rechts setzen zurück, gehen zum Chat oder zu Erweiterungen.",
+                "fr": "Dans les paramètres, chaque changement s'applique aussitôt. Utilise les onglets ou les trois boutons en haut à droite.",
+                "ru": "Здесь все изменения применяются сразу. Вкладки переключают разделы, а три кнопки справа вверху сбрасывают, возвращают в чат или выходят.",
+                "tw": "在設定頁面中所有改動即時生效。使用標籤切換欄目，或用右上角三個按鈕重設、返回聊天或退出。",
+                "uk": "Тут усі зміни застосовуються одразу. Вкладки перемикають розділи, а три кнопки праворуч угорі скидають, повертають у чат або виходять."
+            }
+        },
+        "settings_general_1": {
+            "default": {
+                "en": "On the General tab, Mod Language defaults to Auto so it follows your game language, or you can override it manually. Below that, Notify me about updates checks periodically for new CRABS versions, and Performance Mode applies optimizations to the base game to keep busy rooms running smoothly.",
+                "cn": "在通用标签页中，模组语言默认为自动以跟随游戏语言，也可手动覆盖。下方可开启定期更新通知，以及对基础游戏应用优化以保持繁忙房间流畅的性能模式。",
+                "de": "Unter Allgemein steht die Mod-Sprache standardmäßig auf Auto (folgt dem Spiel) oder lässt sich manuell wählen. Darunter prüfen Update-Hinweise regelmäßig auf neue CRABS-Versionen, und der Leistungsmodus optimiert das Basisspiel.",
+                "fr": "Dans Général, la langue est sur Auto par défaut pour suivre le jeu, ou peut être forcée. En dessous, les alertes de mise à jour vérifient les nouvelles versions et le mode Performance optimise le jeu.",
+                "ru": "Во вкладке Общие язык мода по умолчанию стоит на Авто и следует за игрой, но его можно выбрать вручную. Ниже находятся уведомления об обновлениях и Режим производительности для плавной работы в людных комнатах.",
+                "tw": "在通用分頁中，模組語言預設為自動以跟隨遊戲語言，也可手動覆蓋。下方可開啟定期更新通知，以及對基礎遊戲套用最佳化以保持繁忙房間流暢的效能模式。",
+                "uk": "У вкладці Загальні мова мода за замовчуванням стоїть на Авто й слідує за грою, але її можна вибрати вручну. Нижче є сповіщення про оновлення та Режим продуктивності для плавної роботи в людних кімнатах."
+            },
+            "back": {
+                "en": "Mod Language syncs with the game on Auto, update alerts check for new releases, and Performance Mode helps keep busy rooms smooth.",
+                "cn": "模组语言支持自动同步，更新提醒检查新版本，性能模式让繁忙房间更流畅。",
+                "de": "Mod-Sprache synchronisiert automatisch, Update-Hinweise prüfen Versionen und der Leistungsmodus hält Räume flüssig.",
+                "fr": "La langue se synchronise sur Auto, les alertes vérifient les mises à jour et le mode Performance fluidifie le jeu.",
+                "ru": "Язык синхронизируется на Авто, обновления проверяют новые версии, а режим производительности ускоряет игру.",
+                "tw": "模組語言支援自動同步，更新提醒檢查新版本，效能模式讓繁忙房間更流暢。",
+                "uk": "Мова синхронізується на Авто, оновлення перевіряють нові версії, а режим продуктивності прискорює гру."
+            },
+            "resume": {
+                "en": "We were on the General tab covering Mod Language, update notifications, and Performance Mode.",
+                "cn": "我们刚才在通用标签页了解模组语言、更新通知和性能模式。",
+                "de": "Wir waren im Tab Allgemein bei Mod-Sprache, Update-Hinweisen und Leistungsmodus.",
+                "fr": "Nous étions dans Général sur la langue, les mises à jour et le mode Performance.",
+                "ru": "Мы были во вкладке Общие: разбирали язык мода, уведомления об обновлениях и режим производительности.",
+                "tw": "我們剛才在通用分頁了解模組語言、更新通知和效能模式。",
+                "uk": "Ми були у вкладці Загальні: розбирали мову мода, сповіщення про оновлення та режим продуктивності."
+            }
+        },
+        "settings_general_2": {
+            "default": {
+                "en": "Show Banner on Entry pops up the room info banner when you join and automatically redrafts it when switching to a map. Enable Focus Halo toggles the pulsing ring on hovered avatars, and Edit Keybinds opens the game's keybind menu to customize your Drawer toggle and Half-Screen or Full-Screen Privacy hotkeys.",
+                "cn": "进入时显示横幅会在进房时弹出信息横幅并在切入地图时自动重绘。启用聚焦光环可切换悬停头像时的脉冲光环，编辑按键绑定则打开游戏按键菜单以自定义抽屉与半屏/全屏隐私快捷键。",
+                "de": "Raumbanner beim Eintritt zeigt das Infobanner und zeichnet es bei Kartenwechseln neu. Fokus-Halo schaltet den Ring um Avatare um, und Tastenbelegung öffnet das Spielmenü für Schubladen- und Datenschutz-Hotkeys.",
+                "fr": "Afficher la bannière ouvre la bannière à l'entrée et la redessine sur carte. Halo de focus active l'anneau au survol, et Modifier les raccourcis configure le tiroir et le mode privé.",
+                "ru": "Показывать баннер при входе открывает инфобаннер и перерисовывает его на карте. Ореол фокуса включает подсветку аватаров, а Настроить клавиши открывает меню биндов для панели и режима приватности.",
+                "tw": "進入時顯示橫幅會在進房時彈出資訊橫幅並在切入地圖時自動重繪。啟用聚焦光環可切換懸停頭像時的脈衝光環，編輯按鍵綁定則打開遊戲按鍵選單以自訂抽屜與半螢幕/全螢幕隱私快捷鍵。",
+                "uk": "Показувати банер при вході відкриває інфобанер і перемальовує його на карті. Ореол фокуса вмикає підсвітку аватарів, а Налаштувати клавіші відкриває меню біндів для панелі та режиму приватності."
+            },
+            "back": {
+                "en": "The lower half of General controls room entry banners, avatar Focus Halos, and shortcuts to rebind your Drawer and Privacy keys.",
+                "cn": "通用下半部分控制进房横幅、头像聚焦光环以及抽屉和隐私快捷键。",
+                "de": "Die untere Hälfte von Allgemein steuert Raumbanner, Fokus-Halos sowie Schubladen- und Datenschutz-Tasten.",
+                "fr": "La suite de Général gère bannières, halos de focus et raccourcis du tiroir et du mode privé.",
+                "ru": "Нижняя часть Общих управляет баннерами входа, ореолом фокуса и горячими клавишами.",
+                "tw": "通用下半部分控制進房橫幅、頭像聚焦光環以及抽屜和隱私快捷鍵。",
+                "uk": "Нижня частина Загальних керує банерами входу, ореолом фокуса та гарячими клавішами."
+            },
+            "resume": {
+                "en": "Still on General: here you control room entry banners, Focus Halos, and your Drawer and Privacy keybinds.",
+                "cn": "仍在通用页面：这里控制进房横幅、聚焦光环以及抽屉与隐私快捷键。",
+                "de": "Noch unter Allgemein: Hier steuerst du Raumbanner, Fokus-Halos und deine Hotkeys.",
+                "fr": "Toujours dans Général : gère ici les bannières, les halos et tes raccourcis.",
+                "ru": "Всё ещё в Общих: здесь настраиваются баннеры входа, ореол фокуса и клавиши панели и приватности.",
+                "tw": "仍在通用頁面：這裡控制進房橫幅、聚焦光環以及抽屜與隱私快捷鍵。",
+                "uk": "Усе ще в Загальних: тут налаштовуються банери входу, ореол фокуса та клавіші панелі й приватності."
+            }
+        },
+        "settings_drawer_1": {
+            "default": {
+                "en": "On the Drawer tab, you can disable the sliding Drawer UI, toggle whether /crabs opens it, or hide the edge tab. Animated Tab Logo uses the animated crab when performance is healthy, and Compact Height caps the drawer at 77% height so your chat input box at the bottom stays clear.",
+                "cn": "在抽屉标签页，你可以关闭滑动抽屉 UI、切换 /crabs 是否打开它，或隐藏边缘标签。动画标签 Logo 在性能良好时使用动态螃蟹，紧凑高度将抽屉限制在 77% 高度以免挡住底部的聊天输入框。",
+                "de": "Unter Schublade kannst du die UI deaktivieren, /crabs umschalten oder den Rand-Tab ausblenden. Animiertes Tab-Logo nutzt bei guter Leistung das GIF, und Kompakte Höhe begrenzt auf 77%, damit das Chatfeld frei bleibt.",
+                "fr": "Dans Tiroir, désactive l'UI, règle /crabs ou masque l'onglet. Logo animé utilise l'icône animée si fluide, et Hauteur compacte limite à 77% pour laisser la saisie du chat libre.",
+                "ru": "Во вкладке Панель можно отключить сам интерфейс, реакцию на /crabs или боковой ярлык. Анимированный логотип включается при хорошей производительности, а Компактная высота ограничивает панель до 77%, не закрывая поле ввода чата.",
+                "tw": "在抽屜分頁，你可以關閉滑動抽屜 UI、切換 /crabs 是否打開它，或隱藏邊緣標籤。動畫標籤 Logo 在效能良好時使用動態螃蟹，緊湊高度將抽屜限制在 77% 高度以免擋住底部的聊天輸入框。",
+                "uk": "У вкладці Панель можна вимкнути сам інтерфейс, реакцію на /crabs або бічний ярлик. Анімований логотип вмикається за доброї продуктивності, а Компактна висота обмежує панель до 77%, не закриваючи поле введення чату."
+            },
+            "back": {
+                "en": "Drawer controls let you toggle the UI, edge tab, animated logo, and 77% Compact Height so the chat bar stays uncovered.",
+                "cn": "抽屉选项可切换 UI、边缘标签、动画 Logo 以及不遮挡聊天框的 77% 紧凑高度。",
+                "de": "Schubladen-Optionen regeln UI, Rand-Tab, animiertes Logo und die 77%-Höhe für freien Chat.",
+                "fr": "Les options du tiroir gèrent l'UI, l'onglet, le logo animé et la hauteur à 77%.",
+                "ru": "Настройки панели управляют интерфейсом, ярлыком, анимацией лого и высотой 77%.",
+                "tw": "抽屜選項可切換 UI、邊緣標籤、動畫 Logo 以及不遮擋聊天框的 77% 緊湊高度。",
+                "uk": "Налаштування панелі керують інтерфейсом, ярликом, анімацією лого та висотою 77%."
+            },
+            "resume": {
+                "en": "On the Drawer tab, you can toggle the UI, edge tab, animated logo, and 77% Compact Height.",
+                "cn": "在抽屉标签页，你可以切换 UI、边缘标签、动画 Logo 和 77% 紧凑高度。",
+                "de": "Im Tab Schublade regelst du UI, Rand-Tab, animiertes Logo und 77%-Höhe.",
+                "fr": "Dans l'onglet Tiroir, règle l'UI, l'onglet, le logo animé et la hauteur compacte.",
+                "ru": "Во вкладке Панель настраиваются интерфейс, ярлык, анимированный логотип и компактная высота 77%.",
+                "tw": "在抽屜分頁，你可以切換 UI、邊緣標籤、動畫 Logo 和 77% 緊湊高度。",
+                "uk": "У вкладці Панель налаштовуються інтерфейс, ярлик, анімація лого та компактна висота 77%."
+            }
+        },
+        "settings_drawer_2": {
+            "default": {
+                "en": "Auto-stow on Whisper+ and Auto-stow on Chat automatically slide the drawer shut right after you send a message so it never lingers in your way. Focus follows mouse switches the room page to match whichever player's card you hover, and Auto-Scroll drawer jumps the list to the avatar under your cursor.",
+                "cn": "Whisper+ 后自动收起和聊天后自动收起会在你发送消息后自动滑关抽屉。焦点跟随鼠标会将房间页面切换到你悬停卡片的玩家所在页，自动滚动抽屉则会把列表滚到你光标下的头像。",
+                "de": "Auto-Verstauen bei Whisper+ und Chat schließt die Schublade automatisch nach dem Senden. Fokus folgt Maus wechselt zur Raumseite der gehoverten Karte, und Auto-Scrollen springt zum Avatar unter dem Cursor.",
+                "fr": "Auto-rangement sur Whisper+ et Chat referme le tiroir après l'envoi. Le focus suit la souris change la page selon la carte survolée, et Auto-défilement suit l'avatar sous le curseur.",
+                "ru": "Автоскрытие при Whisper+ и чате закрывает панель сразу после отправки. Фокус следует за мышью переключает страницу комнаты к игроку под курсором, а Автопрокрутка прокручивает список к наведённому аватару.",
+                "tw": "Whisper+ 後自動收起和聊天後自動收起會在你發送訊息後自動滑關抽屜。焦點跟隨滑鼠會將房間頁面切換到你懸停卡片的玩家所在頁，自動滾動抽屜則會把列表滾到你游標下的頭像。",
+                "uk": "Автоприховування при Whisper+ і чаті закриває панель одразу після надсилання. Фокус за мишею перемикає сторінку кімнати до гравця під курсором, а Автопрокрутка гортає список до наведеного аватара."
+            },
+            "back": {
+                "en": "Auto-stow closes the drawer after sending messages, while Focus follows mouse and Auto-Scroll keep the room page and roster synced with your cursor.",
+                "cn": "自动收起在发消息后关闭抽屉，焦点跟随鼠标和自动滚动保持房间页与名单同步。",
+                "de": "Auto-Verstauen schließt nach dem Senden, während Fokus und Auto-Scrollen Maus und Liste synchron halten.",
+                "fr": "L'auto-rangement ferme après envoi, et focus/défilement synchronisent salle et liste.",
+                "ru": "Автоскрытие закрывает панель после отправки, а фокус и автопрокрутка синхронизируют список с мышью.",
+                "tw": "自動收起在發訊息後關閉抽屜，焦點跟隨滑鼠和自動滾動保持房間頁與名單同步。",
+                "uk": "Автоприховування закриває панель після надсилання, а фокус і автопрокрутка синхронізують список із мишею."
+            },
+            "resume": {
+                "en": "We were looking at the lower Drawer options: auto-stow after sending messages and cursor syncing between avatars and cards.",
+                "cn": "我们刚才在看抽屉下方选项：发消息后自动收起，以及头像与卡片的光标同步。",
+                "de": "Wir schauten auf die unteren Schubladen-Optionen: Auto-Verstauen und Cursor-Synchronisierung.",
+                "fr": "Nous regardions les options du bas du tiroir : auto-rangement et synchronisation du curseur.",
+                "ru": "Мы смотрели нижние опции панели: автоскрытие после сообщений и синхронизацию с курсором.",
+                "tw": "我們剛才在看抽屜下方選項：發訊息後自動收起，以及頭像與卡片的游標同步。",
+                "uk": "Ми дивилися нижні опції панелі: автоприховування після повідомлень і синхронізацію з курсором."
+            }
+        },
+        "settings_immersion_1": {
+            "default": {
+                "en": "The Immersion tab lets CRABS enforce your character's current restraints. Respect Blindness blurs the roster whenever you are blindfolded so you cannot peek, Respect Gags blocks Whisper+ while gagged, and Respect BCX Rules integrates with active BCX restrictions.",
+                "cn": "沉浸标签页让 CRABS 配合你当前的束缚状态。尊重失明会在被蒙眼时模糊名单防止偷看，尊重口塞会在被堵嘴时禁用 Whisper+，尊重 BCX 规则则会集成当前生效的 BCX 限制。",
+                "de": "Immersion setzt deine aktuellen Fesseln durch: Blindheit respektieren macht das Roster unscharf, Knebel respektieren blockiert Whisper+, und BCX-Regeln respektieren bindet aktive BCX-Regeln ein.",
+                "fr": "Immersion applique tes entraves : Respecter la cécité floute le roster, Respecter les bâillons bloque Whisper+, et Respecter les règles BCX suit les règles BCX.",
+                "ru": "Вкладка Погружение учитывает текущие ограничения персонажа: Уважать слепоту размывает список при повязке, Уважать кляпы отключает Whisper+ с кляпом, а Уважать правила BCX интегрируется с ограничениями BCX.",
+                "tw": "沉浸分頁讓 CRABS 配合你當前的束縛狀態。尊重失明會在被蒙眼時模糊名單防止偷看，尊重口塞會在被堵嘴時禁用 Whisper+，尊重 BCX 規則則會整合當前生效的 BCX 限制。",
+                "uk": "Вкладка Занурення враховує поточні обмеження персонажа: Поважати сліпоту розмиває список при пов'язці, Поважати кляпи вимикає Whisper+ із кляпом, а Поважати правила BCX інтегрується з обмеженнями BCX."
+            },
+            "back": {
+                "en": "Respect Blindness blurs the roster while blindfolded, Respect Gags disables Whisper+ when gagged, and Respect BCX Rules honors BCX restrictions.",
+                "cn": "尊重失明在蒙眼时模糊名单，尊重口塞在堵嘴时禁用 Whisper+，尊重 BCX 规则联动 BCX 限制。",
+                "de": "Blindheit verwischt das Roster, Knebel sperrt Whisper+ und BCX-Regeln integriert BCX.",
+                "fr": "Cécité floute la liste, Bâillons bloque Whisper+ et BCX applique les règles BCX.",
+                "ru": "Слепота размывает список, кляпы отключают Whisper+, а правила BCX уважают ограничения BCX.",
+                "tw": "尊重失明在蒙眼時模糊名單，尊重口塞在堵嘴時禁用 Whisper+，尊重 BCX 規則連動 BCX 限制。",
+                "uk": "Сліпота розмиває список, кляпи вимикають Whisper+, а правила BCX поважають обмеження BCX."
+            },
+            "resume": {
+                "en": "On the Immersion tab, you can enforce blindfold blur, gag restrictions on Whisper+, and BCX rule integration.",
+                "cn": "在沉浸标签页中，你可以开启蒙眼模糊、口塞限制 Whisper+ 以及 BCX 规则集成。",
+                "de": "Unter Immersion stellst du Unschärfe, Knebel-Sperren und BCX-Integration ein.",
+                "fr": "Dans Immersion, active le flou, le blocage du Whisper+ et l'intégration BCX.",
+                "ru": "Во вкладке Погружение настраиваются размытие при слепоте, блокировка Whisper+ кляпом и интеграция с BCX.",
+                "tw": "在沉浸分頁中，你可以開啟蒙眼模糊、口塞限制 Whisper+ 以及 BCX 規則整合。",
+                "uk": "У вкладці Занурення налаштовуються розмиття при сліпоті, блокування Whisper+ кляпом та інтеграція з BCX."
+            }
+        },
+        "settings_immersion_2": {
+            "default": {
+                "en": "Hardcore Lock takes Immersion a step further: while your character is bound, any enabled Immersion settings are locked ON and the Immersion tab cannot be reset, preventing you from turning off sensory limits mid-scene.",
+                "cn": "硬核锁定让沉浸更彻底：只要你的角色处于被束缚状态，已启用的沉浸设置就会被锁定为开启且无法重置该标签页，防止你在游玩途中关掉感官限制。",
+                "de": "Hardcore-Sperre geht noch weiter: Solange du gefesselt bist, bleiben aktive Immersions-Regeln fest EIN und der Tab kann nicht zurückgesetzt werden.",
+                "fr": "Verrouillage Hardcore va plus loin : tant que tu es entravé, les options d'immersion restent verrouillées sur ON et l'onglet ne peut pas être réinitialisé.",
+                "ru": "Хардкорная блокировка идёт дальше: пока персонаж связан, включённые настройки погружения заблокированы и вкладку нельзя сбросить посреди сцены.",
+                "tw": "硬核鎖定讓沉浸更徹底：只要你的角色處於被束縛狀態，已啟用的沉浸設定就會被鎖定為開啟且無法重設該分頁，防止你在遊玩途中關掉感官限制。",
+                "uk": "Хардкорне блокування йде далі: доки персонаж зв'язаний, увімкнені налаштування занурення заблоковано, і вкладку не можна скинути посеред сцени."
+            },
+            "back": {
+                "en": "Hardcore Lock prevents disabling or resetting your Immersion settings while you are bound.",
+                "cn": "硬核锁定会阻止你在被束缚时关闭或重置沉浸设置。",
+                "de": "Die Hardcore-Sperre verhindert das Deaktivieren oder Zurücksetzen unter Fesseln.",
+                "fr": "Le verrouillage Hardcore empêche de désactiver ou réinitialiser l'immersion tant que tu es entravé.",
+                "ru": "Хардкорная блокировка не даёт отключить или сбросить настройки погружения, пока ты связан.",
+                "tw": "硬核鎖定會阻止你在被束縛時關閉或重設沉浸設定。",
+                "uk": "Хардкорне блокування не дає вимкнути або скинути налаштування занурення, доки ти зв'язаний."
+            },
+            "resume": {
+                "en": "We were wrapping up Immersion with Hardcore Lock, which locks your enabled restrictions ON while bound.",
+                "cn": "我们刚才在用硬核锁定结束沉浸部分，它会在被束缚时锁定已启用的限制。",
+                "de": "Wir schlossen Immersion gerade mit der Hardcore-Sperre ab, die aktive Limits bei Fesselung fixiert.",
+                "fr": "On terminait Immersion avec le verrouillage Hardcore qui bloque tes limites sous entraves.",
+                "ru": "Мы завершали Погружение Хардкорной блокировкой, которая фиксирует ограничения при связывании.",
+                "tw": "我們剛才在用硬核鎖定結束沉浸部分，它會在被束縛時鎖定已啟用的限制。",
+                "uk": "Ми завершували Занурення Хардкорним блокуванням, яке фіксує обмеження під час зв'язування."
+            }
+        },
+        "settings_maps": {
+            "default": {
+                "en": "On the Maps tab, Show Map Compass {{icon:compass}} toggles the directional arrow that points toward hovered or locked players on a map. SuperZoom unlocks the game's normal map zoom limits so you can zoom out much farther to see the whole layout at once.",
+                "cn": "在地图标签页，显示地图指南针 {{icon:compass}} 会开关指向悬停或锁定玩家的方向箭头。超级缩放则解锁游戏正常的地图缩放限制，让你可以拉远视角一次看清整张地图。",
+                "de": "Unter Karten schaltet Kartenkompass anzeigen {{icon:compass}} den Richtungspfeil um. SuperZoom hebt die normalen Zoom-Grenzen auf, damit du viel weiter herauszoomen kannst.",
+                "fr": "Dans Cartes, Afficher la boussole {{icon:compass}} active la flèche directionnelle. SuperZoom débloque les limites de zoom pour voir toute la carte d'un coup.",
+                "ru": "Во вкладке Карты опция Показывать компас карты {{icon:compass}} включает стрелку к игрокам. Суперзум снимает стандартные ограничения масштаба, позволяя отдалить камеру и увидеть всю карту целиком.",
+                "tw": "在地圖分頁，顯示地圖指南針 {{icon:compass}} 會開關指向懸停或鎖定玩家的方向箭頭。超級縮放則解鎖遊戲正常的地圖縮放限制，讓你可以拉遠視角一次看清整張地圖。",
+                "uk": "У вкладці Карти опція Показувати компас карти {{icon:compass}} вмикає стрілку до гравців. Суперзум знімає стандартні обмеження масштабу, даючи змогу віддалити камеру й побачити всю карту цілком."
+            },
+            "back": {
+                "en": "Maps lets you toggle the directional Map Compass {{icon:compass}} and unlock wider map views with SuperZoom.",
+                "cn": "地图页面可开关方向指南针 {{icon:compass}} 并用超级缩放解锁更大视野。",
+                "de": "Karten schaltet den Kompass {{icon:compass}} um und öffnet mit SuperZoom weitere Ansichten.",
+                "fr": "Cartes gère la boussole {{icon:compass}} et élargit la vue avec SuperZoom.",
+                "ru": "В Картах включается компас {{icon:compass}} и широкий обзор через Суперзум.",
+                "tw": "地圖頁面可開關方向指南針 {{icon:compass}} 並用超級縮放解鎖更大視野。",
+                "uk": "У Картах вмикається компас {{icon:compass}} і широкий огляд через Суперзум."
+            },
+            "resume": {
+                "en": "On the Maps tab, you can toggle the directional Map Compass {{icon:compass}} and enable SuperZoom.",
+                "cn": "在地图标签页，你可以开关方向指南针 {{icon:compass}} 并开启超级缩放。",
+                "de": "Im Tab Karten kannst du den Kompass {{icon:compass}} und SuperZoom aktivieren.",
+                "fr": "Dans l'onglet Cartes, active la boussole {{icon:compass}} et SuperZoom.",
+                "ru": "Во вкладке Карты можно включить компас {{icon:compass}} и Суперзум.",
+                "tw": "在地圖分頁，你可以開關方向指南針 {{icon:compass}} 並開啟超級縮放。",
+                "uk": "У вкладці Карти можна ввімкнути компас {{icon:compass}} і Суперзум."
+            }
+        },
+        "settings_chat_1": {
+            "default": {
+                "en": "Starting from the top of the Chat tab, Highlight Mentions flags any chat message containing your name or nickname. Pair it with Desktop Notifications to get an OS alert when mentioned, which only fires while the game is tabbed out or minimized so it never interrupts active play.",
+                "cn": "从聊天标签页顶部开始，高亮提及会标记包含你名字或昵称的消息。搭配桌面通知可在被提及时收到系统提示，且仅在游戏切到后台或最小化时触发，绝不打扰正常游玩。",
+                "de": "Oben im Chat-Tab markiert Erwähnungen hervorheben Nachrichten mit deinem Namen. Desktop-Benachrichtigungen senden nur OS-Alerts, wenn das Spiel minimiert oder im Hintergrund ist.",
+                "fr": "En haut de Chat, Mettre en surbrillance signale les messages contenant ton nom. Les notifications bureau n'alerte que lorsque le jeu est réduit ou en arrière-plan.",
+                "ru": "Вверху вкладки Чат опция Подсвечивать упоминания отмечает сообщения с твоим именем. В паре с Уведомлениями на рабочем столе она шлёт системный сигнал только если игра свёрнута или в фоне.",
+                "tw": "從聊天分頁頂部開始，高亮提及會標記包含你名字或暱稱的訊息。搭配桌面通知可在被提即時收到系統提示，且僅在遊戲切到後台或最小化時觸發，絕不打擾正常遊玩。",
+                "uk": "Угорі вкладки Чат опція Підсвічувати згадки позначає повідомлення з твоїм ім'ям. У парі зі Сповіщеннями на робочому столі вона надсилає системний сигнал лише коли гра згорнута або у фоні."
+            },
+            "back": {
+                "en": "Highlight Mentions flags messages mentioning you, and Desktop Notifications ping your OS only while tabbed out or minimized.",
+                "cn": "高亮提及会标记提到你的消息，桌面通知只在切出或最小化时发送系统提示。",
+                "de": "Erwähnungen markieren Treffer, Desktop-Benachrichtigungen melden sich nur im Hintergrund.",
+                "fr": "La surbrillance signale les mentions et les alertes bureau n'apparaissent qu'en arrière-plan.",
+                "ru": "Подсветка отмечает упоминания, а системные уведомления приходят только в фоне.",
+                "tw": "高亮提及會標記提到你的訊息，桌面通知只在切出或最小化時發送系統提示。",
+                "uk": "Підсвічування позначає згадки, а системні сповіщення надходять лише у фоні."
+            },
+            "resume": {
+                "en": "Starting at the top of the Chat tab: Highlight Mentions and background-only Desktop Notifications.",
+                "cn": "从聊天标签页顶部开始：高亮提及与仅限后台的桌面通知。",
+                "de": "Ganz oben im Chat-Tab: Erwähnungen hervorheben und Hintergrund-Benachrichtigungen.",
+                "fr": "Début de l'onglet Chat : surbrillance des mentions et alertes bureau en arrière-plan.",
+                "ru": "Начало вкладки Чат: подсветка упоминаний и фоновые уведомления рабочего стола.",
+                "tw": "從聊天分頁頂部開始：高亮提及與僅限後台的桌面通知。",
+                "uk": "Початок вкладки Чат: підсвічування згадок і фонові сповіщення робочого столу."
+            }
+        },
+        "settings_chat_2": {
+            "default": {
+                "en": "Auto-Capitalize My Name forces the first letter of your name, and technically any word in your Custom Words list too, to capitalize when highlighted. Matching uses word boundaries so 'Sin' will not match 'Sinner', though it will still match possessives like 'Sin's'!",
+                "cn": "自动大写我的名字会强制把高亮消息中的名字（严格来说还包括自定义词汇表里的每个词）首字母大写。匹配基于单词边界，因此 Sin 不会匹配 Sinner，但仍会匹配 Sin's 这类所有格！",
+                "de": "Namen automatisch großschreiben erzwingt einen Großbuchstaben bei deinem Namen und technisch gesehen auch bei Wörtern in Eigene Wörter. Das Matching prüft Wortgrenzen: Sin passt nicht auf Sinner, aber auf Sin's!",
+                "fr": "Auto-capitaliser force la majuscule sur ton nom et aussi sur les mots de Mots personnalisés. La correspondance respecte les limites de mots : Sin ne déclenche pas sur Sinner, mais bien sur Sin's !",
+                "ru": "Авто-заглавные делают заглавной первую букву твоего имени (и вообще любых слов из списка Пользовательские слова). Поиск учитывает границы слов: Sin не сработает на Sinner, но сработает на Sin's!",
+                "tw": "自動大寫我的名字會強制把高亮訊息中的名字（嚴格來說還包括自訂詞彙表裡的每個詞）首字母大寫。匹配基於單詞邊界，因此 Sin 不會匹配 Sinner，但仍會匹配 Sin's 這類所有格！",
+                "uk": "Авто-заголовні роблять великою першу літеру твого імені (і будь-яких слів зі списку Користувацькі слова). Пошук враховує межі слів: Sin не спрацює на Sinner, але спрацює на Sin's!"
+            },
+            "back": {
+                "en": "Auto-Capitalize affects both your name and Custom Words, and matching ignores larger words (Sin != Sinner) while still catching possessives (Sin's).",
+                "cn": "自动大写会同时作用于名字和自定义词汇，且匹配会忽略更长的词（Sin != Sinner）但会命中所有格（Sin's）。",
+                "de": "Auto-Großschreibung gilt für Name und Eigene Wörter; Wortgrenzen verhindern Sin = Sinner, erfassen aber Sin's.",
+                "fr": "Auto-capitaliser touche ton nom et Mots personnalisés ; Sin != Sinner mais Sin's correspond.",
+                "ru": "Авто-заглавные действуют на имя и свои слова; поиск не путает Sin и Sinner, но ловит Sin's.",
+                "tw": "自動大寫會同時作用於名字和自訂詞彙，且匹配會忽略更長的詞（Sin != Sinner）但會命中所有格（Sin's）。",
+                "uk": "Авто-заголовні діють на ім'я та власні слова; пошук не плутає Sin і Sinner, але ловить Sin's."
+            },
+            "resume": {
+                "en": "Continuing down Chat: Auto-Capitalize (including Custom Words) and whole-word/possessive mention matching.",
+                "cn": "继续往下看聊天设置：自动大写（含自定义词汇）与整词/所有格提及匹配。",
+                "de": "Weiter im Chat: Auto-Großschreibung (inkl. Eigene Wörter) und Wortgrenzen-Matching.",
+                "fr": "Suite de Chat : auto-capitalisation (avec mots personnalisés) et correspondance par mot entier.",
+                "ru": "Продолжаем Чат: авто-заглавные (включая свои слова) и поиск по целым словам и притяжательным формам.",
+                "tw": "繼續往下看聊天設定：自動大寫（含自訂詞彙）與整詞/所有格提及匹配。",
+                "uk": "Продовжуємо Чат: авто-заголовні (включно з власними словами) та пошук за цілими словами."
+            }
+        },
+        "settings_chat_3": {
+            "default": {
+                "en": "Next, Highlight Color picks the color of the highlight bar at the front of a flagged message. Inline Name Coloring tints your name inside that message to match your character's in-game chosen label color, just like the pink name shown earlier!",
+                "cn": "接着，高亮颜色选择被标记消息最前端的高亮竖条颜色。内联名字着色则会把消息里的名字染成你角色在游戏内自选的标签颜色，就像前面看到的粉色名字一样！",
+                "de": "Hervorhebungsfarbe wählt die Farbe des Balkens am Anfang der Nachricht. Inline-Namensfärbung färbt deinen Namen im Text passend zu deiner im Spiel gewählten Label-Farbe, wie das Rosa vorhin!",
+                "fr": "Couleur de surbrillance choisit la barre au début du message. Coloration du nom en ligne teinte ton nom selon la couleur choisie en jeu, comme le rose vu plus tôt !",
+                "ru": "Далее Цвет подсветки задаёт полоску в начале выделенного сообщения. А Цвет имени в строке окрашивает твоё имя в цвет, выбранный для персонажа в самой игре, прямо как розовый цвет ранее!",
+                "tw": "接著，高亮顏色選擇被標記訊息最前端的高亮豎條顏色。內聯名字著色則會把訊息裡的名字染成你角色在遊戲內自選的標籤顏色，就像前面看到的粉色名字一樣！",
+                "uk": "Далі Колір підсвічування задає смужку на початку виділеного повідомлення. А Колір імені в рядку забарвлює твоє ім'я в колір, вибраний для персонажа в самій грі, як рожевий колір раніше!"
+            },
+            "back": {
+                "en": "Highlight Color sets the bar at the front of the message, while Inline Name Coloring matches your character's in-game label color.",
+                "cn": "高亮颜色决定消息前方的竖条颜色，内联名字着色则使用角色在游戏中的标签颜色。",
+                "de": "Hervorhebungsfarbe bestimmt den Balken vorn, Inline-Namensfärbung nutzt deine Spielfarbe.",
+                "fr": "Couleur de surbrillance règle la barre avant, et coloration en ligne suit ta couleur en jeu.",
+                "ru": "Цвет подсветки задаёт полоску спереди, а цвет в строке берётся из цвета персонажа в игре.",
+                "tw": "高亮顏色決定訊息前方的豎條顏色，內聯名字著色則使用角色在遊戲中的標籤顏色。",
+                "uk": "Колір підсвічування задає смужку спереду, а колір у рядку береться з кольору персонажа в грі."
+            },
+            "resume": {
+                "en": "Next on Chat: Highlight Color for the front bar and Inline Name Coloring using your in-game label color.",
+                "cn": "聊天页面下一项：前端高亮条颜色与使用游戏内标签颜色的内联名字着色。",
+                "de": "Nächstes in Chat: Balkenfarbe vorn und Inline-Namensfärbung in deiner Spielfarbe.",
+                "fr": "Ensuite dans Chat : couleur de barre et coloration du nom avec ta couleur en jeu.",
+                "ru": "Далее в Чате: цвет передней полоски и окраска имени в игровой цвет.",
+                "tw": "聊天頁面下一項：前端高亮條顏色與使用遊戲內標籤顏色的新增內聯名字著色。",
+                "uk": "Далі в Чаті: колір передньої смужки та забарвлення імені в ігровий колір."
+            }
+        },
+        "settings_chat_4": {
+            "default": {
+                "en": "Custom Words takes a comma-separated list of extra nicknames or trigger words to highlight (using the same word-boundary and Auto-Capitalize rules). Exclusion Phrases takes one phrase per line with * wildcards (like 'pick* a rose') to filter out common phrases that happen to include your name.",
+                "cn": "自定义词汇接收逗号分隔的额外昵称或触发词（遵循同样的整词和自动大写规则）。排除短语每行一条，支持 * 通配符（如 'pick* a rose'），用来过滤掉刚好包含你名字的常见短语。",
+                "de": "Eigene Wörter nimmt kommagetrennte Zusatz-Trigger an (mit denselben Wort- und Großschreibregeln). Ausschlussphrasen (eine pro Zeile, mit * wie 'pick* a rose') filtern häufige Phrasen mit deinem Namen heraus.",
+                "fr": "Mots personnalisés accepte des déclencheurs séparés par des virgules. Phrases d'exclusion (une par ligne, avec * comme 'pick* a rose') filtre les phrases courantes contenant ton nom.",
+                "ru": "Пользовательские слова принимают список триггеров через запятую (с теми же правилами границ слов и заглавных). Фразы исключения (по одной на строку, поддерживают * вроде 'pick* a rose') отфильтровывают частые фразы с твоим именем.",
+                "tw": "自訂詞彙接收逗號分隔的額外暱稱或觸發詞（遵循同樣的整詞和自動大寫規則）。排除短語每行一條，支援 * 萬用字元（如 'pick* a rose'），用來過濾掉剛好包含你名字的常見短語。",
+                "uk": "Користувацькі слова приймають список тригерів через кому (з тими самими правилами меж слів і великих літер). Фрази виключення (по одній на рядок, підтримують * на кшталт 'pick* a rose') відфільтровують часті фрази з твоїм ім'ям."
+            },
+            "back": {
+                "en": "Custom Words adds comma-separated triggers, while Exclusion Phrases (one per line with * wildcards) filters out common phrases containing your name.",
+                "cn": "自定义词汇添加逗号分隔的触发词，排除短语（每行一条且支持 * 通配符）则过滤包含你名字的常见短语。",
+                "de": "Eigene Wörter ergänzt Trigger per Komma, Ausschlussphrasen (mit *) filtern häufige Phrasen mit deinem Namen.",
+                "fr": "Mots personnalisés ajoute des déclencheurs et Phrases d'exclusion (avec *) filtre les faux positifs.",
+                "ru": "Свои слова добавляют триггеры через запятую, а фразы исключения с * убирают ложные срабатывания.",
+                "tw": "自訂詞彙添加逗號分隔的觸發詞，排除短語（每行一條且支援 * 萬用字元）則過濾包含你名字的常見短語。",
+                "uk": "Власні слова додають тригери через кому, а фрази виключення з * прибирають хибні спрацьовування."
+            },
+            "resume": {
+                "en": "We were covering Custom Words for extra triggers and Exclusion Phrases with * wildcards to filter false positives.",
+                "cn": "我们刚才在讲额外触发的自定义词汇，以及用 * 通配符过滤误报的排除短语。",
+                "de": "Wir waren bei Eigenen Wörtern für extra Trigger und Ausschlussphrasen mit *.",
+                "fr": "Nous parlions des Mots personnalisés et des Phrases d'exclusion avec *.",
+                "ru": "Мы разбирали Пользовательские слова и Фразы исключения с символом *.",
+                "tw": "我們剛才在講額外觸發的自訂詞彙，以及用 * 萬用字元過濾誤報的排除短語。",
+                "uk": "Ми розбирали Користувацькі слова та Фрази виключення із символом *."
+            }
+        },
+        "settings_chat_5": {
+            "default": {
+                "en": "Below that are Whisper+ and hover tools: Whisper+ Autoelevate to Beep and Auto Beep on Regular Whispers convert whispers into account beeps if a friend leaves mid-send. Always Use Whisper+ upgrades /whisper, Chat Log Hover Links enables Focus Halo and compass on chat names, and Normalize Font on Hover decodes fancy text.",
+                "cn": "下方是 Whisper+ 与悬停工具：Whisper+ 自动升格为 Beep 与普通密语自动 Beep 会在好友提前退房时将密语转为账号 Beep。始终使用 Whisper+ 会升级 /whisper，聊天记录悬停链接启用名字悬停聚焦与指南针，悬停规范化字体则解码花哨文字。",
+                "de": "Darunter sind Whisper+ und Hover-Tools: Auto-Beep wandelt Flüstern in Beeps um, wenn ein Freund vorher geht. Immer Whisper+ wertet /whisper auf, Chat-Log-Hover-Links aktiviert Fokus/Kompass auf Namen, und Schrift normalisieren macht Zierschrift lesbar.",
+                "fr": "En dessous : les options Whisper+ convertissent en Beep si un ami part avant l'envoi, Toujours Whisper+ améliore /whisper, Liens au survol active halo/boussole sur les noms, et Normaliser la police décode les textes fantaisistes.",
+                "ru": "Ниже находятся Whisper+ и инструменты наведения: авто-переход на Beep сработает, если друг уйдёт до отправки. Всегда Whisper+ улучшает /whisper, Ссылки при наведении включают ореол и компас на именах, а Нормализовать шрифт делает вычурный текст читаемым.",
+                "tw": "下方是 Whisper+ 與懸停工具：Whisper+ 自動升格為 Beep 與普通密語自動 Beep 會在好友提前退房時將密語轉為帳號 Beep。始終使用 Whisper+ 會升級 /whisper，聊天記錄懸停連結啟用名字懸停聚焦與指南針，懸停規範化字體則解碼花俏文字。",
+                "uk": "Нижче розміщені Whisper+ та інструменти наведення: авто-перехід на Beep спрацює, якщо друг вийде до надсилання. Завжди Whisper+ покращує /whisper, Посилання при наведенні вмикають ореол і компас на іменах, а Нормалізувати шрифт робить химерний текст читабельним."
+            },
+            "back": {
+                "en": "The lower Chat options auto-beep friends who step out, upgrade /whisper to Whisper+, and toggle chat-log hover links and font decoding.",
+                "cn": "聊天页面下方可开启好友离房自动 Beep、升级 /whisper 为 Whisper+，以及聊天名字悬停与字体解码。",
+                "de": "Unten in Chat gibt es Auto-Beep, Immer Whisper+, Chat-Log-Hover-Links und Schriftdekodierung.",
+                "fr": "Le bas de Chat gère l'auto-Beep, Toujours Whisper+, les liens au survol et le décodage de polices.",
+                "ru": "Нижние опции Чата включают авто-Beep, всегда Whisper+, наведение на имена и декодирование шрифтов.",
+                "tw": "聊天頁面下方可開啟好友離房自動 Beep、升級 /whisper 為 Whisper+，以及聊天名字懸停與字體解碼。",
+                "uk": "Нижні опції Чату вмикають авто-Beep, завжди Whisper+, наведення на імена та декодування шрифтів."
+            },
+            "resume": {
+                "en": "Wrapping up Chat: Whisper+ auto-beep fallbacks, Always Use Whisper+, chat-log hover links, and font normalization.",
+                "cn": "收尾聊天页面：Whisper+ 自动 Beep 后备、始终使用 Whisper+、聊天悬停链接和字体规范化。",
+                "de": "Abschluss von Chat: Whisper+ Auto-Beep, Immer Whisper+, Hover-Links und Schriftnormalisierung.",
+                "fr": "Fin de Chat : auto-Beep Whisper+, Toujours Whisper+, liens au survol et normalisation.",
+                "ru": "Завершаем Чат: авто-Beep, всегда Whisper+, ссылки при наведении и нормализация шрифтов.",
+                "tw": "收尾聊天頁面：Whisper+ 自動 Beep 後備、始終使用 Whisper+、聊天懸停連結和字體規範化。",
+                "uk": "Завершуємо Чат: авто-Beep, завжди Whisper+, посилання при наведенні та нормалізація шрифтів."
+            }
+        },
+        "settings_config_1": {
+            "default": {
+                "en": "By default, CRABS syncs settings to the game server, which has an 8,000-byte limit tracked by the Cloud Storage meter. If long Custom Words or Exclusion lists exceed 8KB, excess items stay local-only. Check Disable Cloud Sync to keep everything in this browser, or use Delete Server Save to wipe cloud data.",
+                "cn": "默认情况下 CRABS 会将设置同步到游戏服务器，云端存储仪表盘会监控 8,000 字节上限。如果自定义词或排除列表超出 8KB，超出部分仅保存在本地。勾选禁用云同步可完全本地保存，或用删除服务器存档清除云端数据。",
+                "de": "Standardmäßig synchronisiert CRABS mit dem Server (8.000-Byte-Limit im Cloud-Speicher-Balken). Überschreiten lange Wortlisten 8KB, bleibt der Rest lokal. Cloud-Sync deaktivieren speichert nur im Browser; Server-Speicherstand löschen leert die Cloud.",
+                "fr": "Par défaut, CRABS synchronise avec le serveur (limite de 8 000 octets). Si les listes dépassent 8 Ko, l'excès reste local. Désactiver la synchro garde tout dans ce navigateur, et Supprimer efface le serveur.",
+                "ru": "По умолчанию CRABS синхронизируется с сервером (лимит 8 000 байт отслеживается индикатором). Если списки превышают 8 КБ, остаток хранится только локально. Отключить облачную синхронизацию оставляет всё в браузере, а Удалить сохранение очищает сервер.",
+                "tw": "預設情況下 CRABS 會將設定同步到遊戲伺服器，雲端儲存儀表板會監控 8,000 位元組上限。如果自訂詞或排除列表超出 8KB，超出部分僅保存在本地。勾選禁用雲同步可完全本地保存，或用刪除伺服器存檔清除雲端資料。",
+                "uk": "За замовчуванням CRABS синхронізується із сервером (ліміт 8 000 байт відстежується індикатором). Якщо списки перевищують 8 КБ, надлишок зберігається лише локально. Вимкнути хмарну синхронізацію залишає все в браузері, а Видалити збереження очищує сервер."
+            },
+            "back": {
+                "en": "Config tracks your 8,000-byte server sync allowance, lets you switch to browser-only local mode, and can wipe your server save.",
+                "cn": "配置页会追踪 8,000 字节服务器同步额度，也可切换仅本地模式或清除云端存档。",
+                "de": "Konfiguration zeigt das 8.000-Byte-Limit, schaltet auf lokal um und kann Server-Daten löschen.",
+                "fr": "Config suit la limite serveur de 8 000 octets, bascule en local ou efface le serveur.",
+                "ru": "Конфиг следит за лимитом 8 000 байт, переключает в локальный режим и очищает сервер.",
+                "tw": "配置頁會追蹤 8,000 位元組伺服器同步額度，也可切換僅本地模式或清除雲端存檔。",
+                "uk": "Конфіг стежить за лімітом 8 000 байт, перемикає в локальний режим і очищує сервер."
+            },
+            "resume": {
+                "en": "On the Config tab, you can monitor the 8KB cloud sync limit, switch to local-only mode, or wipe your server save.",
+                "cn": "在配置标签页，你可以查看 8KB 云同步上限、切换本地模式或清除云端存档。",
+                "de": "Unter Konfiguration prüfst du das 8KB-Limit, wählst Nur-Lokal oder löschst den Server-Stand.",
+                "fr": "Dans Config, vérifie la limite de 8 Ko, passe en local ou efface la sauvegarde serveur.",
+                "ru": "Во вкладке Конфиг можно проверить лимит 8 КБ, перейти в локальный режим или очистить сервер.",
+                "tw": "在配置分頁，你可以查看 8KB 雲同步上限、切換本地模式或清除雲端存檔。",
+                "uk": "У вкладці Конфіг можна перевірити ліміт 8 КБ, перейти в локальний режим або очистити сервер."
+            }
+        },
+        "settings_config_2": {
+            "default": {
+                "en": "Need to back up your setup or move it to another browser or account? Export to Clipboard copies your entire CRABS configuration as a portable string, and Import from Clipboard lets you paste a saved string to overwrite your current settings in one step.",
+                "cn": "想备份配置或迁移到其他浏览器或账号吗？导出到剪贴板会将整套 CRABS 配置复制为可移植字符串，从剪贴板导入则可粘贴保存的字符串一键覆盖当前设置。",
+                "de": "Möchtest du dein Setup sichern oder auf einen anderen Browser übertragen? In Zwischenablage exportieren kopiert deine gesamte Konfiguration als String, und Importieren fügt ihn mit einem Klick wieder ein.",
+                "fr": "Besoin de sauvegarder ou transférer ta config ? Exporter vers le presse-papiers copie toute ta configuration, et Importer l'applique en un clic.",
+                "ru": "Нужно сделать резервную копию или перенести настройки в другой браузер? Экспорт в буфер обмена копирует всю конфигурацию строкой, а Импорт позволяет вставить её в один шаг.",
+                "tw": "想備份配置或遷移到其他瀏覽器或帳號嗎？匯出到剪貼簿會將整套 CRABS 配置複製為可移植字串，從剪貼簿匯入則可貼上保存的字串一鍵覆蓋當前設定。",
+                "uk": "Потрібно зробити резервну копію чи перенести налаштування в інший браузер? Експорт у буфер обміну копіює всю конфігурацію рядком, а Імпорт дозволяє вставити її за один крок."
+            },
+            "back": {
+                "en": "Export and Import to Clipboard let you back up or transfer your entire CRABS configuration between browsers.",
+                "cn": "导出和导入剪贴板功能方便你在浏览器之间备份或迁移整套 CRABS 配置。",
+                "de": "Exportieren und Importieren sichern oder übertragen deine gesamte CRABS-Konfiguration per Zwischenablage.",
+                "fr": "Exporter et Importer sauvegardent ou transfèrent toute ta configuration via le presse-papiers.",
+                "ru": "Экспорт и Импорт в буфер обмена позволяют легко переносить и сохранять всю конфигурацию.",
+                "tw": "匯出和匯入剪貼簿功能方便你在瀏覽器之間備份或遷移整套 CRABS 配置。",
+                "uk": "Експорт та Імпорт у буфер обміну дають змогу легко переносити й зберігати всю конфігурацію."
+            },
+            "resume": {
+                "en": "Finishing up Config: Export and Import to Clipboard make backing up or moving your settings effortless.",
+                "cn": "配置页最后部分：导出和导入剪贴板让备份或迁移设置变得轻松无比。",
+                "de": "Abschluss von Konfiguration: Export und Import machen Backups und Umzüge kinderleicht.",
+                "fr": "Fin de Config : Export et Import rendent la sauvegarde et le transfert sans effort.",
+                "ru": "Завершаем Конфиг: Экспорт и Импорт делают резервное копирование и перенос настроек элементарными.",
+                "tw": "配置頁最後部分：匯出和匯入剪貼簿讓備份或遷移設定變得輕鬆無比。",
+                "uk": "Завершуємо Конфіг: Експорт та Імпорт роблять резервне копіювання і перенесення налаштувань елементарними."
+            }
+        },
+        "cli_commands": {
+            "default": {
+                "en": "Prefer sticking to the keyboard? Quick commands like /crabs, /crabs keys, /w+, and /dropkeys let you run everything straight from the chat bar!",
+                "cn": "更喜欢用键盘操作？像 /crabs、/crabs keys、/w+ 和 /dropkeys 这样的快捷斜杠命令让你直接在聊天框里搞定一切！",
+                "de": "Lieber auf der Tastatur bleiben? Befehle wie /crabs, /crabs keys, /w+ und /dropkeys steuern alles direkt aus dem Chat!",
+                "fr": "Tu préfères le clavier ? Les commandes comme /crabs, /crabs keys, /w+ et /dropkeys pilotent tout depuis le chat !",
+                "ru": "Предпочитаешь клавиатуру? Команды /crabs, /crabs keys, /w+ и /dropkeys позволяют управлять всем прямо из строки чата!",
+                "tw": "更喜歡用鍵盤操作？像 /crabs、/crabs keys、/w+ 和 /dropkeys 這樣的快捷斜線指令讓你直接在聊天框裡搞定一切！",
+                "uk": "Більше любиш клавіатуру? Команди /crabs, /crabs keys, /w+ та /dropkeys дають змогу керувати всім прямо з рядка чату!"
+            },
+            "back": {
+                "en": "Handy slash commands let you open rosters, drop keys, and send long-distance whispers directly from chat.",
+                "cn": "实用的斜杠命令让你直接从聊天框打开名单、丢钥匙或发送远距离密语。",
+                "de": "Praktische Slash-Befehle öffnen Roster, werfen Schlüssel ab und flüstern weit über Karten.",
+                "fr": "Des commandes pratiques ouvrent le roster, jettent les clés et envoient des chuchotements à distance.",
+                "ru": "Удобные слэш-команды открывают список, сбрасывают ключи и отправляют дальний шёпот прямо из чата.",
+                "tw": "實用的斜線指令讓你直接從聊天框打開名單、丟鑰匙或發送遠距離密語。",
+                "uk": "Зручні слеш-команди відкривають список, скидають ключі та надсилають дальній шепіт прямо з чату."
+            },
+            "resume": {
+                "en": "We were chatting about keyboard shortcuts: slash commands like /crabs, /w+, and /dropkeys drive features without the mouse.",
+                "cn": "我们刚才在聊键盘快捷操作：像 /crabs、/w+ 和 /dropkeys 这样的斜杠命令不用鼠标也能驱动功能。",
+                "de": "Wir sprachen über Tastaturkürzel: Slash-Befehle wie /crabs, /w+ und /dropkeys arbeiten ohne Maus.",
+                "fr": "Nous parlions des raccourcis clavier : /crabs, /w+ et /dropkeys s'utilisent sans souris.",
+                "ru": "Мы говорили о клавиатуре: слэш-команды /crabs, /w+ и /dropkeys работают без мыши.",
+                "tw": "我們剛才在聊鍵盤快捷操作：像 /crabs、/w+ 和 /dropkeys 這樣的斜線指令不用滑鼠也能驅動功能。",
+                "uk": "Ми говорили про клавіатуру: слеш-команди /crabs, /w+ та /dropkeys працюють без миші."
+            }
+        },
+        "help_screen": {
+            "default": {
+                "en": "If you ever need a quick refresher on icons, badges, or commands, click the blue question mark {{icon:help}} in the drawer header.",
+                "cn": "如果你随时需要快速查看图标、徽章或命令说明，点击抽屉顶部的蓝色问号 {{icon:help}} 即可。",
+                "de": "Wenn du jemals eine kurze Auffrischung zu Icons, Abzeichen oder Befehlen brauchst, klicke auf das blaue Fragezeichen {{icon:help}} im Header.",
+                "fr": "Si tu as besoin d'un rappel sur les icônes, badges ou commandes, clique sur le point d'interrogation bleu {{icon:help}} dans l'en-tête.",
+                "ru": "Если понадобится быстро освежить в памяти иконки, значки или команды, нажми на синий знак вопроса {{icon:help}} в шапке панели.",
+                "tw": "如果你隨時需要快速查看圖示、徽章或指令說明，點擊抽屜頂部的藍色問號 {{icon:help}} 即可。",
+                "uk": "Якщо знадобиться швидко освіжити в пам'яті іконки, значки чи команди, натисни на синій знак питання {{icon:help}} у шапці панелі."
+            },
+            "back": {
+                "en": "The Help button {{icon:help}} is always up in the drawer corner whenever you need a quick reminder.",
+                "cn": "抽屉角落的帮助按钮 {{icon:help}} 随时待命，需要提醒时点一下就好。",
+                "de": "Der Hilfe-Button {{icon:help}} oben in der Schublade ist immer da, wenn du eine Erinnerung brauchst.",
+                "fr": "Le bouton d'aide {{icon:help}} est toujours là en haut du tiroir pour un rappel rapide.",
+                "ru": "Кнопка справки {{icon:help}} всегда на месте в углу панели, если понадобится подсказка.",
+                "tw": "抽屜角落的幫助按鈕 {{icon:help}} 隨時待命，需要提醒時點一下就好。",
+                "uk": "Кнопка довідки {{icon:help}} завжди на місці в кутку панелі, якщо знадобиться підказка."
+            },
+            "resume": {
+                "en": "Almost finished! The blue question mark {{icon:help}} in the drawer is always there whenever you need a quick refresher.",
+                "cn": "马上就结束啦！抽屉里的蓝色问号 {{icon:help}} 随时都能帮你快速回顾。",
+                "de": "Fast geschafft! Das blaue Fragezeichen {{icon:help}} hilft dir jederzeit beim Nachschlagen.",
+                "fr": "Presque fini ! Le point d'interrogation bleu {{icon:help}} est toujours là en cas de besoin.",
+                "ru": "Почти всё! Синий знак вопроса {{icon:help}} в панели всегда подскажет, если что-то забудешь.",
+                "tw": "馬上就結束啦！抽屜裡的藍色問號 {{icon:help}} 隨時都能幫你快速回顧。",
+                "uk": "Майже все! Синій знак питання {{icon:help}} у панелі завжди підкаже, якщо щось забудеш."
+            }
+        },
+        "goodbye": {
+            "default": {
+                "en": "Thank you so much for viewing the CRABS tutorial! You have been an excellent student! I hope to see you again soon! Toodeloo!",
+                "cn": "非常感谢观看 CRABS 教程！你真是一位超棒的学生！希望很快能再见到你！拜拜啦！",
+                "de": "Vielen Dank fürs Anschauen des CRABS-Tutorials! Du warst ein wunderbarer Schüler! Hoffentlich bis bald! Tschüssi!",
+                "fr": "Merci beaucoup d'avoir suivi le tutoriel CRABS ! Tu as été un élève formidable ! À très bientôt ! Bisous !",
+                "ru": "Огромное спасибо за просмотр обучения CRABS! Ты был замечательным учеником! Надеюсь скоро увидеться снова! Пока-пока!",
+                "tw": "非常感謝觀看 CRABS 教學！你真是一位超棒的學生！希望很快能再見到你！掰掰啦！",
+                "uk": "Величезне дякую за перегляд навчання CRABS! Ти був чудовим учнем! Сподіваюся скоро побачитися знову! Па-па!"
+            },
+            "back": {
+                "en": "Thank you so much for viewing the CRABS tutorial! You have been an excellent student! Toodeloo!",
+                "cn": "非常感谢观看 CRABS 教程！你真是一位超棒的学生！拜拜啦！",
+                "de": "Vielen Dank fürs Anschauen des CRABS-Tutorials! Du warst ein toller Schüler! Tschüssi!",
+                "fr": "Merci beaucoup d'avoir suivi le tutoriel CRABS ! Tu as été un élève formidable ! Bisous !",
+                "ru": "Огромное спасибо за просмотр обучения CRABS! Ты был замечательным учеником! Пока-пока!",
+                "tw": "非常感謝觀看 CRABS 教學！你真是一位超棒的學生！掰掰啦！",
+                "uk": "Величезне дякую за перегляд навчання CRABS! Ти був чудовим учнем! Па-па!"
+            },
+            "resume": {
+                "en": "Welcome back right at the finish line! Thank you so much for viewing the CRABS tutorial! Toodeloo!",
+                "cn": "欢迎在终点线前回来！非常感谢观看 CRABS 教程！拜拜啦！",
+                "de": "Willkommen zurück kurz vor dem Ziel! Vielen Dank fürs Anschauen des CRABS-Tutorials! Tschüssi!",
+                "fr": "Bon retour juste avant la ligne d'arrivée ! Merci d'avoir suivi le tutoriel CRABS ! Bisous !",
+                "ru": "С возвращением прямо у финиша! Огромное спасибо за просмотр обучения CRABS! Пока-пока!",
+                "tw": "歡迎在終點線前回來！非常感謝觀看 CRABS 教學！掰掰啦！",
+                "uk": "З поверненням прямо біля фінішу! Величезне дякую за перегляд навчання CRABS! Па-па!"
+            }
+        }
+    }
+}

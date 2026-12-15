@@ -1,15 +1,43 @@
 {
 	"compilerOptions": {
-		"target": "ES6", // Target ECMAScript version (you can change it based on your needs)
+		"target": "ES2022", // Target ECMAScript version (you can change it based on your needs)
+		"lib": [
+			"DOM",
+			"DOM.Iterable",
+			"ES2022"
+		],
 		"module": "ESNext", // Rollup works best with ES Modules
-		"moduleResolution": "node",
+		"resolveJsonModule": true, // json importing
+		"moduleResolution": "bundler",
+		"rootDir": ".",
 		"outDir": "../Live/CRABS/Stable", // Output directory
 		"esModuleInterop": true, // Allows importing non-ES6 modules (like CommonJS)
 		"skipLibCheck": true, // Skip type checking of declaration files
 		"strict": true, // Enables strict mode (good practice)
-		"rootDir": "./src"
+		"paths": {
+			"mockups/*": [
+				"./src/mockups/*"
+			],
+			"modules": [
+				"./src/modules/index.ts"
+			],
+			"modules/*": [
+				"./src/modules/*"
+			],
+			"@/*": [
+				"./src/*"
+			],
+			"*": [
+				"./node_modules/*",
+				"./src/modules/*"
+			]
+		}
 	},
 	"include": [
-		"src/**/*.ts"
-	] // Include your source TypeScript files
+		"src/**/*",
+		"node_modules/bc-stubs/bc/**/*.d.ts"
+	],
+	"exclude": [
+		"**/NativeDeclarations/Scripts/reset.d.ts"
+	]
 }

@@ -1,0 +1,164 @@
+{
+  "title": {
+    "en": "Room Music",
+    "cn": "房间音乐",
+    "de": "Raummusik",
+    "fr": "Musique de la salle",
+    "ru": "Музыка комнаты",
+    "tw": "房間音樂",
+    "uk": "Музика кімнати"
+  },
+  "tooltip": {
+    "en": "Room Music Player",
+    "cn": "房间音乐播放器",
+    "de": "Raummusik-Player",
+    "fr": "Lecteur de musique",
+    "ru": "Музыкальный плеер",
+    "tw": "房間音樂播放器",
+    "uk": "Музичний плеєр"
+  },
+  "source_songbird": {
+    "en": "SongBird",
+    "cn": "SongBird",
+    "de": "SongBird",
+    "fr": "SongBird",
+    "ru": "SongBird",
+    "tw": "SongBird",
+    "uk": "SongBird"
+  },
+  "source_room": {
+    "en": "Room Audio",
+    "cn": "房间音频",
+    "de": "Raum-Audio",
+    "fr": "Audio de la salle",
+    "ru": "Аудио комнаты",
+    "tw": "房間音訊",
+    "uk": "Аудіо кімнати"
+  },
+  "unknown_title": {
+    "en": "Unknown Track",
+    "cn": "未知曲目",
+    "de": "Unbekannter Titel",
+    "fr": "Piste inconnue",
+    "ru": "Неизвестный трек",
+    "tw": "未知曲目",
+    "uk": "Невідомий трек"
+  },
+  "unknown_artist": {
+    "en": "Unknown Artist",
+    "cn": "未知艺术家",
+    "de": "Unbekannter Künstler",
+    "fr": "Artiste inconnu",
+    "ru": "Неизвестный исполнитель",
+    "tw": "未知藝術家",
+    "uk": "Невідомий виконавець"
+  },
+  "unknown_album": {
+    "en": "Unknown Album",
+    "cn": "未知专辑",
+    "de": "Unbekanntes Album",
+    "fr": "Album inconnu",
+    "ru": "Неизвестный альбом",
+    "tw": "未知專輯",
+    "uk": "Невідомий альбом"
+  },
+  "track_prefix": {
+    "en": "Track #{num}",
+    "cn": "音轨 #{num}",
+    "de": "Titel #{num}",
+    "fr": "Piste #{num}",
+    "ru": "Трек #{num}",
+    "tw": "音軌 #{num}",
+    "uk": "Трек #{num}"
+  },
+  "volume_label": {
+    "en": "BC Music Volume",
+    "cn": "音乐音量",
+    "de": "Musiklautstärke",
+    "fr": "Volume musical",
+    "ru": "Громкость музыки",
+    "tw": "音樂音量",
+    "uk": "Гучність музики"
+  },
+  "mute_tooltip": {
+    "en": "Mute / Unmute BC Music",
+    "cn": "静音/取消静音",
+    "de": "Stummschalten / Ton ein",
+    "fr": "Couper / Rétablir le son",
+    "ru": "Выключить / включить звук",
+    "tw": "靜音/取消靜音",
+    "uk": "Вимкнути / увімкнути звук"
+  },
+  "lyrics_header": {
+    "en": "Lyrics",
+    "cn": "歌词",
+    "de": "Liedtext",
+    "fr": "Paroles",
+    "ru": "Текст песни",
+    "tw": "歌詞",
+    "uk": "Текст пісні"
+  },
+  "lyrics_synced": {
+    "en": "SYNCED",
+    "cn": "同步",
+    "de": "SYNC",
+    "fr": "SYNC",
+    "ru": "СИНХР.",
+    "tw": "同步",
+    "uk": "СИНХР."
+  },
+  "lyrics_plain": {
+    "en": "PLAIN",
+    "cn": "纯文本",
+    "de": "TEXT",
+    "fr": "TEXTE",
+    "ru": "ТЕКСТ",
+    "tw": "純文字",
+    "uk": "ТЕКСТ"
+  },
+  "lyrics_empty": {
+    "en": "No lyrics available for this track.",
+    "cn": "暂无此曲目歌词。",
+    "de": "Kein Liedtext für diesen Titel verfügbar.",
+    "fr": "Aucune parole disponible pour ce titre.",
+    "ru": "Текст для этого трека недоступен.",
+    "tw": "暫無此曲目歌詞。",
+    "uk": "Текст для цього треку недоступний."
+  },
+  "lyrics_loading": {
+    "en": "Loading lyrics...",
+    "cn": "正在加载歌词...",
+    "de": "Liedtext wird geladen...",
+    "fr": "Chargement des paroles...",
+    "ru": "Загрузка текста...",
+    "tw": "正在載入歌詞...",
+    "uk": "Завантаження тексту..."
+  },
+  "no_music": {
+    "en": "No music is currently playing in this room.",
+    "cn": "当前房间没有播放音乐。",
+    "de": "In diesem Raum wird derzeit keine Musik abgespielt.",
+    "fr": "Aucune musique n'est jouée dans cette salle.",
+    "ru": "В этой комнате сейчас не играет музыка.",
+    "tw": "目前房間沒有播放音樂。",
+    "uk": "У цій кімнаті зараз не грає музика."
+  },
+  "chat_now_playing": {
+    "en": "Now Playing",
+    "cn": "正在播放",
+    "de": "Läuft gerade",
+    "fr": "Lecture en cours",
+    "ru": "Сейчас играет",
+    "tw": "正在播放",
+    "uk": "Зараз грає"
+  },
+  "chat_open_player": {
+    "en": "Music Details",
+    "cn": "音乐详情",
+    "de": "Musikdetails",
+    "fr": "Détails musicaux",
+    "ru": "О треке",
+    "tw": "音樂詳情",
+    "uk": "Про трек"
+  }
+}

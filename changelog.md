@@ -2,6 +2,40 @@
 
 All notable changes to the Crazy Roster Add-on By Sin (CRABS) will be documented in this file.
 
+## [3.0] - Pinch
+
+This release introduces a major architectural and UI overhaul across CRABS, adding the Songbird Music Player, Room Departure History, Chat/Profile Font Normalization, Multi-Language Support, the Interactive Tutorial, and extensive mobile, Whisper+, and stability improvements.
+
+### Added
+- **Interactive Tutorial**: Guided walkthrough hosted by Sin (via Help's `Start Tutorial`), covering navigation, the banner, roster drawer, focus halo and 3D map compass, keys interface, and all Settings tabs with `Left`/`Right` arrow and `Esc` keyboard support.
+- **Music Metadata viewer & Live Lyrics**: Integrated Music panel in the drawer displaying track title, artist, album artwork, playback seek bar, volume slider, and real-time synced lyrics.
+- **Room Departure History**: Tracks the last 50 departed players with sorting, one-click WCE profile lookup, friend beeping via chat `/beep` prompt, and member ID copying.
+- **Font Normalizer**: Hovering over stylized or unreadable fonts in chat (including player names) displays clean normalized text; also added to profile pages and WCE rich profiles.
+- **Multi-Language Support (i18n)**: Restructured localization across all 7 base-game languages (`en`, `cn`, `de`, `fr`, `ru`, `tw`, `uk`) with English fallback and graphical flag/globe icons in Settings.
+- **Drawer Keys Interface**: Drop keys directly from the drawer via the 3-key button on map rosters or by clicking keys in the banner.
+- **Natural Room Sorting**: Added a `Natural` sort option in the drawer and history views matching actual room order.
+- **Desktop Notifications (Opt-in)**: Optional browser notifications when mentioned while the tab is unfocused or in the background.
+- **Advanced Performance Mode (Opt-in)**: Frame-delta monitoring with dynamic frame limiting and lag-reduction optimizations when drops are detected.
+- **Map Admin Compass Restrictions**: Respects admin `isCompassBlocked` settings and notifies you when a room admin disables the compass.
+- **Automated Test Suite**: Added Vitest unit and integration tests across core modules.
+
+### Changed & Improved
+- **Mobile & Drawer Layouts**: Overhauled the mobile experience with multiple switchable drawer layouts, improved Settings close buttons for mobile devices, darkened drawer background for better contrast on light themes, and a layout header button that doubles as Return to Roster on sub-views.
+- **Drawer Header & Music Button**: Replaced `sort:` text with an icon and kept the Music button always visible in the drawer header (greyed out when inactive).
+- **Whisper+ Enhancements**: Accepts player names and nicknames when unambiguous, adds an optional Always On mode taking over `/w` and `/whisper`, auto-elevates regular whispers to beeps if a friend leaves before sending, and improves handling of gagged speech, URLs, and images.
+- **Dynamic Banner**: Dynamically updates counters and keys based on map state and refreshes automatically when the language changes.
+- **Privacy Mode**: Obfuscates the browser window/tab title when active and keeps the CRABS tab accessible in half privacy mode.
+- **Help Panel**: Added a Table of Contents, quick Back to Top buttons, Music Player documentation, and a live Integrations section with green status indicators for detected mods (including AFC extended lovers and BCTweaks).
+- **CLI & Core Architecture**: Improved `/crabs` subcommands (`roster`, `help`, `history`, `/roster` alias), wrapped BC hooks in `safeHook` for graceful failure isolation, improved duplicate-load detection warnings, and prevented duplicate notification spam via notification serialization.
+- **Hardcore Immersion Lock**: Blocks the Settings refresh button from altering Immersion tab settings while bound.
+- **Universal Compass & Touch Support**: Relaxed compass requirements so it works in normal chat rooms and supports touch-screen users.
+
+### Fixed
+- **Chat Highlight Security**: Fixed an XSS vulnerability in chat mention highlighting by constructing DOM text and span nodes safely instead of `innerHTML`.
+- **Banner & Roster Regressions**: Fixed banner display on room load, banner permission sync with in-game permissions, CSS hover jitter on card borders, and clickable badge/name hitboxes.
+- **Compass & Tooltip Positioning**: Fixed indicator arrow drift on very long player names and prevented history tooltips from clipping outside the roster bounds.
+- **History & Settings Fixes**: Fixed history behavior when WCE or `/profiles` is unavailable (drawer no longer closes when a cached profile is missing), fixed missing localization text on the Settings Drawer tab, and refined settings save/restore behavior.
+
 ## [2.1.3] - Emergency Bug Fix release 
 Fix bug that broke settings automatic save and restore.
 

@@ -1,729 +1,1821 @@
-// src/modules/settings/settings.ts
-import { CRABS_Base } from "../base";
-import { Notification } from "../notifications";
-import { ModSDKModAPI } from "bondage-club-mod-sdk";
-import { CheckboxWidget, InputWidget, ButtonWidget, TextLabelWidget, TextAreaWidget } from "./widgets";
-import { LayoutEngine, ConfiguredWidget, ComponentCategory } from "./layout";
+/**
+ * CRABS Settings Controller
+ *
+ * Configuration state management, multi-account localStorage persistence,
+ * server account extension synchronization, import/export encoders,
+ * touch pointer interaction listeners, and preference subscreen registration.
+ *
+ * Hardened for zero-crash stability, safe fallback initialization,
+ * and guarded server synchronization payloads.
+ *
+ * @module settings
+ */
 
+import { CRABS_Base, setLanguageOverride, Drawer } from "../base";
+import { Notification } from "../notifications/notifications";
+import { ModSDKModAPI } from "bondage-club-mod-sdk";
+import {
+  CheckboxWidget,
+  InputWidget,
+  ButtonWidget,
+  TextLabelWidget,
+  TextAreaWidget,
+  SelectWidget,
+} from "./widgets";
+import { LayoutEngine, ComponentCategory, ConfiguredWidget } from "./layout";
+
+import locales from "./i18n.json";
+
+/**
+ * Baseline default values for all persisted CRABS mod preferences.
+ */
 const DEFAULT_SETTINGS: any = {
-	showBanner: true,
-	checkForUpdates: true,
-	rosterOpensDrawer: true,
-	showDrawerTab: true,
-	immersiveBlind: false,
-	immersiveGag: false,
-	respectBcxRules: false,
-	compactDrawer: true,
-	closeDrawerOnWhisper: false,
-	closeDrawerOnChat: false,
-	enableDrawer: true,
-	lockImmersive: false,
-	showMapCompass: true,
-	mapSuperZoom: false,
-	pageFocusHover: true,
-	animatedCrabsLogo: true,
-	highlightMentions: true,
-	customHighlightWords: "",
-	highlightColor: "#FFFF00",
-	enableFocusHalo: true,
-	autoBeepOnLeave: true,
-	privacyModeFull: false,
-	autoScrollRoster: true,
-	chatLogHover: true,
-	colorMatchNames: true,
-	capitalizeNames: true,
-	ignorePhrases: "",
-	localOnlyMode: false,
-	lastSaved: 0,
+  languageOverride: "auto",
+  showBanner: true,
+  checkForUpdates: true,
+  rosterOpensDrawer: true,
+  showDrawerTab: true,
+  immersiveBlind: false,
+  immersiveGag: false,
+  respectBcxRules: false,
+  compactDrawer: true,
+  closeDrawerOnWhisper: false,
+  closeDrawerOnChat: false,
+  enableDrawer: true,
+  lockImmersive: false,
+  showMapCompass: true,
+  mapSuperZoom: false,
+  pageFocusHover: true,
+  animatedCrabsLogo: true,
+  highlightMentions: true,
+  customHighlightWords: "",
+  highlightColor: "#FFFF00",
+  enableFocusHalo: true,
+  autoBeepOnLeave: true,
+  whisperPlusAlwaysOn: false,
+  autoBeepOnRegularWhisper: false,
+  autoScrollRoster: true,
+  chatLogHover: true,
+  colorMatchNames: true,
+  capitalizeNames: true,
+  browserNotifications: false,
+  ignorePhrases: "",
+  localOnlyMode: false,
+  lastSaved: 0,
+  enablePerformanceMode: false,
+  normalizeFontOnHover: true,
 };
 
+const IMMERSION_SETTINGS: readonly string[] = [
+  "lockImmersive",
+  "immersiveBlind",
+  "immersiveGag",
+  "respectBcxRules",
+];
+
+/**
+ * Settings and configuration controller for CRABS.
+ *
+ * Manages player-specific configuration dictionaries, handles two-way
+ * synchronization between localStorage and Bondage Club account extension settings,
+ * enforces cloud payload size budgets, and registers the custom settings GUI
+ * into the game's native Preference screen.
+ */
 export class Settings extends CRABS_Base {
-	public static instance: Settings;
-	public data: any;
-	private readonly MAX_SERVER_PAYLOAD = 8000; // Safe limit for BC ExtensionSettings
-
-	private layout: LayoutEngine;
-	private registry: ConfiguredWidget[] = [];
-	private isMenuOpen: boolean = false;
-	private showResetConfirm: boolean = false;
-	private readonly STORAGE_KEY = "CRABS_Settings";
-
-	constructor(CRABS: ModSDKModAPI) {
-		super(CRABS);
-		Settings.instance = this;
-
-		// Initial load (will grab generic settings if not logged in yet)
-		this.data = this.loadLocal();
-		this.syncFromServer();
-
-		// RE-LOAD the correct file as soon as the game populates the Player object
-		this.CRABS.hookFunction('LoginResponse', 0, (args, next) => {
-			// Let the base game process the login FIRST to build the Player object
-			const result = next(args);
-
-			// Now Player.MemberNumber exists, so it loads the correct local file
-			this.data = this.loadLocal();
-
-			// Now Player.ExtensionSettings exists, so it syncs from the cloud
-			this.syncFromServer();
-
-			return result;
-		});
-
-		this.buildRegistry();
-		this.layout = new LayoutEngine(this.registry);
-
-		this.registerExtension();
-		window.addEventListener("wheel", this.handleWheel.bind(this), { passive: false });
-	}
-
-	private getStorageKey(): string {
-		const memberNumber = (window as any).Player?.MemberNumber;
-		return memberNumber ? `${this.STORAGE_KEY}_${memberNumber}` : this.STORAGE_KEY;
-	}
-
-	private loadLocal(): any {
-		const saved = localStorage.getItem(this.getStorageKey());
-		return saved ? this.sanitizeData(JSON.parse(saved)) : { ...DEFAULT_SETTINGS };
-	}
-
-	private getCloudPayloadSize(): number {
-		if (this.data.localOnlyMode) return 0;
-
-		const serverPayload: any = { lastSaved: this.data.lastSaved || Date.now() };
-
-		for (const key of Object.keys(this.data)) {
-			if (key === 'lastSaved') continue;
-
-			// Pack exactly as it would save
-			if (this.data[key] !== DEFAULT_SETTINGS[key] && this.data[key] !== "") {
-				serverPayload[key] = this.data[key];
-			}
-		}
-
-		// JSON.stringify length represents the exact byte size of the payload
-		return JSON.stringify(serverPayload).length;
-	}
-
-	private async syncFromServer(): Promise<void> {
-		if (this.data.localOnlyMode) return;
-
-		try {
-			const globalWindow = window as any;
-			const player = globalWindow.Player;
-
-			// If the player or their extension settings don't exist yet, abort
-			if (!player || !player.ExtensionSettings || !player.ExtensionSettings.CRABS) {
-				return;
-			}
-
-			// Extract and parse our specific CRABS data from the global BC object
-			const rawServerData = player.ExtensionSettings.CRABS;
-			let serverData = null;
-
-			if (typeof rawServerData === "string") {
-				serverData = JSON.parse(rawServerData);
-			} else if (typeof rawServerData === "object") {
-				serverData = rawServerData; // Just in case another mod parsed it already
-			}
-
-			if (serverData) {
-				const serverTime = serverData.lastSaved || 0;
-				const localTime = this.data.lastSaved || 0;
-
-				// Compare timestamps: Only overwrite if server is newer
-				if (serverTime > localTime) {
-					// Start with defaults, apply server data, and retain local-only rules
-					const mergedData = { ...DEFAULT_SETTINGS, ...serverData };
-					mergedData.localOnlyMode = this.data.localOnlyMode;
-
-					this.data = this.sanitizeData(mergedData);
-
-					// Backup the newer server data to local storage
-					localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
-
-					// Refresh the UI if it happens to be open
-					if (this.layout) this.layout.updateDOM(this.isMenuOpen);
-				}
-			}
-		} catch (e) {
-			console.warn("CRABS: Failed to parse sync settings from server", e);
-		}
-	}
-
-
-	/**
-	 * Returns the sanitized array AND a boolean indicating if anything was dropped due to length.
-	 */
-	private sanitizeList(raw: string, delimiter: string, maxItemLength: number): { items: string[], dropped: boolean } {
-		if (!raw) return { items: [], dropped: false };
-
-		const original = raw.split(delimiter)
-			.map(item => item.trim())
-			.filter(item => item.length > 0);
-
-		const valid = original.filter(item => item.length <= maxItemLength);
-
-		return {
-			items: valid,
-			dropped: original.length > valid.length
-		};
-	}
-
-	public save(): void {
-		this.data.lastSaved = Date.now();
-
-		// Always save the FULL data to LocalStorage
-		localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
-
-		if (this.data.localOnlyMode) return;
-
-		const serverPayload: any = { lastSaved: this.data.lastSaved };
-
-		// Sanitize and track if gibberish was dropped
-		const wordsData = this.sanitizeList(this.data.customHighlightWords, ',', 60);
-		const phrasesData = this.sanitizeList(this.data.ignorePhrases, '\n', 250);
-
-		let words = wordsData.items;
-		let phrases = phrasesData.items;
-		const hadInvalidItems = wordsData.dropped || phrasesData.dropped;
-
-		let hitCapacityLimit = false;
-
-		// Pack the standard settings first
-		for (const key of Object.keys(this.data)) {
-			if (key === 'lastSaved' || key === 'customHighlightWords' || key === 'ignorePhrases') continue;
-			if (this.data[key] !== DEFAULT_SETTINGS[key] && this.data[key] !== "") {
-				serverPayload[key] = this.data[key];
-			}
-		}
-
-		// Dynamically measure and trim until it fits
-		while (true) {
-			const testWords = words.join(',');
-			const testPhrases = phrases.join('\n');
-
-			if (testWords && testWords !== DEFAULT_SETTINGS.customHighlightWords) {
-				serverPayload.customHighlightWords = testWords;
-			} else {
-				delete serverPayload.customHighlightWords;
-			}
-
-			if (testPhrases && testPhrases !== DEFAULT_SETTINGS.ignorePhrases) {
-				serverPayload.ignorePhrases = testPhrases;
-			} else {
-				delete serverPayload.ignorePhrases;
-			}
-
-			const payloadSize = JSON.stringify(serverPayload).length;
-			if (payloadSize <= this.MAX_SERVER_PAYLOAD) break;
-
-			hitCapacityLimit = true;
-
-			// Over limit: Pop the last item off whichever list is currently taking up the most characters
-			if (words.length > 0 && phrases.length > 0) {
-				if (testWords.length > testPhrases.length) words.pop();
-				else phrases.pop();
-			} else if (words.length > 0) {
-				words.pop();
-			} else if (phrases.length > 0) {
-				phrases.pop();
-			} else {
-				break; // Failsafe
-			}
-		}
-
-		// Sync to the server
-		const globalWindow = window as any;
-		const player = globalWindow.Player;
-
-		if (player) {
-			if (!player.ExtensionSettings) player.ExtensionSettings = {};
-			player.ExtensionSettings.CRABS = JSON.stringify(serverPayload);
-
-			if (typeof globalWindow.ServerPlayerExtensionSettingsSync === "function") {
-				globalWindow.ServerPlayerExtensionSettingsSync("CRABS");
-			}
-		}
-
-		// Context-Aware User Feedback
-		if (hitCapacityLimit && hadInvalidItems) {
-			Notification.send({
-				message: "Cloud Sync: Dropped invalid long strings AND reached 8KB storage limit. Excess kept local.",
-				title: "CRABS Storage"
-			});
-		} else if (hitCapacityLimit) {
-			Notification.send({
-				message: "Cloud Sync capacity reached (8KB). Excess words/phrases kept local only.",
-				title: "CRABS Storage"
-			});
-		} else if (hadInvalidItems) {
-			Notification.send({
-				message: "Cloud Sync: Dropped individual words/phrases that exceeded character limits. Kept local.",
-				title: "CRABS Storage"
-			});
-		}
-	}
-
-	private deleteServerData(): void {
-		const globalWindow = window as any;
-
-		try {
-			const player = globalWindow.Player;
-
-			if (player) {
-				// Ensure the object exists so we don't throw a null reference error
-				if (!player.ExtensionSettings) player.ExtensionSettings = {};
-
-				// Set to an empty string instead of using 'delete'. 
-				// This clears the data on the server without triggering the WCE 'undefined' crash.
-				player.ExtensionSettings.CRABS = "";
-
-				// Sync the cleared data using the native modern function
-				if (typeof globalWindow.ServerPlayerExtensionSettingsSync === "function") {
-					globalWindow.ServerPlayerExtensionSettingsSync("CRABS");
-				}
-				// Fallback for older BC versions just in case
-				else if (typeof globalWindow.ServerAccountUpdate?.QueueData === "function") {
-					globalWindow.ServerAccountUpdate.QueueData({
-						ExtensionSettings: player.ExtensionSettings
-					}, true);
-				}
-			}
-
-			// Toggle Local Only mode on so it doesn't instantly resync
-			this.data.localOnlyMode = true;
-			localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
-
-			// Refresh the UI to show the checkbox state change
-			this.layout.updateDOM(this.isMenuOpen);
-
-			// Success notification
-			Notification.send({ message: "Server save successfully cleared!" });
-		} catch (e: any) {
-			console.error("Failed to delete server data", e);
-
-			// Print the specific error message to the game's notification system
-			const errorMessage = e instanceof Error ? e.message : "Unknown error";
-			Notification.send({ message: `Clear failed: ${errorMessage}`, title: "CRABS Error" });
-		}
-	}
-
-	/**
-	 * Strips out any ghost data from old or renamed variables
-	 */
-	private sanitizeData(loadedData: any): any {
-		const cleanData: any = { ...DEFAULT_SETTINGS };
-
-		// Only copy over keys that actually exist in the current DEFAULT_SETTINGS
-		for (const key of Object.keys(DEFAULT_SETTINGS)) {
-			if (loadedData.hasOwnProperty(key)) {
-				cleanData[key] = loadedData[key];
-			}
-		}
-
-		// Preserve the timestamp
-		if (loadedData.lastSaved) {
-			cleanData.lastSaved = loadedData.lastSaved;
-		}
-
-		return cleanData;
-	}
-
-	private exportConfig(): void {
-		try {
-			const str = JSON.stringify(this.data);
-			const encoded = btoa(str);
-			navigator.clipboard.writeText(encoded);
-
-			Notification.send({ message: "Config copied to clipboard!" });
-		} catch (e) {
-			console.error("Export failed", e);
-			Notification.send({ message: "Failed to copy config to clipboard.", title: "CRABS Error" });
-		}
-	}
-
-	private importConfig(): void {
-		const globalWindow = window as any;
-
-		try {
-			// Ask the user to paste the string manually to bypass browser clipboard blocks
-			const text = globalWindow.prompt("Paste your CRABS settings string here:", "");
-
-			// If they clicked Cancel or left it empty, abort gracefully
-			if (!text) return;
-
-			const decoded = atob(text);
-			const imported = JSON.parse(decoded);
-
-			if (typeof imported === 'object' && 'showBanner' in imported) {
-				// Ensure the imported config gets a fresh timestamp so the server accepts it
-				imported.lastSaved = Date.now();
-
-				// Sanitize to strip any ghost data before applying
-				this.data = this.sanitizeData(imported);
-				this.save();
-				this.layout.updateDOM(this.isMenuOpen);
-
-				Notification.send({ message: "Config imported successfully!" });
-			} else {
-				Notification.send({ message: "Import failed. Unrecognized settings format.", title: "CRABS Error" });
-			}
-		} catch (e) {
-			console.error("Import failed", e);
-			Notification.send({ message: "Import failed. Invalid or corrupted string.", title: "CRABS Error" });
-		}
-	}
-
-	private isRestricted(): boolean { return (window as any).Player?.IsRestrained?.() || false; }
-
-	private buildRegistry(): void {
-		const isDrawerDisabled = () => !this.data.enableDrawer;
-
-		const hardcoreLock = (settingName: string) => {
-			return this.isRestricted() && this.data.lockImmersive && (settingName === "lockImmersive" || this.data[settingName]);
-		};
-
-		const createCheck = (cat: ComponentCategory, setting: string, label: string, hint: string, indent = 0, extraDisable?: () => boolean, onChange?: (val: boolean) => void) => {
-			// Only apply the hardcore lock to settings in the Immersion tab
-			const isDisabled = () => (cat === "Immersion" && hardcoreLock(setting)) || (extraDisable ? extraDisable() : false);
-
-			const getVal = () => this.data[setting];
-			const setVal = (val: boolean) => {
-				this.data[setting] = val;
-				if (onChange) onChange(val);
-				this.save();
-			};
-
-			this.registry.push({
-				category: cat, indent,
-				widget: new CheckboxWidget(label, hint, isDisabled, getVal, setVal)
-			});
-		};
-
-		const createInput = (cat: ComponentCategory, setting: string, label: string, hint: string, inputType: "text" | "color", indent = 0, extraDisable?: () => boolean) => {
-			const isDisabled = () => extraDisable ? extraDisable() : false;
-			const getVal = () => this.data[setting];
-			const setVal = (val: string) => { this.data[setting] = val; this.save(); };
-
-			this.registry.push({
-				category: cat, indent,
-				widget: new InputWidget(label, hint, isDisabled, `CRABS_Input_${setting}`, inputType, getVal, setVal)
-			});
-		};
-
-		const createTextArea = (cat: ComponentCategory, setting: string, label: string, hint: string, indent = 0, extraDisable?: () => boolean) => {
-			const isDisabled = () => extraDisable ? extraDisable() : false;
-			const getVal = () => this.data[setting];
-			const setVal = (val: string) => { this.data[setting] = val; this.save(); };
-
-			this.registry.push({
-				category: cat, indent,
-				widget: new TextAreaWidget(label, hint, isDisabled, `CRABS_Input_${setting}`, getVal, setVal)
-			});
-		};
-
-		const createButton = (cat: ComponentCategory, label: string, hint: string, onClick: () => void, indent = 0) => {
-			this.registry.push({
-				category: cat, indent,
-				widget: new ButtonWidget(label, hint, onClick)
-			});
-		};
-
-		const getBindString = (bindId: string) => {
-			const globalWindow = window as any;
-			const bind = globalWindow.KeyManager?.getKeybinding(bindId);
-
-			if (!bind || !bind.keyCombo) return "Unbound";
-
-			const mods = Array.from(bind.keyCombo.modifiers || []).join('+');
-			let keyText = "";
-
-			if (bind.keyCombo.key) {
-				if (globalWindow.KeybindingManager && globalWindow.KeybindingManager.ASCIIKeyboardMap) {
-					keyText = globalWindow.KeybindingManager.ASCIIKeyboardMap[bind.keyCombo.key];
-				}
-				if (!keyText) {
-					keyText = bind.keyCombo.key.replace('Key', '').replace('Digit', '');
-				}
-			}
-			else if (bind.keyCombo.char) {
-				keyText = bind.keyCombo.char.toUpperCase();
-			}
-
-			if (!keyText && !mods) return "Unbound";
-			return mods && keyText ? `${mods}+${keyText}` : (mods || keyText);
-		};
-
-		const createLabel = (cat: ComponentCategory, text: string | (() => string), hint: string = "", indent = 0) => {
-			this.registry.push({
-				category: cat, indent,
-				widget: new TextLabelWidget(text, hint)
-			});
-		};
-
-		// --- GENERAL ---
-		createCheck("General", "checkForUpdates", "Notify me about updates", "Periodically check for CRABS updates, and notify me.");
-		createCheck("General", "showBanner", "Show Banner on Entry", "Display info banner on room join.");
-		createCheck("General", "privacyModeFull", "Full-Screen Privacy Mode", "If enabled, the Privacy Mode hotkey blanks the entire screen instead of just the left side.");
-		createCheck("General", "enableFocusHalo", "Enable Focus Halo", "Show a pulsing halo effect on character avatars when you mouse over them in the roster or chat.");
-		createButton("General", "Edit Keybinds", "Open the game's Keybindings menu to change the Privacy Mode hotkey.", () => this.openNativeKeybindings());
-		createLabel("General", () => `Crabs drawer toggle: ${getBindString("crabs_drawer_toggle")}`, "", 1);
-		createLabel("General", () => `Privacy mode: ${getBindString("crabs_privacy_toggle")}`, "", 1);
-
-		// --- DRAWER ---
-		createCheck("Drawer", "enableDrawer", "Enable Drawer UI", "Enable the sliding drawer interface on the edge of the screen.", 0, undefined, (enabled) => {
-			if (!enabled) {
-				this.data.rosterOpensDrawer = false;
-				this.data.showDrawerTab = false;
-			}
-		});
-		createCheck("Drawer", "rosterOpensDrawer", "/roster toggles drawer", "Toggle drawer via /roster or /crabs commands.", 1, isDrawerDisabled, (enabled) => {
-			if (!enabled) this.data.showDrawerTab = true;
-		});
-		createCheck("Drawer", "showDrawerTab", "Show Drawer Tab", "Display the CRABS drawer tab on the edge of the screen.", 2, () => isDrawerDisabled() || !this.data.rosterOpensDrawer, (enabled) => {
-			if (!enabled) this.data.animatedCrabsLogo = false;
-		});
-		createCheck("Drawer", "animatedCrabsLogo", "Animated Tab Logo", "Use the animated logo when performance is optimal.", 3, () => isDrawerDisabled() || !this.data.showDrawerTab);
-		createCheck("Drawer", "compactDrawer", "Compact Height", "Drawer has a 77% height limit.", 1, isDrawerDisabled);
-		createCheck("Drawer", "closeDrawerOnWhisper", "Auto-stow on Whisper+", "Close drawer after sending a whisper+ message.", 1, isDrawerDisabled);
-		createCheck("Drawer", "closeDrawerOnChat", "Auto-stow on Chat", "Close drawer after sending a message.", 1, isDrawerDisabled);
-		createCheck("Drawer", "pageFocusHover", "Focus follows mouse", "When you mouse over a player's card, change the page they are on.", 1, isDrawerDisabled);
-		createCheck("Drawer", "autoScrollRoster", "Auto-Scroll drawer", "Automatically scroll the drawer roster to the character matching the avatar your mouse is over.", 1, isDrawerDisabled);
-
-		// --- IMMERSION ---
-		createCheck("Immersion", "lockImmersive", "Hardcore Lock", "Locks settings ON while bound.");
-		createCheck("Immersion", "immersiveBlind", "Respect Blindness", "Blurred roster when blind.", 1);
-		createCheck("Immersion", "immersiveGag", "Respect Gags", "No Whisper+ when gagged.", 1);
-		createCheck("Immersion", "respectBcxRules", "Respect BCX Rules", "BCX integration.", 1);
-
-		// --- MAPS ---
-		createCheck("Maps", "showMapCompass", "Show Map Compass", "Show a directional arrow on map.");
-		createCheck("Maps", "mapSuperZoom", "SuperZoom", "Unlock map zoom limits.", 0, () => {
-			const perceptionValue = (window as any).ChatRoomMapViewPerceptionRangeMax;
-			return perceptionValue !== undefined && perceptionValue !== 7 && perceptionValue !== 50;
-		}, (_enabled) => {
-			// Trigger the game state sync immediately when toggled
-			this.syncGameState();
-		});
-
-		// --- CHAT ---
-		createCheck("Chat", "highlightMentions", "Highlight Mentions", "Highlights chat messages containing your name or nickname.");
-		createCheck("Chat", "capitalizeNames", "Auto-Capitalize My Name", "Forces the first letter of your name(s) to be capitalized when highlighted.", 1, () => !this.data.highlightMentions);
-		createCheck("Chat", "colorMatchNames", "Inline Name Coloring", "Colors your name in highlighted messages to match your character's actual label color.", 1, () => !this.data.highlightMentions);
-		createInput("Chat", "customHighlightWords", "Custom Words", "Comma-separated list of extra words to trigger highlights.", "text", 1, () => !this.data.highlightMentions);
-		createTextArea("Chat", "ignorePhrases", "Exclusion Phrases", "One phrase per line. Use * as a wildcard (e.g., 'pick* a rose').", 1, () => !this.data.highlightMentions);
-		createInput("Chat", "highlightColor", "Highlight Color", "Pick a custom color for chat highlights.", "color", 1, () => !this.data.highlightMentions);
-		createCheck("Chat", "chatLogHover", "Chat Log Hover Links", "Mousing over names in the chat log triggers the roster focus halo and map compass.");
-		createCheck("Chat", "autoBeepOnLeave", "Whisper+ Autoelevate to Beep", "Attempt to send Whisper+ as a beep if a friend leaves the room before you hit send.");
-
-		// --- CONFIG MANAGEMENT ---
-		createCheck("Config", "localOnlyMode", "Disable Cloud Sync", "If checked, settings are only saved to this browser and will not sync across your devices.");
-		createLabel("Config", () => {
-			if (this.data.localOnlyMode) return "Cloud Storage: Disabled (Local Only)";
-
-			const size = this.getCloudPayloadSize();
-			const limit = this.MAX_SERVER_PAYLOAD || 8000;
-			const percent = Math.max(0, Math.min(100, Math.round((size / limit) * 100)));
-
-			let status = "🟢";
-			if (size > limit) status = "🔴 (Will truncate on save)";
-			else if (percent > 85) status = "🟡 (Nearing capacity)";
-
-			return `Cloud Storage: ${size} / ${limit} bytes [${percent}%] ${status}`;
-		}, "Shows how much server allowance is used. Exceeding this will truncate new items form the server sync.", 1);
-		createButton("Config", "Delete Server Save", "Wipes your CRABS settings from the game server.", () => this.deleteServerData());
-		createButton("Config", "Export to Clipboard", "Copy your settings string to share or backup.", () => this.exportConfig());
-		createButton("Config", "Import from Clipboard", "Paste a settings string to overwrite current config.", () => this.importConfig());
-	}
-
-	private handleWheel(event: WheelEvent): void {
-		if (!this.isMenuOpen) return;
-
-		const target = event.target as HTMLElement;
-		if (!target || target.id !== "MainCanvas") return;
-
-		const globalWindow = window as any;
-		if (globalWindow.MouseX >= 500 && globalWindow.MouseX <= 1780 && globalWindow.MouseY >= 180 && globalWindow.MouseY <= 900) {
-			if (event.cancelable) event.preventDefault();
-			if (event.deltaY > 0) this.layout.scrollOffset = Math.min(this.layout.maxScroll, this.layout.scrollOffset + 100);
-			else if (event.deltaY < 0) this.layout.scrollOffset = Math.max(0, this.layout.scrollOffset - 100);
-			this.layout.updateDOM(this.isMenuOpen);
-		}
-	}
-
-	public draw(): void {
-		const canvasContext = (document.getElementById("MainCanvas") as HTMLCanvasElement)?.getContext("2d");
-		if (!canvasContext) return;
-		const globalWindow = window as any;
-
-		canvasContext.save();
-		try {
-			this.layout.draw(canvasContext, this.showResetConfirm);
-
-			if (this.showResetConfirm) {
-				globalWindow.DrawRect(0, 0, 2000, 1000, "#000000AA");
-				globalWindow.DrawRect(700, 350, 600, 300, "#222222");
-				globalWindow.DrawEmptyRect(700, 350, 600, 300, "White");
-				canvasContext.textAlign = "center";
-				globalWindow.DrawText("Restore Default Settings?", 1000, 430, "White", "");
-				globalWindow.DrawButton(750, 500, 200, 60, "Confirm", "White", "");
-				globalWindow.DrawButton(1050, 500, 200, 60, "Cancel", "White", "");
-				globalWindow.DrawButton(1815, 75, 90, 90, "", "White", "Icons/Exit.png", "Back");
-
-				const isInChat = typeof ChatRoomData !== "undefined" && ChatRoomData !== null;
-				globalWindow.DrawButton(1710, 75, 90, 90, "", isInChat ? "White" : "#888888", "Icons/Chat.png", isInChat ? "Return to Chat" : "Not in a Chat Room");
-				globalWindow.DrawButton(1605, 75, 90, 90, "", "#888888", "Icons/Reset.png", "Restore Defaults");
-			}
-		} finally {
-			canvasContext.restore();
-		}
-	}
-
-	public click(): void {
-		const globalWindow = window as any;
-
-		if (this.showResetConfirm) {
-			if (globalWindow.MouseIn(750, 500, 200, 60)) {
-				this.data = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-				this.save();
-				this.syncGameState();
-
-				for (const key of Object.keys(this.data)) {
-					const domElement = document.getElementById(`CRABS_Input_${key}`) as HTMLInputElement;
-					if (domElement) domElement.value = this.data[key];
-				}
-
-				this.showResetConfirm = false;
-				this.layout.updateDOM(this.isMenuOpen);
-			} else if (globalWindow.MouseIn(1050, 500, 200, 60)) {
-				this.showResetConfirm = false;
-				this.layout.updateDOM(this.isMenuOpen);
-			} else if (globalWindow.MouseIn(1815, 75, 90, 90)) {
-				this.showResetConfirm = false;
-				this.isMenuOpen = false;
-				this.layout.updateDOM(false);
-
-				for (const key of Object.keys(this.data)) {
-					globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
-				}
-
-				globalWindow.PreferenceMessage = "";
-				globalWindow.PreferenceSubscreenExtensionsClear?.();
-				globalWindow.PreferenceOpenSubscreen?.("Extensions");
-			} else if (globalWindow.MouseIn(1710, 75, 90, 90) && typeof ChatRoomData !== "undefined" && ChatRoomData !== null) {
-				this.showResetConfirm = false;
-				this.isMenuOpen = false;
-				this.layout.updateDOM(false);
-
-				for (const key of Object.keys(this.data)) {
-					globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
-				}
-
-				globalWindow.CommonSetScreen("Online", "ChatRoom");
-				globalWindow.PreferenceMessage = "";
-				globalWindow.PreferenceSubscreenExtensionsClear?.();
-			}
-			return;
-		}
-
-		const clickedExit = globalWindow.MouseIn(1815, 75, 90, 90);
-		const clickedChat = globalWindow.MouseIn(1710, 75, 90, 90) && typeof ChatRoomData !== "undefined" && ChatRoomData !== null;
-		const clickedReset = globalWindow.MouseIn(1605, 75, 90, 90);
-
-		if (clickedReset) {
-			this.showResetConfirm = true;
-			this.layout.updateDOM(false);
-			return;
-		}
-
-		if (clickedExit || clickedChat) {
-			this.isMenuOpen = false;
-			this.layout.updateDOM(false);
-
-			if (clickedChat) {
-				globalWindow.CommonSetScreen("Online", "ChatRoom");
-			}
-
-			globalWindow.PreferenceSubscreenExtensionsClear?.();
-			return;
-		}
-
-		if (this.layout.click(globalWindow.MouseX, globalWindow.MouseY)) {
-			this.layout.updateDOM(this.isMenuOpen);
-		}
-	}
-
-	public syncGameState(): void {
-		const perceptionValue = (window as any).ChatRoomMapViewPerceptionRangeMax;
-		if (perceptionValue !== undefined && perceptionValue !== 7 && perceptionValue !== 50) return;
-		(window as any).ChatRoomMapViewPerceptionRangeMax = this.data.mapSuperZoom ? 50 : 7;
-	}
-
-	private registerExtension(): void {
-		const globalWindow = window as any;
-
-		CRABS_Base.subscreenDef = {
-			Identifier: "CRABS",
-			ButtonText: "CRABS",
-			Image: "https://sin-1337.github.io/CRABS/images/CRABS_Logo.png",
-			click: () => this.click(),
-			run: () => this.draw(),
-			load: () => {
-				this.isMenuOpen = true;
-				this.showResetConfirm = false;
-				this.layout.updateDOM(true);
-
-				// Hide the native base game header
-				document.getElementById("preference-subscreen-hgroup")?.style.setProperty("display", "none", "important");
-			},
-			exit: () => {
-				this.isMenuOpen = false;
-				this.layout.updateDOM(false);
-
-				for (const key of Object.keys(this.data)) {
-					globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
-				}
-
-				globalWindow.PreferenceMessage = "";
-				globalWindow.PreferenceSubscreenExtensionsClear?.();
-				globalWindow.PreferenceOpenSubscreen?.("Extensions");
-				return false;
-			}
-		};
-
-		const registerHook = () => {
-			if (globalWindow.PreferenceRegisterExtensionSetting) {
-				globalWindow.PreferenceRegisterExtensionSetting(CRABS_Base.subscreenDef);
-			} else {
-				setTimeout(registerHook, 1000);
-			}
-		};
-		registerHook();
-	}
-
-	public openNativeKeybindings(): void {
-		const globalWindow = window as any;
-
-		this.isMenuOpen = false;
-		this.layout.updateDOM(false);
-		for (const key of Object.keys(this.data)) {
-			globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
-		}
-
-		globalWindow.ElementRemove?.("InputSearch");
-		globalWindow.PreferenceMessage = "";
-		if (typeof globalWindow.PreferenceSubscreenExtensionsClear === "function") {
-			globalWindow.PreferenceSubscreenExtensionsClear();
-		}
-
-		if (typeof globalWindow.PreferenceOpenSubscreen === "function") {
-			globalWindow.PreferenceOpenSubscreen("Keybindings");
-		} else {
-			globalWindow.PreferenceSubscreen = "Keybindings";
-			if (typeof globalWindow.PreferenceSubscreenKeybindingsLoad === "function") {
-				globalWindow.PreferenceSubscreenKeybindingsLoad();
-			}
-		}
-	}
+  public static instance: Settings;
+  public static onLanguageChanged?: (newLang: string) => void;
+
+  /** Active configuration state dictionary. */
+  public data: any;
+
+  /** Maximum allowed byte length for cloud synchronization payloads. */
+  private readonly MAX_SERVER_PAYLOAD = 8000;
+
+  /** Layout engine coordinating setting tabs, widgets, and scroll states. */
+  private layout: LayoutEngine;
+
+  /** Array of instantiated and categorized settings widgets. */
+  private registry: ConfiguredWidget[] = [];
+
+  /** Indicates whether the CRABS preference subscreen is currently open. */
+  private isMenuOpen: boolean = false;
+
+  /** Controls display of the modal reset confirmation prompt. */
+  private showResetConfirm: boolean = false;
+
+  /** Root key used for localStorage persistence. */
+  private readonly STORAGE_KEY = "CRABS_Settings";
+
+  /** Cached active pointer ID for scroll gestures. */
+  private activePointerId: number | null = null;
+
+  /**
+   * Initializes the settings module, loads local settings, triggers cloud
+   * synchronization, hooks account login events, registers the canvas GUI,
+   * and binds pointer and mousewheel listeners.
+   *
+   * @param CRABS - Instantiated ModSDK API bridge.
+   */
+  constructor(CRABS: ModSDKModAPI) {
+    super(CRABS, "settings", locales);
+    Settings.instance = this;
+
+    this.data = this.loadLocal();
+    window.CRABS_Settings = this.data;
+    setLanguageOverride(this.data.languageOverride);
+
+    this.syncFromServer();
+
+    this.CRABS.hookFunction("LoginResponse", 0, (args, next) => {
+      const result = next(args);
+      try {
+        this.data = this.loadLocal();
+        window.CRABS_Settings = this.data;
+        setLanguageOverride(this.data.languageOverride);
+        this.syncFromServer();
+      } catch (err) {
+        console.error("[CRABS] Error in LoginResponse settings sync:", err);
+      }
+      return result;
+    });
+
+    this.buildRegistry();
+    this.layout = new LayoutEngine(this.registry);
+
+    this.registerExtension();
+    this.bindInputListeners();
+  }
+
+  /**
+   * Attaches pointer, touch, and wheel event handlers to the window and canvas.
+   *
+   * @private
+   */
+  private bindInputListeners(): void {
+    window.addEventListener("wheel", this.handleWheel.bind(this), {
+      passive: false,
+    });
+
+    const canvas = document.getElementById("MainCanvas");
+    if (canvas) {
+      canvas.addEventListener(
+        "pointerdown",
+        this.handlePointerDown.bind(this),
+        { passive: false },
+      );
+      canvas.addEventListener(
+        "pointermove",
+        this.handlePointerMove.bind(this),
+        { passive: false },
+      );
+      canvas.addEventListener("pointerup", this.handlePointerUp.bind(this), {
+        passive: false,
+      });
+      canvas.addEventListener(
+        "pointercancel",
+        this.handlePointerCancel.bind(this),
+        { passive: false },
+      );
+    }
+  }
+
+  /**
+   * Translates client pointer coordinates into game canvas internal coordinates.
+   *
+   * @private
+   * @param event - DOM PointerEvent.
+   * @returns Normalized canvas coordinates.
+   */
+  private getCanvasCoordinates(event: PointerEvent): { x: number; y: number } {
+    const canvas = document.getElementById("MainCanvas") as HTMLCanvasElement;
+    if (!canvas) {
+      return { x: event.clientX, y: event.clientY };
+    }
+
+    const rect = canvas.getBoundingClientRect();
+    const scaleX = (canvas.width || 2000) / rect.width;
+    const scaleY = (canvas.height || 1000) / rect.height;
+
+    return {
+      x: (event.clientX - rect.left) * scaleX,
+      y: (event.clientY - rect.top) * scaleY,
+    };
+  }
+
+  /**
+   * Handles pointerdown interactions, initializing drag scrolling inside the viewport.
+   * Differentiates between touch gestures and mouse clicks.
+   *
+   * @private
+   * @param event - DOM PointerEvent.
+   */
+  private handlePointerDown(event: PointerEvent): void {
+    if (!this.isMenuOpen || this.showResetConfirm) return;
+
+    const coords = this.getCanvasCoordinates(event);
+
+    // Permit mouse dragging ONLY on the scrollbar track/thumb
+    if (event.pointerType === "mouse") {
+      const isOverScrollbar =
+        coords.x >= this.layout.SCROLLBAR.x &&
+        coords.x <= this.layout.SCROLLBAR.x + this.layout.SCROLLBAR.w &&
+        coords.y >= this.layout.SCROLLBAR.y &&
+        coords.y <= this.layout.SCROLLBAR.y + this.layout.SCROLLBAR.h;
+
+      if (!isOverScrollbar) return;
+    }
+
+    const canvas = event.currentTarget as HTMLElement | null;
+    if (canvas && typeof canvas.setPointerCapture === "function") {
+      try {
+        canvas.setPointerCapture(event.pointerId);
+      } catch {}
+    }
+
+    this.activePointerId = event.pointerId;
+    this.layout.startDrag(coords.x, coords.y);
+  }
+
+  /**
+   * Handles pointermove interactions, recalculating offsets while dragging.
+   *
+   * @private
+   * @param event - DOM PointerEvent.
+   */
+  private handlePointerMove(event: PointerEvent): void {
+    if (
+      !this.isMenuOpen ||
+      !this.layout.isDragging ||
+      this.activePointerId !== event.pointerId
+    ) {
+      return;
+    }
+
+    if (event.cancelable) event.preventDefault();
+
+    const coords = this.getCanvasCoordinates(event);
+    if (this.layout.onDrag(coords.x, coords.y)) {
+      this.layout.updateDOM(this.isMenuOpen);
+    }
+  }
+
+  /**
+   * Finalizes active pointer drag operations and releases capture.
+   *
+   * @private
+   * @param event - DOM PointerEvent.
+   */
+  private handlePointerUp(event: PointerEvent): void {
+    if (!this.isMenuOpen || this.activePointerId !== event.pointerId) return;
+
+    const canvas = event.currentTarget as HTMLElement | null;
+    if (canvas && typeof canvas.releasePointerCapture === "function") {
+      try {
+        canvas.releasePointerCapture(event.pointerId);
+      } catch {}
+    }
+
+    this.activePointerId = null;
+    this.layout.endDrag();
+  }
+
+  /**
+   * Resets drag states when a gesture is cancelled by the browser.
+   *
+   * @private
+   * @param event - DOM PointerEvent.
+   */
+  private handlePointerCancel(event: PointerEvent): void {
+    if (this.activePointerId !== event.pointerId) return;
+
+    const canvas = event.currentTarget as HTMLElement | null;
+    if (canvas && typeof canvas.releasePointerCapture === "function") {
+      try {
+        canvas.releasePointerCapture(event.pointerId);
+      } catch {}
+    }
+
+    this.activePointerId = null;
+    this.layout.endDrag();
+    this.layout.resetGestureState();
+  }
+
+  /**
+   * Generates a storage key scoped to the logged-in player's member number
+   * to support multiple accounts on the same browser.
+   *
+   * @private
+   * @returns Scoped localStorage key.
+   */
+  private getStorageKey(): string {
+    const memberNumber = window.Player?.MemberNumber;
+    return memberNumber
+      ? `${this.STORAGE_KEY}_${memberNumber}`
+      : this.STORAGE_KEY;
+  }
+
+  /**
+   * Loads and sanitizes configuration data from localStorage.
+   * Defensively catches SyntaxErrors on corrupt local data and reverts to baseline defaults.
+   *
+   * @private
+   * @returns Cleaned settings object or default values if uninitialized or corrupted.
+   */
+  private loadLocal(): any {
+    try {
+      const saved = localStorage.getItem(this.getStorageKey());
+      if (saved) {
+        return this.sanitizeData(JSON.parse(saved));
+      }
+    } catch (e) {
+      console.warn(
+        "[CRABS] Corrupt settings in localStorage, reverting to defaults:",
+        e,
+      );
+    }
+    return { ...DEFAULT_SETTINGS };
+  }
+
+  /**
+   * Calculates the JSON-serialized byte length of settings that deviate
+   * from default values for cloud storage budget tracking.
+   *
+   * @private
+   * @returns Serialized cloud payload character count.
+   */
+  private getCloudPayloadSize(): number {
+    if (this.data.localOnlyMode) return 0;
+
+    try {
+      const serverPayload: any = {
+        lastSaved: this.data.lastSaved || Date.now(),
+      };
+
+      for (const key of Object.keys(this.data)) {
+        if (key === "lastSaved") continue;
+
+        if (this.data[key] !== DEFAULT_SETTINGS[key] && this.data[key] !== "") {
+          serverPayload[key] = this.data[key];
+        }
+      }
+
+      return JSON.stringify(serverPayload).length;
+    } catch {
+      return 0;
+    }
+  }
+
+  /**
+   * Synchronizes settings from the native player extension storage if cloud
+   * data is newer than local timestamps and local-only mode is disabled.
+   * Safely isolates JSON parsing crashes from malformed server extensions.
+   *
+   * @private
+   */
+  private async syncFromServer(): Promise<void> {
+    if (this.data.localOnlyMode) return;
+
+    try {
+      const globalWindow = window;
+      const player = globalWindow.Player;
+
+      if (
+        !player ||
+        !player.ExtensionSettings ||
+        !player.ExtensionSettings.CRABS
+      ) {
+        return;
+      }
+
+      const rawServerData = player.ExtensionSettings.CRABS;
+      let serverData = null;
+
+      if (typeof rawServerData === "string") {
+        serverData = JSON.parse(rawServerData);
+      } else if (typeof rawServerData === "object" && rawServerData !== null) {
+        serverData = rawServerData;
+      }
+
+      if (serverData) {
+        const serverTime = serverData.lastSaved || 0;
+        const localTime = this.data.lastSaved || 0;
+
+        if (serverTime > localTime) {
+          const mergedData = { ...DEFAULT_SETTINGS, ...serverData };
+          mergedData.localOnlyMode = this.data.localOnlyMode;
+
+          this.data = this.sanitizeData(mergedData);
+          window.CRABS_Settings = this.data;
+          setLanguageOverride(this.data.languageOverride);
+
+          localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
+
+          if (this.layout) this.layout.updateDOM(this.isMenuOpen);
+        }
+      }
+    } catch (e) {
+      console.warn("[CRABS] Failed to parse sync settings from server:", e);
+    }
+  }
+
+  /**
+   * Splits and validates delimited string lists (e.g. keywords, ignore phrases)
+   * against item length constraints.
+   *
+   * @private
+   * @param raw - Delimited raw string input.
+   * @param delimiter - Separator character or sequence.
+   * @param maxItemLength - Maximum permitted characters per entry.
+   * @returns Parsed valid items and an indicator if oversized entries were removed.
+   */
+  private sanitizeList(
+    raw: string,
+    delimiter: string,
+    maxItemLength: number,
+  ): { items: string[]; dropped: boolean } {
+    if (!raw || typeof raw !== "string") return { items: [], dropped: false };
+
+    const original = raw
+      .split(delimiter)
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0);
+
+    const valid = original.filter((item) => item.length <= maxItemLength);
+
+    return {
+      items: valid,
+      dropped: original.length > valid.length,
+    };
+  }
+
+  /**
+   * Persists active settings to localStorage and synchronizes non-default
+   * settings to the game account server within payload size limits.
+   * Wrapped in error boundaries to avoid interrupting game routines on I/O issues.
+   */
+  public save(): void {
+    try {
+      this.data.lastSaved = Date.now();
+      window.CRABS_Settings = this.data;
+      localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
+
+      if (this.data.localOnlyMode) return;
+
+      const serverPayload: any = { lastSaved: this.data.lastSaved };
+
+      const wordsData = this.sanitizeList(
+        this.data.customHighlightWords,
+        ",",
+        60,
+      );
+      const phrasesData = this.sanitizeList(this.data.ignorePhrases, "\n", 250);
+
+      let words = wordsData.items;
+      let phrases = phrasesData.items;
+      const hadInvalidItems = wordsData.dropped || phrasesData.dropped;
+
+      let hitCapacityLimit = false;
+
+      for (const key of Object.keys(this.data)) {
+        if (
+          key === "lastSaved" ||
+          key === "customHighlightWords" ||
+          key === "ignorePhrases"
+        )
+          continue;
+        if (this.data[key] !== DEFAULT_SETTINGS[key] && this.data[key] !== "") {
+          serverPayload[key] = this.data[key];
+        }
+      }
+
+      while (true) {
+        const testWords = words.join(",");
+        const testPhrases = phrases.join("\n");
+
+        if (testWords && testWords !== DEFAULT_SETTINGS.customHighlightWords) {
+          serverPayload.customHighlightWords = testWords;
+        } else {
+          delete serverPayload.customHighlightWords;
+        }
+
+        if (testPhrases && testPhrases !== DEFAULT_SETTINGS.ignorePhrases) {
+          serverPayload.ignorePhrases = testPhrases;
+        } else {
+          delete serverPayload.ignorePhrases;
+        }
+
+        const payloadSize = JSON.stringify(serverPayload).length;
+        if (payloadSize <= this.MAX_SERVER_PAYLOAD) break;
+
+        hitCapacityLimit = true;
+
+        if (words.length > 0 && phrases.length > 0) {
+          if (testWords.length > testPhrases.length) words.pop();
+          else phrases.pop();
+        } else if (words.length > 0) {
+          words.pop();
+        } else if (phrases.length > 0) {
+          phrases.pop();
+        } else {
+          break;
+        }
+      }
+
+      const globalWindow = window;
+      const player = globalWindow.Player;
+
+      if (player) {
+        if (!player.ExtensionSettings) player.ExtensionSettings = {};
+        player.ExtensionSettings.CRABS = JSON.stringify(serverPayload);
+
+        if (
+          typeof globalWindow.ServerPlayerExtensionSettingsSync === "function"
+        ) {
+          globalWindow.ServerPlayerExtensionSettingsSync("CRABS");
+        }
+      }
+
+      if (hitCapacityLimit && hadInvalidItems) {
+        Notification.send({
+          message: this.t("settings.notifications.cloud_both_limit"),
+          title: "CRABS Storage",
+        });
+      } else if (hitCapacityLimit) {
+        Notification.send({
+          message: this.t("settings.notifications.cloud_capacity_limit"),
+          title: "CRABS Storage",
+        });
+      } else if (hadInvalidItems) {
+        Notification.send({
+          message: this.t("settings.notifications.cloud_invalid_items"),
+          title: "CRABS Storage",
+        });
+      }
+    } catch (saveErr) {
+      console.error("[CRABS] Error persisting settings:", saveErr);
+    }
+  }
+
+  /**
+   * Clears mod extension configuration data stored on the game server
+   * and switches the active profile into local-only mode.
+   *
+   * @private
+   */
+  private deleteServerData(): void {
+    const globalWindow = window;
+
+    try {
+      const player = globalWindow.Player;
+
+      if (player) {
+        if (!player.ExtensionSettings) player.ExtensionSettings = {};
+        player.ExtensionSettings.CRABS = "";
+
+        if (
+          typeof globalWindow.ServerPlayerExtensionSettingsSync === "function"
+        ) {
+          globalWindow.ServerPlayerExtensionSettingsSync("CRABS");
+        } else if (
+          typeof globalWindow.ServerAccountUpdate?.QueueData === "function"
+        ) {
+          globalWindow.ServerAccountUpdate.QueueData(
+            {
+              ExtensionSettings: player.ExtensionSettings,
+            },
+            true,
+          );
+        }
+      }
+
+      this.data.localOnlyMode = true;
+      localStorage.setItem(this.getStorageKey(), JSON.stringify(this.data));
+      this.layout.updateDOM(this.isMenuOpen);
+
+      Notification.send({
+        message: this.t("settings.notifications.server_cleared"),
+      });
+    } catch (e: any) {
+      console.error("[CRABS] Failed to delete server data", e);
+      const errorMessage = e instanceof Error ? e.message : "Unknown error";
+      Notification.send({
+        message: this.t("settings.notifications.server_clear_failed", {
+          error: errorMessage,
+        }),
+        title: "CRABS Error",
+      });
+    }
+  }
+
+  /**
+   * Filters unrecognized keys and ensures schema conformity against defaults.
+   * Validates non-null object shape.
+   *
+   * @private
+   * @param loadedData - Raw parsed configuration object.
+   * @returns Cleaned settings object containing only registered keys.
+   */
+  private sanitizeData(loadedData: any): any {
+    if (!loadedData || typeof loadedData !== "object") {
+      return { ...DEFAULT_SETTINGS };
+    }
+
+    const cleanData: any = { ...DEFAULT_SETTINGS };
+
+    for (const key of Object.keys(DEFAULT_SETTINGS)) {
+      if (Object.prototype.hasOwnProperty.call(loadedData, key)) {
+        cleanData[key] = loadedData[key];
+      }
+    }
+
+    if (typeof loadedData.lastSaved === "number") {
+      cleanData.lastSaved = loadedData.lastSaved;
+    }
+
+    return cleanData;
+  }
+
+  /**
+   * Encodes active configuration into a Base64 string and writes it to the clipboard.
+   *
+   * @private
+   */
+  private exportConfig(): void {
+    try {
+      const str = JSON.stringify(this.data);
+      const encoded = btoa(str);
+      navigator.clipboard.writeText(encoded);
+
+      Notification.send({
+        message: this.t("settings.notifications.config_exported"),
+      });
+    } catch (e) {
+      console.error("[CRABS] Export failed", e);
+      Notification.send({
+        message: this.t("settings.notifications.export_failed"),
+        title: "CRABS Error",
+      });
+    }
+  }
+
+  /**
+   * Prompts the user for a Base64 encoded configuration string, decodes it,
+   * validates its structure, and updates active settings.
+   *
+   * @private
+   */
+  private importConfig(): void {
+    const globalWindow = window;
+
+    try {
+      const text = globalWindow.prompt(
+        this.t("settings.notifications.import_prompt"),
+        "",
+      );
+
+      if (!text) return;
+
+      const decoded = atob(text.trim());
+      const imported = JSON.parse(decoded);
+
+      if (
+        typeof imported === "object" &&
+        imported !== null &&
+        "showBanner" in imported
+      ) {
+        imported.lastSaved = Date.now();
+        this.data = this.sanitizeData(imported);
+        setLanguageOverride(this.data.languageOverride);
+        this.save();
+        this.layout.updateDOM(this.isMenuOpen);
+
+        Notification.send({
+          message: this.t("settings.notifications.import_success"),
+        });
+      } else {
+        Notification.send({
+          message: this.t("settings.notifications.import_unrecognized"),
+          title: "CRABS Error",
+        });
+      }
+    } catch (e) {
+      console.error("[CRABS] Import failed", e);
+      Notification.send({
+        message: this.t("settings.notifications.import_invalid"),
+        title: "CRABS Error",
+      });
+    }
+  }
+
+  /**
+   * Checks whether the player character is currently bound or restrained.
+   *
+   * @private
+   * @returns True if restrained.
+   */
+  private isRestricted(): boolean {
+    return Boolean(window.Player?.IsRestrained?.());
+  }
+
+  /**
+   * Assembles and registers all settings widgets into categorized tab collections.
+   *
+   * @private
+   */
+  private buildRegistry(): void {
+    const isDrawerDisabled = () => !this.data.enableDrawer;
+
+    const hardcoreLock = (settingName: string) => {
+      return (
+        this.isRestricted() &&
+        this.data.lockImmersive &&
+        (settingName === "lockImmersive" || this.data[settingName])
+      );
+    };
+
+    const createCheck = (
+      cat: ComponentCategory,
+      setting: string,
+      labelKey: string | (() => string),
+      hintKey: string | (() => string),
+      indent = 0,
+      extraDisable?: () => boolean,
+      onChange?: (val: boolean) => void,
+    ) => {
+      const isDisabled = () =>
+        (cat === "Immersion" && hardcoreLock(setting)) ||
+        (extraDisable ? extraDisable() : false);
+
+      const getVal = () => (isDisabled() ? false : this.data[setting]);
+
+      const setVal = (val: boolean) => {
+        this.data[setting] = val;
+        if (onChange) onChange(val);
+        this.save();
+      };
+
+      const getLabel =
+        typeof labelKey === "function" ? labelKey : () => this.t(labelKey);
+      const getHint =
+        typeof hintKey === "function" ? hintKey : () => this.t(hintKey);
+
+      this.registry.push({
+        category: cat,
+        indent,
+        widget: new CheckboxWidget(
+          getLabel,
+          getHint,
+          isDisabled,
+          getVal,
+          setVal,
+        ),
+      });
+    };
+
+    const createSelect = (
+      cat: ComponentCategory,
+      setting: string,
+      labelKey: string,
+      hintKey: string,
+      getOptions: () => { value: string; text: string }[],
+      indent = 0,
+      extraDisable?: () => boolean,
+      onChange?: (val: string) => void,
+    ) => {
+      const isDisabled = () => (extraDisable ? extraDisable() : false);
+      const getVal = () => this.data[setting];
+      const setVal = (val: string) => {
+        this.data[setting] = val;
+        if (onChange) onChange(val);
+        this.save();
+      };
+
+      this.registry.push({
+        category: cat,
+        indent,
+        widget: new SelectWidget(
+          () => this.t(labelKey),
+          () => this.t(hintKey),
+          isDisabled,
+          `CRABS_Select_${setting}`,
+          getOptions,
+          getVal,
+          setVal,
+        ),
+      });
+    };
+
+    const createInput = (
+      cat: ComponentCategory,
+      setting: string,
+      labelKey: string,
+      hintKey: string,
+      inputType: "text" | "color",
+      indent = 0,
+      extraDisable?: () => boolean,
+    ) => {
+      const isDisabled = () => (extraDisable ? extraDisable() : false);
+      const getVal = () => this.data[setting];
+      const setVal = (val: string) => {
+        this.data[setting] = val;
+        this.save();
+      };
+
+      this.registry.push({
+        category: cat,
+        indent,
+        widget: new InputWidget(
+          () => this.t(labelKey),
+          () => this.t(hintKey),
+          isDisabled,
+          `CRABS_Input_${setting}`,
+          inputType,
+          getVal,
+          setVal,
+        ),
+      });
+    };
+
+    const createTextArea = (
+      cat: ComponentCategory,
+      setting: string,
+      labelKey: string,
+      hintKey: string,
+      indent = 0,
+      extraDisable?: () => boolean,
+    ) => {
+      const isDisabled = () => (extraDisable ? extraDisable() : false);
+      const getVal = () => this.data[setting];
+      const setVal = (val: string) => {
+        this.data[setting] = val;
+        this.save();
+      };
+
+      this.registry.push({
+        category: cat,
+        indent,
+        widget: new TextAreaWidget(
+          () => this.t(labelKey),
+          () => this.t(hintKey),
+          isDisabled,
+          `CRABS_Input_${setting}`,
+          getVal,
+          setVal,
+        ),
+      });
+    };
+
+    const createButton = (
+      cat: ComponentCategory,
+      labelKey: string,
+      hintKey: string,
+      onClick: () => void,
+      indent = 0,
+    ) => {
+      this.registry.push({
+        category: cat,
+        indent,
+        widget: new ButtonWidget(
+          () => this.t(labelKey),
+          () => this.t(hintKey),
+          onClick,
+        ),
+      });
+    };
+
+    const getBindString = (bindId: string) => {
+      try {
+        const globalWindow = window;
+        const bind = globalWindow.KeyManager?.getKeybinding?.(bindId);
+
+        if (!bind || !bind.keyCombo) return this.t("settings.general.unbound");
+
+        const mods = Array.from(bind.keyCombo.modifiers || []).join("+");
+        let keyText = "";
+
+        if ("key" in bind.keyCombo && bind.keyCombo.key) {
+          keyText =
+            globalWindow.KeybindingManager?.ASCIIKeyboardMap?.[
+              bind.keyCombo.key
+            ] ?? "";
+          if (!keyText) {
+            keyText = String(bind.keyCombo.key)
+              .replace("Key", "")
+              .replace("Digit", "");
+          }
+        } else if ("char" in bind.keyCombo && bind.keyCombo.char) {
+          keyText = bind.keyCombo.char.toUpperCase();
+        }
+
+        if (!keyText && !mods) return this.t("settings.general.unbound");
+        return mods && keyText ? `${mods}+${keyText}` : mods || keyText;
+      } catch {
+        return this.t("settings.general.unbound");
+      }
+    };
+
+    const createLabel = (
+      cat: ComponentCategory,
+      text: string | (() => string),
+      hint: string | (() => string) = "",
+      indent = 0,
+    ) => {
+      this.registry.push({
+        category: cat,
+        indent,
+        widget: new TextLabelWidget(text, hint),
+      });
+    };
+
+    // --- GENERAL ---
+    createSelect(
+      "General",
+      "languageOverride",
+      "settings.general.language_label",
+      "settings.general.language_hint",
+      () => [
+        { value: "auto", text: `🌐 ${this.t("settings.language.auto")}` },
+        { value: "en", text: `🇬🇧 ${this.t("settings.language.en")}` },
+        { value: "de", text: `🇩🇪 ${this.t("settings.language.de")}` },
+        { value: "fr", text: `🇫🇷 ${this.t("settings.language.fr")}` },
+        { value: "ru", text: `🇷🇺 ${this.t("settings.language.ru")}` },
+        { value: "cn", text: `🇨🇳 ${this.t("settings.language.cn")}` },
+        { value: "tw", text: `🇹🇼 ${this.t("settings.language.tw")}` },
+        { value: "uk", text: `🇺🇦 ${this.t("settings.language.uk")}` },
+      ],
+      0,
+      undefined,
+      (val) => {
+        setLanguageOverride(val);
+        this.layout.updateDOM(this.isMenuOpen);
+        Settings.onLanguageChanged?.(val);
+      },
+    );
+    createCheck(
+      "General",
+      "checkForUpdates",
+      "settings.general.check_updates_label",
+      "settings.general.check_updates_hint",
+    );
+    createCheck(
+      "General",
+      "enablePerformanceMode",
+      "settings.general.perf_mode_label",
+      "settings.general.perf_mode_hint",
+    );
+    createCheck(
+      "General",
+      "showBanner",
+      "settings.general.banner_label",
+      "settings.general.banner_hint",
+      0,
+      undefined,
+      () => {
+        this.layout.updateDOM(this.isMenuOpen);
+      },
+    );
+    createCheck(
+      "General",
+      "enableFocusHalo",
+      "settings.general.halo_label",
+      "settings.general.halo_hint",
+    );
+    createButton(
+      "General",
+      "settings.general.edit_keybinds_label",
+      "settings.general.edit_keybinds_hint",
+      () => this.openNativeKeybindings(),
+    );
+    createLabel(
+      "General",
+      () =>
+        this.t("settings.general.drawer_toggle_bind", {
+          bind: getBindString("crabs_drawer_toggle"),
+        }),
+      "",
+      1,
+    );
+    createLabel(
+      "General",
+      () =>
+        this.t("settings.general.privacy_half_bind", {
+          bind: getBindString("crabs_privacy_half"),
+        }),
+      "",
+      1,
+    );
+    createLabel(
+      "General",
+      () =>
+        this.t("settings.general.privacy_full_bind", {
+          bind: getBindString("crabs_privacy_full"),
+        }),
+      "",
+      1,
+    );
+
+    // --- DRAWER ---
+    createCheck(
+      "Drawer",
+      "enableDrawer",
+      "settings.drawer.enable_label",
+      "settings.drawer.enable_hint",
+      0,
+      undefined,
+      (enabled) => {
+        if (!enabled) {
+          this.data.rosterOpensDrawer = false;
+          this.data.showDrawerTab = false;
+        }
+      },
+    );
+    createCheck(
+      "Drawer",
+      "rosterOpensDrawer",
+      "settings.drawer.roster_cmd_label",
+      "settings.drawer.roster_cmd_hint",
+      1,
+      isDrawerDisabled,
+      (enabled) => {
+        if (!enabled) this.data.showDrawerTab = true;
+      },
+    );
+    createCheck(
+      "Drawer",
+      "showDrawerTab",
+      "settings.drawer.tab_label",
+      "settings.drawer.tab_hint",
+      2,
+      () => isDrawerDisabled() || !this.data.rosterOpensDrawer,
+      (enabled) => {
+        if (!enabled) this.data.animatedCrabsLogo = false;
+      },
+    );
+    createCheck(
+      "Drawer",
+      "animatedCrabsLogo",
+      "settings.drawer.animated_logo_label",
+      "settings.drawer.animated_logo_hint",
+      3,
+      () => isDrawerDisabled() || !this.data.showDrawerTab,
+    );
+    createCheck(
+      "Drawer",
+      "compactDrawer",
+      "settings.drawer.compact_label",
+      "settings.drawer.compact_hint",
+      1,
+      isDrawerDisabled,
+      () => {
+        Drawer.updateVisibility();
+      },
+    );
+    createCheck(
+      "Drawer",
+      "closeDrawerOnWhisper",
+      "settings.drawer.close_whisper_label",
+      "settings.drawer.close_whisper_hint",
+      1,
+      isDrawerDisabled,
+    );
+    createCheck(
+      "Drawer",
+      "closeDrawerOnChat",
+      "settings.drawer.close_chat_label",
+      "settings.drawer.close_chat_hint",
+      1,
+      isDrawerDisabled,
+    );
+    createCheck(
+      "Drawer",
+      "pageFocusHover",
+      "settings.drawer.focus_hover_label",
+      "settings.drawer.focus_hover_hint",
+      1,
+      isDrawerDisabled,
+    );
+    createCheck(
+      "Drawer",
+      "autoScrollRoster",
+      "settings.drawer.auto_scroll_label",
+      "settings.drawer.auto_scroll_hint",
+      1,
+      isDrawerDisabled,
+    );
+
+    // --- IMMERSION ---
+    createCheck(
+      "Immersion",
+      "lockImmersive",
+      "settings.immersion.lock_label",
+      "settings.immersion.lock_hint",
+    );
+    createCheck(
+      "Immersion",
+      "immersiveBlind",
+      "settings.immersion.blind_label",
+      "settings.immersion.blind_hint",
+      1,
+    );
+    createCheck(
+      "Immersion",
+      "immersiveGag",
+      "settings.immersion.gag_label",
+      "settings.immersion.gag_hint",
+      1,
+    );
+    createCheck(
+      "Immersion",
+      "respectBcxRules",
+      "settings.immersion.bcx_label",
+      "settings.immersion.bcx_hint",
+      1,
+    );
+
+    // --- MAPS ---
+    createCheck(
+      "Maps",
+      "showMapCompass",
+      () => {
+        const base = this.t("settings.maps.compass_label");
+        return this.isCompassBlocked()
+          ? `${base} [Disabled by room admin]`
+          : base;
+      },
+      () => {
+        return this.isCompassBlocked()
+          ? "Disabled: Room administrator has prohibited location and compass sharing."
+          : this.t("settings.maps.compass_hint");
+      },
+      0,
+      () => this.isCompassBlocked(),
+    );
+    createCheck(
+      "Maps",
+      "mapSuperZoom",
+      "settings.maps.superzoom_label",
+      "settings.maps.superzoom_hint",
+      0,
+      () => {
+        const perceptionValue = window
+          .ChatRoomMapViewPerceptionRangeMax;
+        return (
+          perceptionValue !== undefined &&
+          perceptionValue !== 7 &&
+          perceptionValue !== 50
+        );
+      },
+      (_enabled) => {
+        this.syncGameState();
+      },
+    );
+
+    // --- CHAT ---
+    createCheck(
+      "Chat",
+      "highlightMentions",
+      "settings.chat.mentions_label",
+      "settings.chat.mentions_hint",
+    );
+    createCheck(
+      "Chat",
+      "browserNotifications",
+      "settings.chat.notifications_label",
+      "settings.chat.notifications_hint",
+      1,
+      () => !this.data.highlightMentions,
+      (enabled) => {
+        if (
+          enabled &&
+          "Notification" in window &&
+          window.Notification.permission !== "granted"
+        ) {
+          window.Notification.requestPermission().then(
+            (permission: NotificationPermission) => {
+              if (permission !== "granted") {
+                this.data.browserNotifications = false;
+                this.save();
+              }
+            },
+          );
+        }
+      },
+    );
+    createCheck(
+      "Chat",
+      "capitalizeNames",
+      "settings.chat.caps_label",
+      "settings.chat.caps_hint",
+      1,
+      () => !this.data.highlightMentions,
+    );
+    createCheck(
+      "Chat",
+      "colorMatchNames",
+      "settings.chat.color_match_label",
+      "settings.chat.color_match_hint",
+      1,
+      () => !this.data.highlightMentions,
+    );
+    createInput(
+      "Chat",
+      "customHighlightWords",
+      "settings.chat.custom_words_label",
+      "settings.chat.custom_words_hint",
+      "text",
+      1,
+      () => !this.data.highlightMentions,
+    );
+    createTextArea(
+      "Chat",
+      "ignorePhrases",
+      "settings.chat.ignore_phrases_label",
+      "settings.chat.ignore_phrases_hint",
+      1,
+      () => !this.data.highlightMentions,
+    );
+    createInput(
+      "Chat",
+      "highlightColor",
+      "settings.chat.highlight_color_label",
+      "settings.chat.highlight_color_hint",
+      "color",
+      1,
+      () => !this.data.highlightMentions,
+    );
+    createCheck(
+      "Chat",
+      "autoBeepOnLeave",
+      "settings.chat.auto_beep_label",
+      "settings.chat.auto_beep_hint",
+    );
+    createCheck(
+      "Chat",
+      "whisperPlusAlwaysOn",
+      "settings.chat.whisper_plus_always_on_label",
+      "settings.chat.whisper_plus_always_on_hint",
+      0,
+      undefined,
+      (enabled) => {
+        if (enabled && this.data.autoBeepOnRegularWhisper) {
+          this.data.autoBeepOnRegularWhisper = false;
+        }
+        this.layout.updateDOM(this.isMenuOpen);
+      },
+    );
+    createCheck(
+      "Chat",
+      "autoBeepOnRegularWhisper",
+      "settings.chat.auto_beep_regular_whisper_label",
+      "settings.chat.auto_beep_regular_whisper_hint",
+      0,
+      () => this.data.whisperPlusAlwaysOn,
+      (enabled) => {
+        if (enabled && this.data.whisperPlusAlwaysOn) {
+          this.data.whisperPlusAlwaysOn = false;
+        }
+        this.layout.updateDOM(this.isMenuOpen);
+      },
+    );
+    createCheck(
+      "Chat",
+      "chatLogHover",
+      "settings.chat.hover_links_label",
+      "settings.chat.hover_links_hint",
+    );
+    createCheck(
+      "Chat",
+      "normalizeFontOnHover",
+      "settings.chat.normalize_font_label",
+      "settings.chat.normalize_font_hint",
+    );
+
+    // --- CONFIG MANAGEMENT ---
+    createCheck(
+      "Config",
+      "localOnlyMode",
+      "settings.config.local_only_label",
+      "settings.config.local_only_hint",
+    );
+    createLabel(
+      "Config",
+      () => {
+        if (this.data.localOnlyMode)
+          return this.t("settings.config.cloud_disabled");
+
+        const size = this.getCloudPayloadSize();
+        const limit = this.MAX_SERVER_PAYLOAD || 8000;
+        const percent = Math.max(
+          0,
+          Math.min(100, Math.round((size / limit) * 100)),
+        );
+
+        let status = "🟢";
+        if (size > limit) status = this.t("settings.config.status_truncate");
+        else if (percent > 85)
+          status = this.t("settings.config.status_nearing");
+
+        return this.t("settings.config.cloud_status", {
+          size,
+          limit,
+          percent,
+          status,
+        });
+      },
+      () => this.t("settings.config.cloud_hint"),
+      1,
+    );
+    createButton(
+      "Config",
+      "settings.config.delete_server_label",
+      "settings.config.delete_server_hint",
+      () => this.deleteServerData(),
+    );
+    createButton(
+      "Config",
+      "settings.config.export_label",
+      "settings.config.export_hint",
+      () => this.exportConfig(),
+    );
+    createButton(
+      "Config",
+      "settings.config.import_label",
+      "settings.config.import_hint",
+      () => this.importConfig(),
+    );
+  }
+
+  /**
+   * Handles mousewheel scrolling over the settings widget list viewport.
+   *
+   * @private
+   * @param event - DOM mousewheel event.
+   */
+  private handleWheel(event: WheelEvent): void {
+    if (!this.isMenuOpen) return;
+
+    const target = event.target as HTMLElement;
+    if (!target || target.id !== "MainCanvas") return;
+
+    const globalWindow = window;
+    if (
+      globalWindow.MouseX >= 500 &&
+      globalWindow.MouseX <= 1780 &&
+      globalWindow.MouseY >= 180 &&
+      globalWindow.MouseY <= 900
+    ) {
+      if (event.cancelable) event.preventDefault();
+      if (event.deltaY > 0)
+        this.layout.scrollOffset = Math.min(
+          this.layout.maxScroll,
+          this.layout.scrollOffset + 100,
+        );
+      else if (event.deltaY < 0)
+        this.layout.scrollOffset = Math.max(0, this.layout.scrollOffset - 100);
+      this.layout.updateDOM(this.isMenuOpen);
+    }
+  }
+
+  /**
+   * Helper verifying whether the player is in an active chat room and can return to it.
+   *
+   * @private
+   * @returns True if in a chat room.
+   */
+  private canReturnToChat(): boolean {
+    const globalWindow = window;
+    return Boolean(
+      (typeof globalWindow.ServerPlayerIsInChatRoom === "function" &&
+        globalWindow.ServerPlayerIsInChatRoom()) ||
+      globalWindow.ChatRoomData ||
+      globalWindow.Player?.LastChatRoom,
+    );
+  }
+
+  /**
+   * Draws the active settings subscreen canvas UI and handles the reset confirmation dialog.
+   * Guards against missing native drawing primitives.
+   */
+  public draw(): void {
+    const canvasContext = (
+      document.getElementById("MainCanvas") as HTMLCanvasElement
+    )?.getContext("2d");
+    if (!canvasContext) return;
+    const globalWindow = window;
+
+    canvasContext.save();
+    try {
+      this.layout.draw(canvasContext, this.showResetConfirm);
+
+      if (this.showResetConfirm) {
+        globalWindow.DrawRect?.(0, 0, 2000, 1000, "#000000AA");
+        globalWindow.DrawRect?.(700, 350, 600, 300, "#222222");
+        globalWindow.DrawEmptyRect?.(700, 350, 600, 300, "White");
+        canvasContext.textAlign = "center";
+        globalWindow.DrawText?.(
+          this.t("settings.nav.confirm_reset_title"),
+          1000,
+          430,
+          "White",
+          "",
+        );
+        globalWindow.DrawButton?.(
+          750,
+          500,
+          200,
+          60,
+          this.t("settings.nav.confirm"),
+          "White",
+          "",
+        );
+        globalWindow.DrawButton?.(
+          1050,
+          500,
+          200,
+          60,
+          this.t("settings.nav.cancel"),
+          "White",
+          "",
+        );
+      }
+    } finally {
+      canvasContext.restore();
+    }
+  }
+
+  /**
+   * Handles canvas click interactions within the settings subscreen,
+   * routing clicks to layout tabs, reset dialog buttons, and navigation exits.
+   * Discards clicks generated as byproducts of drag-scrolling gestures.
+   */
+  public click(): void {
+    if (this.layout.hasDraggedBeyondThreshold) {
+      this.layout.resetGestureState();
+      return;
+    }
+
+    const globalWindow = window;
+
+    try {
+      if (this.showResetConfirm) {
+        if (globalWindow.MouseIn?.(750, 500, 200, 60)) {
+          const isLocked =
+            this.isRestricted() && Boolean(this.data.lockImmersive);
+
+          if (isLocked) {
+            const preservedImmersion: Record<string, any> = {};
+            for (const key of IMMERSION_SETTINGS) {
+              preservedImmersion[key] = this.data[key];
+            }
+
+            this.data = {
+              ...DEFAULT_SETTINGS,
+              ...preservedImmersion,
+            };
+          } else {
+            this.data = { ...DEFAULT_SETTINGS };
+          }
+
+          setLanguageOverride(this.data.languageOverride);
+          this.save();
+          this.syncGameState();
+
+          for (const key of Object.keys(this.data)) {
+            const domElement = document.getElementById(
+              `CRABS_Input_${key}`,
+            ) as HTMLInputElement | null;
+            if (domElement) domElement.value = this.data[key];
+
+            const selectEl = document.getElementById(
+              `CRABS_Select_${key}`,
+            ) as HTMLSelectElement | null;
+            if (selectEl) selectEl.value = this.data[key];
+          }
+
+          this.showResetConfirm = false;
+          this.setHeaderMenuVisible(true);
+          this.layout.updateDOM(this.isMenuOpen);
+        } else if (globalWindow.MouseIn?.(1050, 500, 200, 60)) {
+          this.showResetConfirm = false;
+          this.setHeaderMenuVisible(true);
+          this.layout.updateDOM(this.isMenuOpen);
+        }
+        return;
+      }
+
+      if (this.layout.click(globalWindow.MouseX, globalWindow.MouseY)) {
+        this.layout.updateDOM(this.isMenuOpen);
+      }
+    } catch (clickErr) {
+      console.error("[CRABS] Error in Settings.click():", clickErr);
+    }
+  }
+
+  /**
+   * Synchronizes runtime game engine variables (e.g. map super-zoom range limits)
+   * with active settings values.
+   */
+  public syncGameState(): void {
+    try {
+      const globalWindow = window;
+      const perceptionValue = globalWindow.ChatRoomMapViewPerceptionRangeMax;
+      if (
+        perceptionValue !== undefined &&
+        perceptionValue !== 7 &&
+        perceptionValue !== 50
+      )
+        return;
+      globalWindow.ChatRoomMapViewPerceptionRangeMax = this.data.mapSuperZoom
+        ? 50
+        : 7;
+    } catch (e) {
+      console.warn("[CRABS] Failed to sync game perception state:", e);
+    }
+  }
+
+  /**
+   * Creates a DOM header button styled identically to BC's native Preference menubar buttons.
+   *
+   * @private
+   */
+  private createHeaderButton(
+    id: string,
+    image: string,
+    tooltip: string,
+    onClick: () => void,
+    disabled: boolean = false,
+  ): HTMLButtonElement {
+    const globalWindow = window;
+    if (typeof globalWindow.ElementButton?.Create === "function") {
+      return globalWindow.ElementButton.Create(id, onClick, {
+        image,
+        tooltip,
+        disabled,
+        role: "menuitem",
+      });
+    }
+
+    const btn = document.createElement("button");
+    btn.id = id;
+    btn.type = "button";
+    btn.title = tooltip;
+    btn.disabled = disabled;
+    btn.setAttribute("role", "menuitem");
+    btn.addEventListener("click", onClick);
+    return btn;
+  }
+
+  /**
+   * Toggles visibility of CRABS's standalone header menubar (used while the reset modal is open).
+   *
+   * @private
+   */
+  private setHeaderMenuVisible(visible: boolean): void {
+    const menu = document.getElementById("CRABS_Settings_Menu");
+    if (!menu) return;
+    if (visible) {
+      menu.style.display = "grid";
+    } else {
+      menu.style.setProperty("display", "none", "important");
+    }
+  }
+
+  /**
+   * Positions CRABS's standalone header menubar at BC's native Preference header coordinates.
+   *
+   * @private
+   */
+  private positionHeaderMenu(): void {
+    const globalWindow = window;
+    const menu = document.getElementById("CRABS_Settings_Menu");
+    if (!menu) return;
+    if (typeof globalWindow.ElementPositionFixed === "function") {
+      globalWindow.ElementPositionFixed("CRABS_Settings_Menu", 1605, 75, 300, 90);
+    }
+  }
+
+  /**
+   * Mounts CRABS's standalone Exit, Chat, and Reset DOM menubar on `document.body`
+   * so it remains visible on all browsers (including iOS Safari where `#preference-subscreen` is hidden)
+   * while hiding BC's native `#preference-subscreen-menu` to avoid duplicates under themes.
+   *
+   * @private
+   */
+  private mountHeaderButtons(): void {
+    const globalWindow = window;
+    if (!document.body) return;
+
+    this.unmountHeaderButtons();
+
+    // Hide native Preference header elements so themes overriding [hidden] do not produce duplicates
+    document
+      .getElementById("preference-subscreen-hgroup")
+      ?.style.setProperty("display", "none", "important");
+    document
+      .getElementById("preference-subscreen-menu")
+      ?.style.setProperty("display", "none", "important");
+
+    const isInChat = this.canReturnToChat();
+
+    const exitBtn = this.createHeaderButton(
+      "CRABS_Settings_ExitBtn",
+      "Icons/Exit.png",
+      this.t("settings.nav.back"),
+      () => {
+        this.cleanupSettingsScreen();
+        globalWindow.PreferenceMessage = "";
+        globalWindow.PreferenceSubscreenExtensionsClear?.();
+        globalWindow.PreferenceOpenSubscreen?.("Extensions");
+      },
+    );
+
+    const chatBtn = this.createHeaderButton(
+      "CRABS_Settings_ChatBtn",
+      "Icons/Chat.png",
+      isInChat ? this.t("settings.nav.chat") : this.t("settings.nav.no_chat"),
+      () => {
+        if (!this.canReturnToChat()) return;
+        this.cleanupSettingsScreen();
+        globalWindow.CommonSetScreen?.("Online", "ChatRoom");
+        globalWindow.PreferenceMessage = "";
+        globalWindow.PreferenceSubscreenExtensionsClear?.();
+      },
+      !isInChat,
+    );
+
+    const resetBtn = this.createHeaderButton(
+      "CRABS_Settings_ResetBtn",
+      "Icons/Reset.png",
+      this.t("settings.nav.restore_defaults"),
+      () => {
+        this.showResetConfirm = true;
+        this.layout.updateDOM(false);
+        this.setHeaderMenuVisible(false);
+      },
+    );
+
+    const buttons = [exitBtn, chatBtn, resetBtn];
+    for (const btn of buttons) {
+      btn.style.width = "100%";
+      btn.style.height = "100%";
+      const img = btn.querySelector(".button-image") as HTMLElement | null;
+      if (img) {
+        img.style.maxWidth = "90%";
+        img.style.maxHeight = "90%";
+      }
+    }
+
+    let menu: HTMLElement;
+    if (typeof globalWindow.ElementMenu?.Create === "function") {
+      menu = globalWindow.ElementMenu.Create("CRABS_Settings_Menu", buttons, {
+        direction: "rtl",
+      });
+    } else {
+      menu = document.createElement("div");
+      menu.id = "CRABS_Settings_Menu";
+      menu.setAttribute("role", "menubar");
+      menu.append(...buttons);
+    }
+
+    Object.assign(menu.style, {
+      position: "fixed",
+      zIndex: "20",
+      display: "grid",
+      direction: "rtl",
+      gridAutoFlow: "column",
+      gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+      gap: "var(--gap, 0.5em)",
+      alignItems: "stretch",
+    });
+
+    document.body.appendChild(menu);
+    this.positionHeaderMenu();
+  }
+
+  /**
+   * Removes CRABS's standalone header menubar and restores native Preference header elements.
+   *
+   * @private
+   */
+  private unmountHeaderButtons(): void {
+    document.getElementById("CRABS_Settings_Menu")?.remove();
+    document
+      .getElementById("preference-subscreen-menu")
+      ?.style.removeProperty("display");
+    document
+      .getElementById("preference-subscreen-hgroup")
+      ?.style.removeProperty("display");
+  }
+
+  /**
+   * Cleans up CRABS settings DOM inputs, header buttons, and canvas state.
+   *
+   * @private
+   */
+  private cleanupSettingsScreen(): void {
+    const globalWindow = window;
+    this.isMenuOpen = false;
+    this.showResetConfirm = false;
+    this.layout.updateDOM(false);
+    this.unmountHeaderButtons();
+
+    const canvas = document.getElementById("MainCanvas");
+    if (canvas) canvas.style.touchAction = "";
+
+    for (const key of Object.keys(this.data)) {
+      globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
+      globalWindow.ElementRemove?.(`CRABS_Select_${key}`);
+    }
+  }
+
+  /**
+   * Registers CRABS into the game's preference subscreen extension registry.
+   *
+   * @private
+   */
+  private registerExtension(): void {
+    const globalWindow = window;
+
+    CRABS_Base.subscreenDef = {
+      Identifier: "CRABS",
+      ButtonText: "CRABS",
+      Image: "https://sin-1337.github.io/CRABS/images/CRABS_Logo.png",
+      click: () => this.click(),
+      run: () => this.draw(),
+      load: () => {
+        this.isMenuOpen = true;
+        this.showResetConfirm = false;
+        this.layout.updateDOM(true);
+
+        const canvas = document.getElementById("MainCanvas");
+        if (canvas) canvas.style.touchAction = "none";
+
+        this.mountHeaderButtons();
+      },
+      exit: () => {
+        this.cleanupSettingsScreen();
+        globalWindow.PreferenceMessage = "";
+        globalWindow.PreferenceSubscreenExtensionsClear?.();
+        globalWindow.PreferenceOpenSubscreen?.("Extensions");
+        return false;
+      },
+      unload: () => {
+        this.cleanupSettingsScreen();
+      },
+      resize: () => {
+        this.positionHeaderMenu();
+      },
+    };
+
+    const registerHook = () => {
+      if (
+        typeof globalWindow.PreferenceRegisterExtensionSetting === "function"
+      ) {
+        globalWindow.PreferenceRegisterExtensionSetting(
+          CRABS_Base.subscreenDef,
+        );
+      } else {
+        setTimeout(registerHook, 1000);
+      }
+    };
+    registerHook();
+  }
+
+  /**
+   * Cleans up settings subscreen DOM inputs and navigates the user directly
+   * to the native Bondage Club Keybindings preference menu.
+   */
+  public openNativeKeybindings(): void {
+    const globalWindow = window;
+
+    try {
+      this.isMenuOpen = false;
+      this.layout.updateDOM(false);
+      for (const key of Object.keys(this.data)) {
+        globalWindow.ElementRemove?.(`CRABS_Input_${key}`);
+        globalWindow.ElementRemove?.(`CRABS_Select_${key}`);
+      }
+
+      globalWindow.ElementRemove?.("InputSearch");
+      globalWindow.PreferenceMessage = "";
+      if (
+        typeof globalWindow.PreferenceSubscreenExtensionsClear === "function"
+      ) {
+        globalWindow.PreferenceSubscreenExtensionsClear();
+      }
+
+      if (typeof globalWindow.PreferenceOpenSubscreen === "function") {
+        globalWindow.PreferenceOpenSubscreen("Keybindings");
+      } else {
+        globalWindow.PreferenceSubscreen = "Keybindings" as any;
+        if (
+          typeof globalWindow.PreferenceSubscreenKeybindingsLoad === "function"
+        ) {
+          globalWindow.PreferenceSubscreenKeybindingsLoad();
+        }
+      }
+    } catch (e) {
+      console.error("[CRABS] Error opening native keybindings screen:", e);
+    }
+  }
 }
