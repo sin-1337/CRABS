@@ -246,7 +246,9 @@ export abstract class CRABS_Base {
               { title: "CRABS Registration Warning", duration: 6000 },
             );
           }
-        } catch {}
+        } catch {
+          // no-op
+        }
       }
     }
   }

@@ -229,7 +229,9 @@ export class Settings extends CRABS_Base {
     if (canvas && typeof canvas.setPointerCapture === "function") {
       try {
         canvas.setPointerCapture(event.pointerId);
-      } catch {}
+      } catch {
+		// no-op
+	  }
     }
 
     this.activePointerId = event.pointerId;
@@ -272,7 +274,9 @@ export class Settings extends CRABS_Base {
     if (canvas && typeof canvas.releasePointerCapture === "function") {
       try {
         canvas.releasePointerCapture(event.pointerId);
-      } catch {}
+      } catch {
+		// no-op
+	  }
     }
 
     this.activePointerId = null;
@@ -292,7 +296,9 @@ export class Settings extends CRABS_Base {
     if (canvas && typeof canvas.releasePointerCapture === "function") {
       try {
         canvas.releasePointerCapture(event.pointerId);
-      } catch {}
+      } catch {
+		// no-op
+	  }
     }
 
     this.activePointerId = null;
