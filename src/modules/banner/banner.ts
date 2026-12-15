@@ -12,6 +12,7 @@
  */
 
 import { CRABS_Base, Drawer, Assets } from "../base";
+import { Tutorial } from "../tutorial/tutorial";
 import { ModSDKModAPI } from "bondage-club-mod-sdk";
 import "./templates/banner.css";
 import bannertemplate from "./templates/banner.html";
@@ -498,5 +499,6 @@ export class Banner extends CRABS_Base {
     }, 50);
 
     this.attachEvent("CRABS_banner_rosterlink", () => this.handleRosterLink());
+    this.attachEvent("CRABS_banner_tutoriallink", () => Tutorial.launch());
   }
 }

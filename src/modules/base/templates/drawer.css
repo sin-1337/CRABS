@@ -246,8 +246,6 @@
   display: block;
 }
 
-.CRABS_wrapper_header.help-active .CRABS_Drawer_Layout_Icon,
-.CRABS_wrapper_header.history-active .CRABS_Drawer_Layout_Icon,
 .CRABS_Drawer_Layout_Icon[data-hidden="true"] {
   visibility: hidden !important;
   pointer-events: none !important;
@@ -258,7 +256,14 @@
 }
 
 .drawer-content .CRABS_Drawer_Music_Icon[data-visible="false"] {
-  display: none !important;
+  opacity: 0.35;
+  filter: grayscale(100%);
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+.drawer-content .CRABS_Drawer_Music_Icon[data-visible="false"] svg {
+  color: #6b7280;
 }
 
 .CRABS_Drawer_Music_Icon svg {

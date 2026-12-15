@@ -3,8 +3,10 @@
   <div class="CRABS_help_title_container">
     <div id="CRABS_help_secret_logo" class="CRABS_help_secret_logo">{{Logo}}</div>
     <div class="CRABS_help_title">{{Help_Title}}</div>
-    <div style="margin-top: 0.5rem;">
+    <div style="margin-top: 0.5rem; display: flex; justify-content: center; gap: 0.85rem; align-items: center;">
       <a href="https://github.com/sin-1337/CRABS/blob/{{Branch}}/changelog.md" target="_blank" class="CRABS_changelog_link">{{t:header.view_changelog}}</a>
+      <span style="opacity: 0.45;">•</span>
+      <a href="javascript:void(0);" id="CRABS_help_tutorial_link" class="CRABS_changelog_link">{{t:header.start_tutorial}}</a>
     </div>
   </div>
   <!-- Table of Contents -->
@@ -274,7 +276,10 @@
   <div id="CRABS_checklist_panel" class="CRABS_checklist_panel" style="display: none;">
     <div class="CRABS_checklist_header">
       <div class="CRABS_checklist_title">{{t:checklist.title}}</div>
-      <button id="CRABS_checklist_back" class="CRABS_checklist_back_btn" type="button">{{t:checklist.back_to_help}}</button>
+      <div class="CRABS_checklist_actions">
+        <input id="CRABS_checklist_code_input" class="CRABS_checklist_code_input" type="text" autocomplete="off" spellcheck="false" />
+        <button id="CRABS_checklist_back" class="CRABS_checklist_back_btn" type="button">{{t:checklist.back_to_help}}</button>
+      </div>
     </div>
     <div id="CRABS_checklist_rows" class="CRABS_checklist_rows"></div>
   </div>

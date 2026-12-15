@@ -754,16 +754,16 @@ export class Drawer extends CRABS_Base {
             );
           }
 
-          setLayoutVisible(Boolean(view.showLayout));
-          if (view.showLayout) {
-            layoutIcons?.forEach((el) => {
-              (el as HTMLElement).innerHTML = Assets.printimage({
-                key: this.getLayoutIconKey() as any,
-                tooltip_override: this.t("drawer.tooltips.layout"),
-                css_class_override: "CRABS_Drawer_Layout_Icon",
-              });
+          setLayoutVisible(true);
+          layoutIcons?.forEach((el) => {
+            (el as HTMLElement).innerHTML = Assets.printimage({
+              key: this.getLayoutIconKey() as any,
+              tooltip_override: view.showLayout
+                ? this.t("drawer.tooltips.layout")
+                : undefined,
+              css_class_override: "CRABS_Drawer_Layout_Icon",
             });
-          }
+          });
 
           content.innerHTML =
             typeof view.render === "function" ? view.render() : "";
@@ -825,6 +825,9 @@ export class Drawer extends CRABS_Base {
         this.activePage = this.activePage === "history" ? "roster" : "history";
         this.refresh();
       } else if (target.closest(".CRABS_Drawer_Music_Icon")) {
+        if (!Drawer.musicButtonVisible && this.activePage !== "music") {
+          return;
+        }
         if (this.activePage === "music") {
           Drawer.registeredViews.get("music")?.onDeactivate?.();
           this.activePage = "roster";
@@ -833,13 +836,12 @@ export class Drawer extends CRABS_Base {
         }
         this.refresh();
       } else if (target.closest(".CRABS_Drawer_Layout_Icon")) {
-        if (
-          this.activePage === "help" ||
-          this.activePage === "history" ||
-          this.activePage === "keys" ||
-          this.activePage === "music"
-        )
+        if (this.activePage !== "roster") {
+          Drawer.registeredViews.get(this.activePage)?.onDeactivate?.();
+          this.activePage = "roster";
+          this.refresh();
           return;
+        }
 
         try {
           Drawer.stateDelegate?.cycleLayout?.();

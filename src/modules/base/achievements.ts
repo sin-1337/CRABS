@@ -62,6 +62,7 @@ export const CHECKLIST_UPDATED_EVENT = "CRABS:checklist-updated";
 
 type ChecklistNotifier = (entry: AchievementDefinition) => void;
 let checklistNotifier: ChecklistNotifier | null = null;
+const deferredChecklistNotifications: AchievementId[] = [];
 
 /**
  * Registers the toast notification handler invoked whenever a new checklist item is checked off.
@@ -94,13 +95,19 @@ function syncAchievementsToAccount(list: AchievementId[]): void {
   try {
     const globalWin = window as any;
     const player = globalWin.Player;
-    if (!player?.ExtensionSettings) return;
+    if (!player) return;
+    if (!player.ExtensionSettings) player.ExtensionSettings = {};
 
     player.ExtensionSettings[ACCOUNT_SETTINGS_KEY] = JSON.stringify(list);
-    if (typeof globalWin.ServerAccountUpdate?.QueueData === "function") {
-      globalWin.ServerAccountUpdate.QueueData({
-        ExtensionSettings: player.ExtensionSettings,
-      });
+    if (typeof globalWin.ServerPlayerExtensionSettingsSync === "function") {
+      globalWin.ServerPlayerExtensionSettingsSync(ACCOUNT_SETTINGS_KEY);
+    } else if (typeof globalWin.ServerAccountUpdate?.QueueData === "function") {
+      globalWin.ServerAccountUpdate.QueueData(
+        {
+          ExtensionSettings: player.ExtensionSettings,
+        },
+        true,
+      );
     }
   } catch {
     // Ignore account sync errors
@@ -127,20 +134,6 @@ export function getUnlockedAchievements(): AchievementId[] {
     }
   } catch {
     // Ignore malformed storage
-  }
-
-  try {
-    const tutRaw = localStorage.getItem(TUTORIAL_STORAGE_KEY);
-    if (tutRaw) {
-      const tutParsed = JSON.parse(tutRaw);
-      const tutList: unknown[] = Array.isArray(tutParsed?.achievements)
-        ? tutParsed.achievements
-        : [];
-      if (tutList.includes("tutorial_spanked")) unlocked.add("flunk_out");
-      if (tutList.includes("tutorial_dunce")) unlocked.add("dunce");
-    }
-  } catch {
-    // Ignore malformed tutorial storage
   }
 
   if (isCloudSyncEnabled()) {
@@ -176,13 +169,56 @@ export function getUnlockedAchievements(): AchievementId[] {
   return result;
 }
 
+export interface UnlockAchievementOptions {
+  notify?: boolean;
+  defer?: boolean;
+}
+
+/**
+ * Dispatches the toast notification for a checklist item by ID.
+ */
+export function notifyAchievement(id: AchievementId): void {
+  const entry = ACHIEVEMENTS.find((a) => a.id === id);
+  if (entry && checklistNotifier) {
+    try {
+      checklistNotifier(entry);
+    } catch {
+      // Ignore notification errors
+    }
+  }
+}
+
+/**
+ * Flushes any checklist notifications that were deferred (e.g. while the tutorial overlay was open).
+ */
+export function flushDeferredChecklistNotifications(): void {
+  if (deferredChecklistNotifications.length === 0) return;
+  const pending = deferredChecklistNotifications.splice(
+    0,
+    deferredChecklistNotifications.length,
+  );
+  for (const id of pending) {
+    notifyAchievement(id);
+  }
+}
+
+/**
+ * Checks whether a checklist item is currently unlocked.
+ */
+export function hasAchievement(id: AchievementId): boolean {
+  return getUnlockedAchievements().includes(id);
+}
+
 /**
  * Unlocks a checklist item by ID, persists it locally, syncs to the account
- * (unless Disable Cloud Sync is enabled), fires a checklist notification,
- * and emits a live-refresh event for open checklist views.
+ * (unless Disable Cloud Sync is enabled), fires a checklist notification
+ * (or defers it until flushed), and emits a live-refresh event for open checklist views.
  * Returns true if it was newly checked off.
  */
-export function unlockAchievement(id: AchievementId): boolean {
+export function unlockAchievement(
+  id: AchievementId,
+  options: UnlockAchievementOptions = {},
+): boolean {
   const current = getUnlockedAchievements();
   if (current.includes(id)) return false;
 
@@ -194,12 +230,14 @@ export function unlockAchievement(id: AchievementId): boolean {
   }
   syncAchievementsToAccount(current);
 
-  const entry = ACHIEVEMENTS.find((a) => a.id === id);
-  if (entry && checklistNotifier) {
-    try {
-      checklistNotifier(entry);
-    } catch {
-      // Ignore notification errors
+  const shouldNotify = options.notify ?? true;
+  if (shouldNotify) {
+    if (options.defer) {
+      if (!deferredChecklistNotifications.includes(id)) {
+        deferredChecklistNotifications.push(id);
+      }
+    } else {
+      notifyAchievement(id);
     }
   }
   notifyChecklistUpdated(id);
@@ -215,6 +253,7 @@ export const addAchievement = unlockAchievement;
  * Resets all CRABS checklist items (local + tutorial flags + account sync if enabled).
  */
 export function resetAllAchievements(): void {
+  deferredChecklistNotifications.length = 0;
   try {
     localStorage.removeItem(ACHIEVEMENTS_STORAGE_KEY);
   } catch {
@@ -235,22 +274,7 @@ export function resetAllAchievements(): void {
     // Ignore malformed tutorial storage
   }
 
-  if (isCloudSyncEnabled()) {
-    try {
-      const globalWin = window as any;
-      const player = globalWin.Player;
-      if (player?.ExtensionSettings) {
-        delete player.ExtensionSettings[ACCOUNT_SETTINGS_KEY];
-        if (typeof globalWin.ServerAccountUpdate?.QueueData === "function") {
-          globalWin.ServerAccountUpdate.QueueData({
-            ExtensionSettings: player.ExtensionSettings,
-          });
-        }
-      }
-    } catch {
-      // Ignore account sync errors
-    }
-  }
+  syncAchievementsToAccount([]);
 
   notifyChecklistUpdated();
 }

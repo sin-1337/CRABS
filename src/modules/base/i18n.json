@@ -1162,13 +1162,13 @@
                 "uk": "Чітер-чітер, гарбузоїд!"
             },
             "desc": {
-                "en": "You typed the secret code sin.1337!",
-                "cn": "你输入了秘密代码 sin.1337！",
-                "de": "Du hast den Geheimcode sin.1337 eingegeben!",
-                "fr": "Vous avez tapé le code secret sin.1337 !",
-                "ru": "Вы ввели секретный код sin.1337!",
-                "tw": "你輸入了秘密代碼 sin.1337！",
-                "uk": "Ви ввели секретний код sin.1337!"
+                "en": "You were a smarty pants and looked at my source code! Wear those pants with pride!",
+                "cn": "你真是个小机灵鬼，竟然去翻了我的源代码！自豪地穿上这条裤子吧！",
+                "de": "Du warst ein Schlauberger und hast in meinen Quellcode geschaut! Trag diese Hose mit Stolz!",
+                "fr": "Vous avez fait la maligne et fouillé dans mon code source ! Portez ce pantalon avec fierté !",
+                "ru": "Вот вы и умница, заглянули в мой исходный код! Носите эти штаны с гордостью!",
+                "tw": "你真是個小機靈鬼，竟然去翻了我的原始碼！自豪地穿上這條褲子吧！",
+                "uk": "От ви й розумничка, зазирнули в мій вихідний код! Носіть ці штани з гордістю!"
             }
         }
     }

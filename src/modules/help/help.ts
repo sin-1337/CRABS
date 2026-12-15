@@ -11,6 +11,7 @@ import {
   translate,
 } from "../base";
 import { Notification } from "../notifications/notifications";
+import { Tutorial } from "../tutorial/tutorial";
 import { CrossMod } from "../crossmod/crossmod";
 import { ModSDKModAPI } from "bondage-club-mod-sdk";
 import "./templates/help.css";
@@ -23,7 +24,6 @@ import locales from "./i18n.json";
  * @extends CRABS_Base
  */
 export class Help extends CRABS_Base {
-  private boundChecklistKeyHandler: ((e: KeyboardEvent) => void) | null = null;
   private boundChecklistRefreshHandler: (() => void) | null = null;
 
   constructor(CRABS: ModSDKModAPI) {
@@ -91,17 +91,25 @@ export class Help extends CRABS_Base {
       "#CRABS_checklist_rows",
     ) as HTMLElement | null;
     const backBtn = root.querySelector("#CRABS_checklist_back");
+    const codeInput = root.querySelector(
+      "#CRABS_checklist_code_input",
+    ) as HTMLInputElement | null;
 
     if (!mainEl || !checklistEl || !rowsEl) return;
 
     let isChecklistOpen = false;
-    let secretBuffer = "";
+
+    const tutorialLink = root.querySelector("#CRABS_help_tutorial_link");
+    tutorialLink?.addEventListener("click", (e) => {
+      e.preventDefault();
+      Tutorial.launch();
+    });
 
     logoBtn?.addEventListener("click", () => {
       mainEl.style.display = "none";
       checklistEl.style.display = "block";
       isChecklistOpen = true;
-      secretBuffer = "";
+      if (codeInput) codeInput.value = "";
       this.renderChecklistRows(rowsEl);
     });
 
@@ -109,39 +117,26 @@ export class Help extends CRABS_Base {
       checklistEl.style.display = "none";
       mainEl.style.display = "block";
       isChecklistOpen = false;
-      secretBuffer = "";
+      if (codeInput) codeInput.value = "";
     });
 
-    if (this.boundChecklistKeyHandler) {
-      document.removeEventListener("keydown", this.boundChecklistKeyHandler, true);
-    }
+    codeInput?.addEventListener("keydown", (e) => {
+      e.stopPropagation();
+    });
 
-    this.boundChecklistKeyHandler = (e: KeyboardEvent) => {
-      if (!isChecklistOpen || !checklistEl.isConnected) return;
-      const target = e.target as HTMLElement | null;
-      if (
-        target &&
-        (target.tagName === "INPUT" ||
-          target.tagName === "TEXTAREA" ||
-          target.isContentEditable)
-      ) {
-        return;
+    codeInput?.addEventListener("input", () => {
+      const value = codeInput.value.trim().toLowerCase();
+      // type sin.1337 in the secret checklist page to earn a special unique achievement!
+      if (value === "sin.1337") {
+        codeInput.value = "";
+        unlockAchievement("cheater");
+        this.renderChecklistRows(rowsEl);
+      } else if (value === "sin.reset") {
+        codeInput.value = "";
+        resetAllAchievements();
+        this.renderChecklistRows(rowsEl);
       }
-
-      if (e.key && e.key.length === 1) {
-        secretBuffer = (secretBuffer + e.key.toLowerCase()).slice(-16);
-        // type sin.1337 in the secret checklist page to earn a special unique achievement!
-        if (secretBuffer.endsWith("sin.1337")) {
-          secretBuffer = "";
-          unlockAchievement("cheater");
-          this.renderChecklistRows(rowsEl);
-        } else if (secretBuffer.endsWith("sin.reset")) {
-          secretBuffer = "";
-          resetAllAchievements();
-          this.renderChecklistRows(rowsEl);
-        }
-      }
-    };
+    });
 
     if (this.boundChecklistRefreshHandler) {
       window.removeEventListener(
@@ -158,8 +153,6 @@ export class Help extends CRABS_Base {
       CHECKLIST_UPDATED_EVENT,
       this.boundChecklistRefreshHandler,
     );
-
-    document.addEventListener("keydown", this.boundChecklistKeyHandler, true);
   }
 
   public showHelp(wrapper: boolean = true): string {

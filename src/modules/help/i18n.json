@@ -37,6 +37,15 @@
             "ru": "Посмотреть журнал изменений",
             "tw": "檢視更新日誌",
             "uk": "Переглянути журнал змін"
+        },
+        "start_tutorial": {
+            "en": "Start Tutorial",
+            "cn": "开始教程",
+            "de": "Tutorial starten",
+            "fr": "Lancer le tutoriel",
+            "ru": "Начать обучение",
+            "tw": "開始教學",
+            "uk": "Почати навчання"
         }
     },
     "controls": {

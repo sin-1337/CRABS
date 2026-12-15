@@ -25,6 +25,7 @@ import {
   type DrawerPage,
   getActiveLocale,
   unlockAchievement,
+  notifyAchievement,
 } from "../base";
 import locales from "./i18n.json";
 
@@ -284,13 +285,18 @@ export class CLI extends CRABS_Base {
 
           if (trimmedArgs === "rave") {
             // type sin.1337 in the secret checklist page to earn a special unique achievement!
-            unlockAchievement("rave");
+            const newlyUnlocked = unlockAchievement("rave", { notify: false });
             Assets.PlayAudio("rave");
             Drawer.RaveTab();
             Notification.send({
               message: this.t("crab_easter_egg.rave_message"),
               image: "rave",
               duration: 10000,
+              onDismiss: () => {
+                if (newlyUnlocked) {
+                  notifyAchievement("rave");
+                }
+              },
             });
             return;
           }

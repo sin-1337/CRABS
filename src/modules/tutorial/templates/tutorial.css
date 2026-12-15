@@ -131,6 +131,14 @@
   filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.6));
 }
 
+.CRABS_tut_character_dunce {
+  transform: translate(-50%, -53%);
+}
+
+.CRABS_tut_character_dunce img {
+  max-height: 425px;
+}
+
 .CRABS_tut_character_secondary {
   pointer-events: none;
 }

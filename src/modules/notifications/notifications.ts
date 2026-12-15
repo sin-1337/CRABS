@@ -68,6 +68,11 @@ export interface NotificationParams {
    * Defaults to `"General"`.
    */
   type?: string;
+
+  /**
+   * Optional callback invoked after the toast notification finishes / is dismissed.
+   */
+  onDismiss?: () => void;
 }
 
 /**
@@ -170,6 +175,7 @@ export abstract class Notification {
     image = "logo",
     duration = 3000,
     type = "General",
+    onDismiss,
   }: NotificationParams): void {
     Notification.init();
 
@@ -209,6 +215,16 @@ export abstract class Notification {
       } else {
         // Safe fallback to console output if ToastManager is unavailable
         console.info(`[${localizedTitle}] ${localizedMessage}`);
+      }
+
+      if (typeof onDismiss === "function") {
+        setTimeout(() => {
+          try {
+            onDismiss();
+          } catch (err) {
+            console.error("[CRABS] Notification onDismiss callback failed:", err);
+          }
+        }, duration + 250);
       }
     } catch (err) {
       console.error("[CRABS] Failed to dispatch in-game notification:", err);

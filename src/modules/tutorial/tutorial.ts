@@ -1,4 +1,10 @@
-import { CRABS_Base, Assets, unlockAchievement } from "../base";
+import {
+  CRABS_Base,
+  Assets,
+  addAchievement,
+  hasAchievement,
+  flushDeferredChecklistNotifications,
+} from "../base";
 import { ModSDKModAPI } from "bondage-club-mod-sdk";
 import { getKeybindString } from "../base/keybinds";
 import DOMPurify from "dompurify";
@@ -139,10 +145,10 @@ interface StoredTutorialState {
   completed: boolean;
   dismissed: boolean;
   forcedQuitBySpank?: boolean;
-  achievements?: string[];
 }
 
 export class Tutorial extends CRABS_Base {
+  private static activeInstance: Tutorial | null = null;
   private boundKeyHandler: ((e: KeyboardEvent) => void) | null = null;
 
   private static readonly STORAGE_KEY = "CRABS_TutorialState";
@@ -151,7 +157,6 @@ export class Tutorial extends CRABS_Base {
     stepIndex: 0,
     completed: false,
     dismissed: false,
-    achievements: [],
   };
 
   private lastMode: StepNavMode = "default";
@@ -166,7 +171,13 @@ export class Tutorial extends CRABS_Base {
 
   constructor(CRABS: ModSDKModAPI) {
     super(CRABS, "tutorial", locales);
+    Tutorial.activeInstance = this;
     this.loadState();
+  }
+
+  /** Launches the tutorial overlay from anywhere in CRABS. */
+  public static launch(forceRestart: boolean = false): void {
+    Tutorial.activeInstance?.startTutorial(forceRestart);
   }
 
   private loadState(): void {
@@ -185,30 +196,12 @@ export class Tutorial extends CRABS_Base {
   }
 
   public resetState(): void {
-    const preservedAchievements = this.state.achievements || [];
     this.state = {
       stepIndex: 0,
       completed: false,
       dismissed: false,
-      achievements: preservedAchievements,
     };
     this.saveState();
-  }
-
-  private unlockAchievement(id: string): void {
-    if (!Array.isArray(this.state.achievements)) {
-      this.state.achievements = [];
-    }
-    if (!this.state.achievements.includes(id)) {
-      this.state.achievements.push(id);
-      this.saveState();
-    }
-    // type sin.1337 in the secret checklist page to earn a special unique achievement!
-    if (id === "tutorial_spanked") {
-      unlockAchievement("flunk_out");
-    } else if (id === "tutorial_dunce") {
-      unlockAchievement("dunce");
-    }
   }
 
   /** Starts or resumes the tutorial overlay */
@@ -271,7 +264,8 @@ export class Tutorial extends CRABS_Base {
     if (!beat) return;
 
     if (beatIdx === 8) {
-      this.unlockAchievement("tutorial_dunce");
+      // type sin.1337 in the secret checklist page to earn a special unique achievement!
+      addAchievement("dunce", { defer: true });
     }
 
     const text = beat.bank
@@ -416,10 +410,20 @@ export class Tutorial extends CRABS_Base {
 
     if (this.skitStage === "turned_upset") {
       if (zone === "butt") {
+        const beltNum = Math.floor(Math.random() * 4) + 1;
+        const soundPath = `Audio/Belt${beltNum}.mp3`;
+        const globalWin = window as any;
+        if (typeof globalWin.AudioPlayInstantSound === "function") {
+          globalWin.AudioPlayInstantSound(soundPath);
+        } else {
+          new Audio(soundPath).play().catch(() => {});
+        }
+
         this.skitStage = "angry_exit";
         this.state.forcedQuitBySpank = true;
         this.state.dismissed = true;
-        this.unlockAchievement("tutorial_spanked");
+        // type sin.1337 in the secret checklist page to earn a special unique achievement!
+        addAchievement("flunk_out", { defer: true });
         this.saveState();
         this.activeInsert = {
           text: this.pickSkitPhrase("angry_exit"),
@@ -678,6 +682,12 @@ export class Tutorial extends CRABS_Base {
       characterImage: Assets.printimage({
         key: (isInsert ? this.activeInsert!.poseKey : step.poseKey) as any,
       }),
+      charExtraClass:
+        isInsert &&
+        (this.activeInsert!.poseKey === "char_dunce" ||
+          this.activeInsert!.poseKey === "char_dunce_wyme")
+          ? "CRABS_tut_character_dunce"
+          : "",
       charTop: `${char1Top}`,
       charLeft: `${char1Left}`,
       bubbleTop: `${bubble1Top}`,
@@ -901,9 +911,7 @@ export class Tutorial extends CRABS_Base {
     if (this.state.stepIndex > 0) {
       this.consecutiveBacks++;
       const targetIdx = this.state.stepIndex - 1;
-      const alreadyEarned = Boolean(
-        this.state.achievements?.includes("tutorial_dunce"),
-      );
+      const alreadyEarned = hasAchievement("dunce");
 
       if (this.consecutiveBacks >= 5) {
         const triggerChance = alreadyEarned
@@ -943,5 +951,7 @@ export class Tutorial extends CRABS_Base {
 
     const container = document.getElementById("CRABS_Tutorial_Container");
     if (container) container.remove();
+
+    flushDeferredChecklistNotifications();
   }
 }
