@@ -217,7 +217,7 @@ export class WhisperPlus extends CRABS_Base {
               );
             }
 
-            div.childNodes.forEach((node) => {
+            div.childNodes.forEach((node: Node) => {
               if (
                 node.nodeType === Node.TEXT_NODE &&
                 node.textContent?.includes("Whisper")
