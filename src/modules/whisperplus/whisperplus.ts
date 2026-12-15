@@ -354,7 +354,7 @@ export class WhisperPlus extends CRABS_Base {
     const chatInput = document.getElementById(
       "InputChat",
     ) as HTMLTextAreaElement | null;
-    let fullRawLine =
+    const fullRawLine =
       typeof command === "string" && command ? command : chatInput?.value || "";
 
     // Strip leading command identifier (/whisper+, /w+, /whisper, /w)
