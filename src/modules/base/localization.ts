@@ -60,7 +60,7 @@ export function getActiveLocale(): SupportedLocale {
   if (userLanguageOverride) {
     return normalizeLocale(userLanguageOverride);
   }
-  const globalWindow = window as any;
+  const globalWindow = window;
   const gameLang =
     globalWindow.TranslationLanguage ||
     localStorage.getItem("BondageClubLanguage") ||

@@ -165,7 +165,7 @@ export class Help extends CRABS_Base {
     const isAFCActive = CrossMod.detectMod("AbundantiaFlorumChromatica");
     const isWCEActive = CrossMod.isWCEInstalled();
     const isBCXActive =
-      CrossMod.detectMod("BCX") || (window as any).bcx != null;
+      CrossMod.detectMod("BCX") || window.bcx != null;
 
     const templateVariables: Record<string, string> = {
       Help_Title:

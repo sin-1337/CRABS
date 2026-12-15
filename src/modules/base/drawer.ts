@@ -249,7 +249,7 @@ export class Drawer extends CRABS_Base {
       "keydown",
       (event) => {
         if (event.key === "Escape") {
-          const globalWindow = window as any;
+          const globalWindow = window;
           const currentChar = globalWindow.CurrentCharacter;
           const dialogLeaveFunc = globalWindow.DialogLeave;
 
@@ -270,13 +270,13 @@ export class Drawer extends CRABS_Base {
   }
 
   private getSetting<T>(key: string, defaultValue: T): T {
-    const globalWindow = window as any;
-    const settingsInstanceData = (globalWindow.CRABS?.Settings as any)?.instance
+    const globalWindow = window;
+    const settingsInstanceData = (globalWindow.CRABS as any)?.Settings?.instance
       ?.data;
     const val =
       globalWindow.CRABS_Settings?.[key] ??
       settingsInstanceData?.[key] ??
-      globalWindow.CRABS?.Settings?.[key];
+      (globalWindow.CRABS as any)?.Settings?.[key];
     return val !== undefined ? val : defaultValue;
   }
 
@@ -312,7 +312,7 @@ export class Drawer extends CRABS_Base {
     this.safeHook(
       "TranslationLoad",
       12,
-      (args: any, next: (args: any[]) => any) => {
+      (args, next) => {
         const result = next(args);
         if (this.instance) {
           this.refresh();
@@ -324,7 +324,7 @@ export class Drawer extends CRABS_Base {
     this.safeHook(
       "ChatRoomRun",
       15,
-      (functionArguments: any, next: (args: any[]) => any) => {
+      (functionArguments, next) => {
         const result = next(functionArguments);
 
         const currentPerf = CRABS_Base.currentPerformanceLevel;
@@ -444,7 +444,7 @@ export class Drawer extends CRABS_Base {
     if (this.instance) return;
 
     try {
-      const globalWindow = window as any;
+      const globalWindow = window;
       const chatRoomData = globalWindow.ChatRoomData;
 
       const roomName =
@@ -567,7 +567,7 @@ export class Drawer extends CRABS_Base {
       return;
     }
 
-    const globalWindow = window as any;
+    const globalWindow = window;
     const currentScreen = globalWindow.CurrentScreen;
 
     // Strict Screen Constraint: The drawer must ONLY exist on the main room screen (tile map or standard)
@@ -678,7 +678,7 @@ export class Drawer extends CRABS_Base {
       sortDropdown.value = currentSort;
     }
 
-    const globalWin = window as any;
+    const globalWin = window;
     const isRoomReady =
       Boolean(globalWin.ChatRoomData) ||
       (typeof globalWin.ServerPlayerIsInChatRoom === "function" &&

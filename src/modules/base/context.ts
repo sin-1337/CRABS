@@ -15,7 +15,7 @@ import { translate } from "./localization";
  * @returns {boolean} True if compass indicators must be suppressed.
  */
 export function isCompassBlocked(): boolean {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const roomData = globalWindow.ChatRoomData;
 
   // 1. Room-level opt-out tag
@@ -48,7 +48,7 @@ export function isCompassBlocked(): boolean {
  * @returns {boolean} True if player is on a map.
  */
 export function isMap(): boolean {
-  const globalWindow = window as any;
+  const globalWindow = window;
   return (
     typeof globalWindow.ChatRoomMapViewIsActive === "function" &&
     globalWindow.ChatRoomMapViewIsActive()
@@ -64,7 +64,7 @@ export function isMap(): boolean {
 export function dropMapKey(
   target: "bronze" | "silver" | "gold" | "all",
 ): boolean {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const player = globalWindow.Player;
 
   if (!isMap()) {

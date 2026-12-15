@@ -17,7 +17,7 @@ import keyCardTemplate from "./templates/roster_keys_card.html";
  * @returns Active key possession flags.
  */
 export function getKeyState(): KeyState {
-  const pState = (window as any).Player?.MapData?.PrivateState;
+  const pState = window.Player?.MapData?.PrivateState;
   const hasBronze = !!pState?.HasKeyBronze;
   const hasSilver = !!pState?.HasKeySilver;
   const hasGold = !!pState?.HasKeyGold;
@@ -43,7 +43,7 @@ export function dropMapKey(
   target: DropTarget,
   translate: (key: string, params?: Record<string, string | number>) => string,
 ): boolean {
-  const globalWindow = window as any;
+  const globalWindow = window;
 
   if (
     typeof globalWindow.ChatRoomMapViewIsActive !== "function" ||
@@ -93,7 +93,7 @@ export function dropMapKey(
         Type: "MapData",
         Content: "PrivateState",
         Dictionary: [{ MapDataPrivateState: pState }],
-      });
+      } as any);
     }
   }
 

@@ -87,7 +87,7 @@ export class WhisperPlus extends CRABS_Base {
     this.safeHook(
       "CommandParse",
       10,
-      (functionArguments: any[], next: (functionArguments: any[]) => void) => {
+      (functionArguments, next) => {
         try {
           const command = functionArguments[0];
 
@@ -125,7 +125,7 @@ export class WhisperPlus extends CRABS_Base {
     this.safeHook(
       "ChatRoomSendLocal",
       10,
-      (functionArguments: any[], next: (functionArguments: any[]) => void) => {
+      (functionArguments, next) => {
         try {
           const message = functionArguments[0];
           const settings = Settings.instance?.data;
@@ -136,7 +136,7 @@ export class WhisperPlus extends CRABS_Base {
             settings?.autoBeepOnLeave &&
             typeof message === "string"
           ) {
-            const globalWindow = window as any;
+            const globalWindow = window;
             const prefix: string =
               typeof globalWindow.TextGet === "function"
                 ? globalWindow.TextGet("CommandNoWhisperTarget") || ""
@@ -195,8 +195,8 @@ export class WhisperPlus extends CRABS_Base {
       "ChatRoomMessageDisplay",
       10,
       (
-        functionArguments: any[],
-        next: (functionArguments: any[]) => HTMLDivElement,
+        functionArguments,
+        next,
       ) => {
         const div = next(functionArguments);
 
@@ -247,7 +247,7 @@ export class WhisperPlus extends CRABS_Base {
    * @returns {void}
    */
   public setupMessageHandlers(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     if (typeof globalWindow.ChatRoomRegisterMessageHandler === "function") {
       globalWindow.ChatRoomRegisterMessageHandler({
@@ -284,7 +284,7 @@ export class WhisperPlus extends CRABS_Base {
    */
   private trySendAccountBeep(memberNumber: number, message: string): boolean {
     try {
-      const globalWindow = window as any;
+      const globalWindow = window;
       const playerWindow = globalWindow.Player;
 
       const isFriend = playerWindow?.FriendList?.some(
@@ -378,7 +378,7 @@ export class WhisperPlus extends CRABS_Base {
       };
     }
 
-    const characters: any[] = (window as any).ChatRoomCharacter || [];
+    const characters: any[] = window.ChatRoomCharacter || [];
 
     // Case 1: First token is an explicit numeric Member Number
     const firstSpaceIndex = raw.search(/\s/);
@@ -476,7 +476,7 @@ export class WhisperPlus extends CRABS_Base {
       return null;
     }
 
-    const characters = (window as any).ChatRoomCharacter;
+    const characters = window.ChatRoomCharacter;
     return Array.isArray(characters)
       ? characters.find((character) => character?.MemberNumber === memberNumber)
       : null;
@@ -495,7 +495,7 @@ export class WhisperPlus extends CRABS_Base {
       return false;
     }
 
-    const globalWindow = window as any;
+    const globalWindow = window;
     const player = globalWindow.Player;
     const targetMember =
       typeof target === "object" && target !== null
@@ -603,7 +603,7 @@ export class WhisperPlus extends CRABS_Base {
     const serverData = { ...data, Type: "Whisper" };
 
     if (typeof globalWindow.ServerSend === "function") {
-      globalWindow.ServerSend("ChatRoomChat", serverData);
+      globalWindow.ServerSend("ChatRoomChat", serverData as any);
     }
 
     data.Sender = player?.MemberNumber;
@@ -621,7 +621,7 @@ export class WhisperPlus extends CRABS_Base {
    * @returns {void}
    */
   public sendWhisper(memberNumber: number): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     const commands = globalWindow.Commands;
 
     if (Array.isArray(commands)) {
@@ -644,7 +644,7 @@ export class WhisperPlus extends CRABS_Base {
    * @private
    */
   private getGagLevel(): number {
-    const player = (window as any).Player;
+    const player = window.Player;
     if (!player || typeof player.HasEffect !== "function") return 0;
 
     if (
@@ -676,7 +676,7 @@ export class WhisperPlus extends CRABS_Base {
    * @returns {number} 0 indicates success, 1 is an error.
    */
   public whisperplus(commandArguments: string, command: string): number {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     if (Settings.instance?.data?.immersiveGag && this.getGagLevel() > 0) {
       const blockedMsg = this.t("notifications.blocked_gagged");

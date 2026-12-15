@@ -43,7 +43,7 @@ export abstract class CrossMod {
    * Checks if WCE / BCE is installed and active.
    */
   static isWCEInstalled(): boolean {
-    const win = window as any;
+    const win = window;
     return (
       CrossMod.detectMod("Bondage Club Enhanced") ||
       CrossMod.detectMod("WCE") ||
@@ -57,7 +57,7 @@ export abstract class CrossMod {
   static isWCEPastProfilesEnabled(): boolean {
     if (!CrossMod.isWCEInstalled()) return false;
 
-    const win = window as any;
+    const win = window;
 
     // Method 1: Check if WCE exposed its settings object globally
     const settings = win.fbcSettings;
@@ -83,7 +83,7 @@ export abstract class CrossMod {
    * Initializes and returns the BCX Mod API instance for CRABS.
    */
   protected static getBcxApi(): any | null {
-    const win = window as any;
+    const win = window;
     if (!win.bcx?.getModApi) return null;
 
     if (!CrossMod.bcxModApi) {
@@ -128,7 +128,7 @@ export abstract class CrossMod {
    */
   protected static getAfcApi(): any | null {
     if (!CrossMod.detectMod("AbundantiaFlorumChromatica")) return null;
-    const win = window as any;
+    const win = window;
     return win.Liko?.AFC ?? win.AFC ?? null;
   }
 
@@ -148,7 +148,7 @@ export abstract class CrossMod {
         return api.sharedSettings.lovers;
       }
 
-      const win = window as any;
+      const win = window;
       const afcSettings =
         win.Player?.OnlineSharedSettings?.AFC ??
         win.Player?.OnlineSettings?.AFC ??
@@ -169,7 +169,7 @@ export abstract class CrossMod {
    */
   static isAFCExtendedLover(memberNumber: number): boolean {
     try {
-      const win = window as any;
+      const win = window;
       const lovership = win.Player?.Lovership;
 
       if (Array.isArray(lovership)) {
@@ -205,7 +205,7 @@ export abstract class CrossMod {
         return api.getLoverRoom(memberNumber) ?? null;
       }
 
-      const win = window as any;
+      const win = window;
       return win.AFCLoversPrivateRoom?.[memberNumber] ?? null;
     } catch {
       return null;

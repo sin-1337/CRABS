@@ -8,7 +8,12 @@
  * @module base
  */
 
-import { ModSDKModAPI } from "bondage-club-mod-sdk";
+import {
+  AnyFunction,
+  GetDotedPathType,
+  ModSDKModAPI,
+  PatchHook,
+} from "bondage-club-mod-sdk";
 import DOMPurify from "dompurify";
 import "./templates/base.css";
 import wrappertemplate from "./templates/wrapper.html";
@@ -28,6 +33,18 @@ export enum PerformanceLevel {
   LOW = 1,
   CRITICAL = 2,
 }
+
+/**
+ * Signature of the global function named by a `safeHook` target.
+ * A known function keeps its parameters and return type; an unknown name
+ * falls back to a generic function so the callback stays usable.
+ */
+type SafeHookTarget<TName extends string> =
+  [GetDotedPathType<typeof globalThis, TName>] extends [never]
+    ? AnyFunction
+    : GetDotedPathType<typeof globalThis, TName> extends AnyFunction
+      ? GetDotedPathType<typeof globalThis, TName>
+      : AnyFunction;
 
 export abstract class CRABS_Base {
   declare CRABS: ModSDKModAPI;
@@ -129,16 +146,16 @@ export abstract class CRABS_Base {
    * @param priority - Execution order priority.
    * @param callback - Hook handler callback receiving `args` and `next`.
    */
-  protected safeHook(
-    targetFunction: string,
+  protected safeHook<TFunctionName extends string>(
+    targetFunction: TFunctionName,
     priority: number,
-    callback: (args: any[], next: (args: any[]) => any) => any,
+    callback: PatchHook<SafeHookTarget<TFunctionName>>,
   ): void {
     try {
-      (this.CRABS.hookFunction as any)(
+      this.CRABS.hookFunction(
         targetFunction,
         priority,
-        (args: any[], next: (args: any[]) => any) => {
+        (args, next) => {
           if (this.disabledHooks.has(targetFunction)) {
             return next(args);
           }
@@ -146,7 +163,7 @@ export abstract class CRABS_Base {
           let nextWasCalled = false;
           let baseGameCrashed = false;
 
-          const trackedNext = (nextArgs: any[]) => {
+          const trackedNext = (nextArgs: typeof args) => {
             nextWasCalled = true;
             try {
               return next(nextArgs);
@@ -175,20 +192,19 @@ export abstract class CRABS_Base {
 
             // In-game user alert fallback
             try {
-              const globalWin = window as any;
               const alertMsg = `Hook '${targetFunction}' crashed and was disabled.`;
-              if (typeof globalWin.ToastManager?.custom === "function") {
-                globalWin.ToastManager.custom(
+              if (typeof window.ToastManager?.custom === "function") {
+                window.ToastManager.custom(
                   alertMsg,
                   "CRABS_Notification_Error",
                   {
                     title: "CRABS Hook Failure",
-                    iconColor: "red",
+                    iconColor: "red" as any,
                     duration: 8000,
                   },
                 );
-              } else if (typeof globalWin.ChatRoomSendLocal === "function") {
-                globalWin.ChatRoomSendLocal(`[CRABS ERROR] ${alertMsg}`);
+              } else if (typeof window.ChatRoomSendLocal === "function") {
+                window.ChatRoomSendLocal(`[CRABS ERROR] ${alertMsg}`);
               }
             } catch (notifyErr) {
               console.error(
@@ -204,6 +220,8 @@ export abstract class CRABS_Base {
                 // Base game also threw on fallback, prevent unhandled rejection
               }
             }
+
+            return undefined as ReturnType<SafeHookTarget<TFunctionName>>;
           }
         },
       );
@@ -217,9 +235,8 @@ export abstract class CRABS_Base {
         );
 
         try {
-          const globalWin = window as any;
-          if (typeof globalWin.ToastManager?.custom === "function") {
-            globalWin.ToastManager.custom(
+          if (typeof window.ToastManager?.custom === "function") {
+            window.ToastManager.custom(
               `Failed to attach hook '${targetFunction}'.`,
               "CRABS_Notification_Error",
               { title: "CRABS Registration Warning", duration: 6000 },
@@ -241,14 +258,13 @@ export abstract class CRABS_Base {
     action: string = "all",
     tag: string = "crabs",
   ): boolean {
-    const globalWindow = window as any;
-    const list = globalWindow.Commands || (window as any).Commands;
+    const list = window.Commands;
 
     if (!Array.isArray(list)) return false;
 
-    for (const [_, command] of list.entries()) {
+    for (const [, command] of list.entries()) {
       if (command.Tag === tag && typeof command.Action === "function") {
-        command.Action(action);
+        command.Action(action, action, action.split(/\s+/));
         return true;
       }
     }
@@ -281,7 +297,7 @@ export abstract class CRABS_Base {
     if (window.innerWidth <= 768) return true;
     const nav = navigator as any;
     if (nav.userAgentData && nav.userAgentData.mobile) return true;
-    const ua = navigator.userAgent || (window as any).opera;
+    const ua = navigator.userAgent || window.opera || "";
     return /android|webos|iphone|ipad|ipod|blackberry|iemobile|opera mini/i.test(
       ua.toLowerCase(),
     );
@@ -293,18 +309,17 @@ export abstract class CRABS_Base {
    * @param MemberNumber - Member number of character to inspect.
    */
   public showPlayerFocus(MemberNumber: number | string): void {
-    const globalWindow = window as any;
     const targetId = Number(MemberNumber);
-    const character = globalWindow.ChatRoomCharacter?.find(
-      (c: any) => c.MemberNumber === targetId,
+    const character = window.ChatRoomCharacter?.find(
+      (c) => c.MemberNumber === targetId,
     );
 
     if (character) {
-      globalWindow.ChatRoomStatusUpdate("Preference");
-      globalWindow.ChatRoomFocusCharacter(character);
+      window.ChatRoomStatusUpdate("Preference");
+      window.ChatRoomFocusCharacter(character);
     } else {
-      if (typeof globalWindow.ChatRoomSendLocal === "function") {
-        globalWindow.ChatRoomSendLocal(translate("base.chat.person_not_found"));
+      if (typeof window.ChatRoomSendLocal === "function") {
+        window.ChatRoomSendLocal(translate("base.chat.person_not_found"));
       }
     }
   }
@@ -338,41 +353,39 @@ export abstract class CRABS_Base {
    * Opens Bondage Club's Preferences screen and prepares the CRABS subscreen view.
    */
   public async openSettings(): Promise<void> {
-    const screen = window as any;
-
     if (
-      typeof screen.TextPrefetchFile === "function" &&
-      typeof screen.ScreenFileGetTranslation === "function"
+      typeof window.TextPrefetchFile === "function" &&
+      typeof window.ScreenFileGetTranslation === "function"
     ) {
-      const cache = screen.TextPrefetchFile(
-        screen.ScreenFileGetTranslation("Character", "Preference"),
+      const cache = window.TextPrefetchFile(
+        window.ScreenFileGetTranslation("Character", "Preference", "Preference"),
       );
       if (cache?.loadedPromise) await cache.loadedPromise;
     }
 
     if (
-      screen.CurrentModule !== "Character" ||
-      screen.CurrentScreen !== "Preference"
+      window.CurrentModule !== "Character" ||
+      window.CurrentScreen !== "Preference"
     ) {
-      screen.InformationSheetLoadCharacter(screen.Player);
-      await screen.CommonSetScreen("Character", "Preference");
+      window.InformationSheetLoadCharacter(window.Player);
+      await window.CommonSetScreen("Character", "Preference");
     }
 
-    if (typeof screen.PreferenceSubscreenUnload === "function") {
-      screen.PreferenceSubscreenUnload();
+    if (typeof window.PreferenceSubscreenUnload === "function") {
+      window.PreferenceSubscreenUnload();
     }
 
     if (CRABS_Base.subscreenDef) {
-      screen.PreferenceSubscreen = CRABS_Base.subscreenDef;
-      screen.PreferencePageCurrent = 1;
-      screen.PreferenceMessage = "";
-      if (typeof screen.PreferenceSubscreenCreateSubscreen === "function") {
-        screen.PreferenceSubscreenCreateSubscreen("");
+      window.PreferenceSubscreen = CRABS_Base.subscreenDef;
+      window.PreferencePageCurrent = 1;
+      window.PreferenceMessage = "";
+      if (typeof window.PreferenceSubscreenCreateSubscreen === "function") {
+        window.PreferenceSubscreenCreateSubscreen("" as any);
       }
       if (typeof CRABS_Base.subscreenDef.load === "function")
         CRABS_Base.subscreenDef.load();
-      if (typeof screen.PreferenceResize === "function")
-        screen.PreferenceResize(true);
+      if (typeof window.PreferenceResize === "function")
+        window.PreferenceResize(true);
     }
   }
 
@@ -454,7 +467,7 @@ export abstract class CRABS_Base {
           chat.appendChild(template.content);
         }
 
-        const globalWindow = window as any;
+        const globalWindow = window;
         if (typeof globalWindow.ElementScrollToEnd === "function") {
           globalWindow.ElementScrollToEnd("TextAreaChatLog");
         } else {

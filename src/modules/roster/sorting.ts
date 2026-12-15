@@ -34,7 +34,7 @@ export function calculateSortScore(
 
   if (character.IsPlayer && character.IsPlayer()) return 0;
 
-  const globalWindow = window as any;
+  const globalWindow = window;
   const player = globalWindow.Player;
   const chatRoomData = globalWindow.ChatRoomData;
   const mNum = character.MemberNumber ?? -1;

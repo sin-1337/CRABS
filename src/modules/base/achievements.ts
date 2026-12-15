@@ -84,7 +84,7 @@ function notifyChecklistUpdated(unlockedId?: AchievementId): void {
 
 function isCloudSyncEnabled(): boolean {
   try {
-    return !(window as any).CRABS_Settings?.localOnlyMode;
+    return !window.CRABS_Settings?.localOnlyMode;
   } catch {
     return true;
   }
@@ -93,7 +93,7 @@ function isCloudSyncEnabled(): boolean {
 function syncAchievementsToAccount(list: AchievementId[]): void {
   if (!isCloudSyncEnabled()) return;
   try {
-    const globalWin = window as any;
+    const globalWin = window;
     const player = globalWin.Player;
     if (!player) return;
     if (!player.ExtensionSettings) player.ExtensionSettings = {};
@@ -138,7 +138,7 @@ export function getUnlockedAchievements(): AchievementId[] {
 
   if (isCloudSyncEnabled()) {
     try {
-      const rawAcct = (window as any).Player?.ExtensionSettings?.[
+      const rawAcct = window.Player?.ExtensionSettings?.[
         ACCOUNT_SETTINGS_KEY
       ];
       if (rawAcct) {

@@ -125,7 +125,7 @@ export class ChatManager extends CRABS_Base {
         const isWhisper =
           messageElement.classList.contains("ChatMessageWhisper");
 
-        const player = (window as any).Player;
+        const player = window.Player;
         let memberNumber = senderID;
 
         if (
@@ -196,7 +196,7 @@ export class ChatManager extends CRABS_Base {
         const rawSender = hookArguments[2];
         const messageDiv = nextFunction(hookArguments);
 
-        const globalWindow = window as any;
+        const globalWindow = window;
         let wasAtBottom = true;
 
         try {
@@ -428,7 +428,7 @@ export class ChatManager extends CRABS_Base {
             const isBackgrounded = document.hidden || !document.hasFocus();
 
             if (browserNotificationsEnabled && isBackgrounded) {
-              const BrowserNotify = (window as any).Notification;
+              const BrowserNotify = window.Notification;
               if (BrowserNotify && BrowserNotify.permission === "granted") {
                 // Resolve sender name via ChatRoomCharacter list or data attributes
                 const senderCharacter = Array.isArray(

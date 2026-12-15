@@ -523,6 +523,158 @@
                 "uk": "З-злюка! Сподіваюся, цього разу ти триматимеш свій курсор при собі!"
             }
         },
+        "sore_recover": {
+            "0": {
+                "en": "Okay then, deep breath... let's get back on track!",
+                "cn": "好吧，深呼吸……我们回到正题吧！",
+                "de": "Na gut, tief durchatmen... kommen wir zurück zum Thema!",
+                "fr": "Bon, grande inspiration... reprenons le fil !",
+                "ru": "Ладно, глубокий вдох... давай вернёмся к уроку!",
+                "tw": "好吧，深呼吸……我們回到正題吧！",
+                "uk": "Гаразд, глибокий вдих... повернімося до уроку!"
+            },
+            "1": {
+                "en": "Alright, shaking it off! Let's get back to the tutorial.",
+                "cn": "好啦，振作起来！我们继续教程吧。",
+                "de": "Also gut, abgeschüttelt! Zurück zum Tutorial.",
+                "fr": "Allez, je me ressaisis ! Retournons au tutoriel.",
+                "ru": "Ладно, проехали! Возвращаемся к обучению.",
+                "tw": "好啦，振作起來！我們繼續教學吧。",
+                "uk": "Гаразд, забули! Повертаємося до навчання."
+            },
+            "2": {
+                "en": "Hmph... anyway, let's pick up where we left off.",
+                "cn": "哼……不管怎样，我们从上次停下的地方继续吧。",
+                "de": "Hmpf... wie auch immer, machen wir dort weiter, wo wir aufgehört haben.",
+                "fr": "Hmph... bref, reprenons là où on s'était arrêtés.",
+                "ru": "Хмпф... в общем, продолжим с того места, где остановились.",
+                "tw": "哼……不管怎樣，我們從上次停下的地方繼續吧。",
+                "uk": "Хмпф... у будь-якому разі, продовжимо з того місця, де зупинилися."
+            },
+            "3": {
+                "en": "Okay, putting that behind us! Let's get back to business.",
+                "cn": "好吧，翻篇了！我们言归正传吧。",
+                "de": "Okay, Schwamm drüber! Zurück zum Wesentlichen.",
+                "fr": "Bon, passons là-dessus ! Revenons aux choses sérieuses.",
+                "ru": "Ладно, оставим это позади! Вернёмся к делу.",
+                "tw": "好吧，翻篇了！我們言歸正傳吧。",
+                "uk": "Гаразд, залишимо це позаду! Повернімося до справи."
+            }
+        },
+        "resume_welcome": {
+            "0": {
+                "en": "Welcome back to the tutorial! Ready to keep going?",
+                "cn": "欢迎回到教程！准备好继续了吗？",
+                "de": "Willkommen zurück zum Tutorial! Bereit weiterzumachen?",
+                "fr": "Bon retour dans le tutoriel ! Prêt à continuer ?",
+                "ru": "С возвращением на обучение! Готов продолжить?",
+                "tw": "歡迎回到教學！準備好繼續了嗎？",
+                "uk": "З поверненням до навчання! Готовий продовжити?"
+            },
+            "1": {
+                "en": "Yay, you're back! Let's jump right back in.",
+                "cn": "耶，你回来啦！我们马上继续吧。",
+                "de": "Juhu, du bist zurück! Machen wir direkt weiter.",
+                "fr": "Youpi, te revoilà ! Reprenons tout de suite.",
+                "ru": "Ура, ты вернулся! Давай сразу продолжим.",
+                "tw": "耶，你回來啦！我們馬上繼續吧。",
+                "uk": "Ура, ти повернувся! Продовжуймо одразу."
+            },
+            "2": {
+                "en": "Welcome back! I saved your spot right where you left off.",
+                "cn": "欢迎回来！我一直帮你留着上次的进度呢。",
+                "de": "Willkommen zurück! Ich habe deinen Platz genau dort freigehalten.",
+                "fr": "Bon retour ! Je t'ai gardé ta place exactement où tu étais.",
+                "ru": "С возвращением! Я сохранила твоё место прямо там, где ты остановился.",
+                "tw": "歡迎回來！我一直幫你留著上次的進度呢。",
+                "uk": "З поверненням! Я зберегла твоє місце саме там, де ти зупинився."
+            },
+            "3": {
+                "en": "Good to see you again! Let's continue our CRABS tour.",
+                "cn": "很高兴再次见到你！我们继续 CRABS 之旅吧。",
+                "de": "Schön, dich wiederzusehen! Setzen wir unsere CRABS-Tour fort.",
+                "fr": "Contente de te revoir ! Poursuivons notre tour de CRABS.",
+                "ru": "Рада снова тебя видеть! Продолжим наше знакомство с CRABS.",
+                "tw": "很高興再次見到你！我們繼續 CRABS 之旅吧。",
+                "uk": "Рада знову тебе бачити! Продовжимо наше знайомство з CRABS."
+            }
+        },
+        "resume_where": {
+            "0": {
+                "en": "Now where were we again? Oh, I know!",
+                "cn": "刚才我们讲到哪儿来着？哦，我想起来了！",
+                "de": "Wo waren wir noch gleich? Ach ja, ich hab's!",
+                "fr": "Où en étions-nous déjà ? Oh, je sais !",
+                "ru": "Так, на чём мы остановились? О, точно!",
+                "tw": "剛才我們講到哪兒來著？哦，我想起來了！",
+                "uk": "Так, на чому ми зупинилися? О, точно!"
+            },
+            "1": {
+                "en": "Let me check my notes... aha, right here!",
+                "cn": "让我看看笔记……啊哈，就是这里！",
+                "de": "Lass mich kurz nachsehen... aha, genau hier!",
+                "fr": "Laisse-moi vérifier mes notes... aha, juste ici !",
+                "ru": "Дай-ка посмотрю в заметках... ага, вот здесь!",
+                "tw": "讓我看看筆記……啊哈，就是這裡！",
+                "uk": "Дай-но гляну в нотатки... ага, ось тут!"
+            },
+            "2": {
+                "en": "Hmm, let's see... oh right, we were just looking at this part!",
+                "cn": "嗯，我看看……对啦，我们刚才正好看到这里！",
+                "de": "Hmm, mal sehen... oh richtig, wir waren gerade bei diesem Teil!",
+                "fr": "Hmm, voyons... ah oui, nous étions justement sur cette partie !",
+                "ru": "Хм, посмотрим... ах да, мы как раз разбирали этот раздел!",
+                "tw": "嗯，我看看……對啦，我們剛才正好看到這裡！",
+                "uk": "Гм, подивимося... ах так, ми якраз розбирали цей розділ!"
+            },
+            "3": {
+                "en": "Hold on, flipping through my script... got it!",
+                "cn": "等一下，我翻翻讲稿……找到了！",
+                "de": "Moment, ich blättere kurz zurück... gefunden!",
+                "fr": "Attends, je feuillette mes fiches... trouvé !",
+                "ru": "Секунду, листаю сценарий... нашла!",
+                "tw": "等一下，我翻翻講稿……找到了！",
+                "uk": "Секунду, гортаю сценарій... знайшла!"
+            }
+        },
+        "completed_resume": {
+            "0": {
+                "en": "Oh, you're back after finishing the tutorial! You just can't get enough of me, huh? Let's skip the intros and jump right back in!",
+                "cn": "哦，你明明都看完教程了又回来啦！是不是太喜欢我了呀？那我们就跳过开场白，直接开始吧！",
+                "de": "Oh, du bist nach dem Abschluss des Tutorials schon wieder da! Du bekommst wohl nicht genug von mir, was? Überspringen wir die Vorstellung und legen los!",
+                "fr": "Oh, te revoilà après avoir fini le tutoriel ! Tu n'arrives décidément pas à te passer de moi, hein ? Sautons les présentations et reprenons !",
+                "ru": "О, ты вернулся после прохождения обучения! Никак не можешь без меня, да? Давай пропустим вступление и сразу к делу!",
+                "tw": "喔，你明明都看完教學了又回來啦！是不是太喜歡我了呀？那我們就跳過開場白，直接開始吧！",
+                "uk": "О, ти повернувся після завершення навчання! Ніяк не можеш без мене, еге ж? Пропустімо вступ і переходьмо до справи!"
+            },
+            "1": {
+                "en": "Welcome back! I see you already finished the tutorial, so let's skip the introductions and take you right back through it!",
+                "cn": "欢迎回来！我看你已经完成过教程了，那我们就跳过自我介绍，直接带你再逛一遍吧！",
+                "de": "Willkommen zurück! Ich sehe, du hast das Tutorial schon abgeschlossen. Überspringen wir die Einleitung und gehen wir es direkt noch einmal durch!",
+                "fr": "Bon retour ! Je vois que tu as déjà terminé le tutoriel, alors passons les introductions et refaisons le tour ensemble !",
+                "ru": "С возвращением! Вижу, ты уже прошёл обучение, так что пропустим знакомство и сразу пробежимся по нему снова!",
+                "tw": "歡迎回來！我看你已經完成過教學了，那我們就跳過自我介紹，直接帶你再逛一遍吧！",
+                "uk": "З поверненням! Бачу, ти вже пройшов навчання, тож пропустімо знайомство і знову пройдемося ним!"
+            },
+            "2": {
+                "en": "Back for another round? Since we've already met, I'll skip my intro and get us straight to the good stuff!",
+                "cn": "再来复习一遍吗？既然我们早就认识啦，我就跳过自我介绍，直接带你进入重点吧！",
+                "de": "Bereit für eine weitere Runde? Da wir uns schon kennen, überspringe ich meine Vorstellung und komme direkt zum Wesentlichen!",
+                "fr": "De retour pour un second tour ? Comme on se connaît déjà, je passe mon intro et on va droit à l'essentiel !",
+                "ru": "На второй круг? Раз мы уже знакомы, я пропущу представление и сразу перейду к самому интересному!",
+                "tw": "再來複習一遍嗎？既然我們早就認識啦，我就跳過自我介紹，直接帶你進入重點吧！",
+                "uk": "На друге коло? Оскільки ми вже знайомі, я пропущу знайомство і перейду одразу до найцікавішого!"
+            },
+            "3": {
+                "en": "Aww, missed me already? Since you completed the tutorial once, let's skip the welcome slides and start fresh!",
+                "cn": "哇，这么快就想我了吗？既然你已经完整看了一遍，我们就跳过欢迎页，直接重新开始吧！",
+                "de": "Aww, hast du mich schon vermisst? Da du das Tutorial schon einmal durchgespielt hast, überspringen wir die Begrüßung!",
+                "fr": "Aww, je te manquais déjà ? Puisque tu as déjà fini le tutoriel, sautons les diapositives d'accueil et repartons !",
+                "ru": "Ой, уже соскучился по мне? Раз ты уже прошёл обучение, пропустим приветствие и начнём заново!",
+                "tw": "哇，這麼快就想我了嗎？既然你已經完整看了一遍，我們就跳過歡迎頁，直接重新開始吧！",
+                "uk": "Ой, уже скучив за мною? Оскільки ти вже пройшов навчання, пропустімо вітальні слайди й почнімо заново!"
+            }
+        },
         "gang_dunce_seq": {
             "0": {
                 "en": "Hey, why do they keep pushing back? Are they stupid or something?",
@@ -769,6 +921,35 @@
                 "ru": "С возвращением! Я Sin, автор CRABS. Готов продолжить с того места, где мы остановились?",
                 "tw": "歡迎回來！我是 CRABS 的作者 Sin。準備好從上次停下的地方繼續了嗎？",
                 "uk": "З поверненням! Я Sin, авторка CRABS. Готовий продовжити з того місця, де ми зупинилися?"
+            }
+        },
+        "tutorial_reopen": {
+            "default": {
+                "en": "If you want to get back to this tutorial at any time, you can find a link in the CRABS help menu.",
+                "cn": "如果你想随时回到这个教程，可以在 CRABS 帮助菜单里找到入口链接。",
+                "de": "Wenn du jederzeit zu diesem Tutorial zurückkehren möchtest, findest du einen Link im CRABS-Hilfemenü.",
+                "fr": "Si tu veux revenir à ce tutoriel à tout moment, tu trouveras un lien dans le menu d'aide de CRABS.",
+                "ru": "Если захочешь вернуться к этому обучению в любое время, ссылку можно найти в меню справки CRABS.",
+                "tw": "如果你想隨時回到這個教學，可以在 CRABS 說明選單裡找到入口連結。",
+                "uk": "Якщо захочеш повернутися до цього навчання будь-коли, посилання можна знайти в меню довідки CRABS."
+            },
+            "back": {
+                "en": "Remember, you can always reopen this tutorial from the CRABS help menu.",
+                "cn": "记住哦，你随时都能从 CRABS 帮助菜单重新打开这个教程。",
+                "de": "Denk daran, du kannst dieses Tutorial jederzeit über das CRABS-Hilfemenü wieder öffnen.",
+                "fr": "N'oublie pas que tu peux toujours rouvrir ce tutoriel depuis le menu d'aide de CRABS.",
+                "ru": "Помни, ты всегда можешь снова открыть это обучение из меню справки CRABS.",
+                "tw": "記住喔，你隨時都能從 CRABS 說明選單重新打開這個教學。",
+                "uk": "Пам'ятай, ти завжди можеш знову відкрити це навчання з меню довідки CRABS."
+            },
+            "resume": {
+                "en": "You can always jump back into this tutorial anytime from the CRABS help menu.",
+                "cn": "你随时都可以从 CRABS 帮助菜单再次进入这个教程。",
+                "de": "Du kannst dieses Tutorial jederzeit über das CRABS-Hilfemenü erneut aufrufen.",
+                "fr": "Tu peux toujours relancer ce tutoriel à tout moment depuis le menu d'aide de CRABS.",
+                "ru": "Ты всегда можешь вернуться в это обучение из меню справки CRABS.",
+                "tw": "你隨時都可以從 CRABS 說明選單再次進入這個教學。",
+                "uk": "Ти завжди можеш повернутися до цього навчання з меню довідки CRABS."
             }
         },
         "tutorial_guide_close": {

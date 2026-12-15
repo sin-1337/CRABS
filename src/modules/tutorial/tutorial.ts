@@ -74,11 +74,30 @@ interface ActiveInsertSlide {
   text: string;
   poseKey: string;
   targetStepIndex: number | null;
-  kind: "backtrack" | "poke" | "skit" | "sore_resume" | "gang_dunce";
+  kind: "backtrack" | "poke" | "skit" | "sore_resume" | "resume_seq" | "gang_dunce";
   peekGang?: boolean;
   gangPoseKey?: string | null;
   speaker?: "sin" | "gang";
 }
+
+interface ResumeSkitBeat {
+  poseKey: string;
+  bank: keyof typeof SKIT_PHRASE_COUNTS;
+}
+
+const SPANK_RESUME_BEATS: ResumeSkitBeat[] = [
+  { poseKey: "char_sore", bank: "sore_resume" },
+  { poseKey: "char_determined", bank: "sore_recover" },
+];
+
+const NORMAL_RESUME_BEATS: ResumeSkitBeat[] = [
+  { poseKey: "char_very_excited", bank: "resume_welcome" },
+  { poseKey: "char_thinking", bank: "resume_where" },
+];
+
+const COMPLETED_RESUME_BEATS: ResumeSkitBeat[] = [
+  { poseKey: "char_very_excited", bank: "completed_resume" },
+];
 
 interface GangSkitBeat {
   speaker: "sin" | "gang";
@@ -175,6 +194,10 @@ const SKIT_PHRASE_COUNTS = {
   turned_upset: 2,
   angry_exit: 1,
   sore_resume: 5,
+  sore_recover: 4,
+  resume_welcome: 4,
+  resume_where: 4,
+  completed_resume: 4,
   gang_dunce_snark: 3,
   sin_defuse: 3,
   sin_dunce_sad: 3,
@@ -211,6 +234,9 @@ export class Tutorial extends CRABS_Base {
   private consecutiveBacks: number = 0;
   private gangBeatIndex: number = 0;
   private gangReturnStepIndex: number = 0;
+  private resumeBeats: ResumeSkitBeat[] = [];
+  private resumeBeatIndex: number = 0;
+  private resumeReturnStepIndex: number = 0;
   private lastBacktrackIdx: number = -1;
   private lastPhraseByBank: Record<string, number> = {};
 
@@ -283,34 +309,113 @@ export class Tutorial extends CRABS_Base {
   public startTutorial(forceRestart: boolean = false): void {
     this.loadState();
     const wasSpankedOut = Boolean(this.state.forcedQuitBySpank);
+    const wasCompleted = Boolean(this.state.completed);
+    const isResuming =
+      !forceRestart && this.state.dismissed && !wasCompleted;
+
+    this.skitStage = "none";
+    this.consecutiveBacks = 0;
+    this.gangBeatIndex = 0;
 
     if (forceRestart) {
       this.state.stepIndex = 0;
       this.state.completed = false;
       this.state.dismissed = false;
       this.lastMode = "default";
-    } else if (this.state.dismissed && !this.state.completed) {
+    } else if (wasCompleted && !wasSpankedOut) {
+      const postIntroIdx = Math.max(
+        0,
+        TUTORIAL_STEPS.findIndex((s) => s.id === "tutorial_guide_close"),
+      );
+      this.state.stepIndex = postIntroIdx;
+      this.state.completed = false;
+      this.state.dismissed = false;
+      this.lastMode = "default";
+      this.saveState();
+      this.startResumeSequence(COMPLETED_RESUME_BEATS, postIntroIdx);
+      return;
+    } else if (wasCompleted) {
+      this.state.stepIndex = 0;
+      this.state.completed = false;
+      this.state.dismissed = false;
+      this.lastMode = "default";
+    } else if (isResuming) {
       this.lastMode = "resume";
       this.state.dismissed = false;
     } else {
       this.lastMode = "default";
     }
 
-    this.skitStage = "none";
-    this.consecutiveBacks = 0;
-    this.gangBeatIndex = 0;
     if (wasSpankedOut) {
       this.state.forcedQuitBySpank = false;
-      this.activeInsert = {
-        text: this.pickSkitPhrase("sore_resume"),
-        poseKey: "char_sore",
-        targetStepIndex: this.state.stepIndex,
-        kind: "sore_resume",
-      };
-    } else {
-      this.activeInsert = null;
+      this.saveState();
+      this.startResumeSequence(SPANK_RESUME_BEATS, this.state.stepIndex);
+      return;
     }
 
+    if (isResuming) {
+      this.saveState();
+      this.startResumeSequence(NORMAL_RESUME_BEATS, this.state.stepIndex);
+      return;
+    }
+
+    this.activeInsert = null;
+    this.saveState();
+    this.render();
+  }
+
+  /**
+   * Starts a multi-beat resume transition sequence before returning to a step.
+   *
+   * @param {ResumeSkitBeat[]} beats - Ordered beats to play during resume.
+   * @param {number} targetStepIndex - Step index to display after the sequence.
+   * @returns {void}
+   */
+  private startResumeSequence(
+    beats: ResumeSkitBeat[],
+    targetStepIndex: number,
+  ): void {
+    this.resumeBeats = beats;
+    this.resumeBeatIndex = 0;
+    this.resumeReturnStepIndex = targetStepIndex;
+    this.renderResumeBeat(0);
+  }
+
+  /**
+   * Renders a single beat of the active resume transition sequence.
+   *
+   * @param {number} beatIdx - Zero-based index into `resumeBeats`.
+   * @returns {void}
+   */
+  private renderResumeBeat(beatIdx: number): void {
+    const beat = this.resumeBeats[beatIdx];
+    if (!beat) return;
+
+    this.activeInsert = {
+      text: this.pickSkitPhrase(beat.bank),
+      poseKey: beat.poseKey,
+      targetStepIndex: this.resumeReturnStepIndex,
+      kind: "resume_seq",
+    };
+    this.render();
+  }
+
+  /**
+   * Advances to the next resume transition beat or returns to the saved step.
+   *
+   * @returns {void}
+   */
+  private advanceResumeSequence(): void {
+    this.resumeBeatIndex++;
+    if (this.resumeBeatIndex < this.resumeBeats.length) {
+      this.renderResumeBeat(this.resumeBeatIndex);
+      return;
+    }
+
+    this.state.stepIndex = this.resumeReturnStepIndex;
+    this.activeInsert = null;
+    this.skitStage = "none";
+    this.consecutiveBacks = 0;
     this.saveState();
     this.render();
   }
@@ -538,7 +643,7 @@ export class Tutorial extends CRABS_Base {
       if (zone === "butt") {
         const beltNum = Math.floor(Math.random() * 4) + 1;
         const soundPath = `Audio/Belt${beltNum}.mp3`;
-        const globalWin = window as any;
+        const globalWin = window;
         if (typeof globalWin.AudioPlayInstantSound === "function") {
           globalWin.AudioPlayInstantSound(soundPath);
         } else {
@@ -626,9 +731,12 @@ export class Tutorial extends CRABS_Base {
         if (key === "music") {
           return `<img src="${Tutorial.MUSIC_ICON_DATA_URI}" class="CRABS_tut_inline_icon" alt="music" >`;
         }
+        const isStatusIcon = /^(gag|blind|deaf)/.test(key);
         return Assets.printimage({
           key: key as any,
-          css_class_override: "CRABS_tut_inline_icon",
+          css_class_override: isStatusIcon
+            ? "CRABS_tut_inline_icon CRABS_tut_inline_icon_status"
+            : "CRABS_tut_inline_icon",
           tooltip_override: false,
           alt_override: key,
         });
@@ -774,7 +882,8 @@ export class Tutorial extends CRABS_Base {
     const isGangDunce = this.activeInsert?.kind === "gang_dunce";
     const isCenteredInsert =
       this.activeInsert?.kind === "backtrack" ||
-      this.activeInsert?.kind === "sore_resume";
+      this.activeInsert?.kind === "sore_resume" ||
+      this.activeInsert?.kind === "resume_seq";
     const isPeekGang = Boolean(this.activeInsert?.peekGang);
     const hasGangOnStage =
       isGangDunce && Boolean(this.activeInsert?.gangPoseKey);
@@ -1026,6 +1135,11 @@ export class Tutorial extends CRABS_Base {
       return;
     }
 
+    if (this.activeInsert?.kind === "resume_seq") {
+      this.advanceResumeSequence();
+      return;
+    }
+
     if (this.activeInsert) {
       const wasBacktrack = this.activeInsert.kind === "backtrack";
       if (this.activeInsert.targetStepIndex !== null) {
@@ -1071,6 +1185,11 @@ export class Tutorial extends CRABS_Base {
 
     if (this.activeInsert?.kind === "gang_dunce") {
       this.advanceGangDunceSkit();
+      return;
+    }
+
+    if (this.activeInsert?.kind === "resume_seq") {
+      this.advanceResumeSequence();
       return;
     }
 
@@ -1121,6 +1240,7 @@ export class Tutorial extends CRABS_Base {
     this.activeInsert = null;
     this.skitStage = "none";
     this.consecutiveBacks = 0;
+    this.state.completed = false;
     this.state.dismissed = true;
     this.saveState();
     this.destroy();

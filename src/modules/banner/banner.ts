@@ -151,7 +151,7 @@ export class Banner extends CRABS_Base {
       this.isFetching = true;
       this.lastSentTime = now;
 
-      const serverSend = (window as any).ServerSend;
+      const serverSend = window.ServerSend;
       if (typeof serverSend === "function") {
         serverSend("AccountQuery", { Query: "OnlineFriends" });
       }
@@ -272,7 +272,7 @@ export class Banner extends CRABS_Base {
         this.isDirty = true;
       }
 
-      const pState = (window as any).Player?.MapData?.PrivateState;
+      const pState = window.Player?.MapData?.PrivateState;
       const keySig = pState
         ? `${Boolean(pState.HasKeyBronze)}-${Boolean(pState.HasKeySilver)}-${Boolean(pState.HasKeyGold)}`
         : "";

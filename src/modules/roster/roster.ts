@@ -205,7 +205,7 @@ export class Roster extends CRABS_Base {
     Drawer.registerView({
       id: "roster",
       title: () => {
-        const win = window as any;
+        const win = window;
         const lastRoom = win.Player?.LastChatRoom;
         const fallbackName =
           typeof lastRoom === "string" ? lastRoom : lastRoom?.Name;
@@ -269,7 +269,7 @@ export class Roster extends CRABS_Base {
 
     // Hook: Character rendering pass to inject tracking glows and deferred name indicators
     this.safeHook("DrawCharacter", -100, (args: any, next: Function) => {
-      const globalWindow = window as any;
+      const globalWindow = window;
       let isTarget = false;
 
       const character = args[0];
@@ -371,7 +371,7 @@ export class Roster extends CRABS_Base {
         console.error("[CRABS] Error rendering compass:", compassErr);
       }
 
-      const globalWindow = window as any;
+      const globalWindow = window;
 
       // Detect immediate map key pickups or drops
       const pState = globalWindow.Player?.MapData?.PrivateState;
@@ -752,7 +752,7 @@ export class Roster extends CRABS_Base {
             ? data
             : data?.SourceMemberNumber || data?.MemberNumber;
 
-        const globalWindow = window as any;
+        const globalWindow = window;
         const characters = Array.isArray(globalWindow.ChatRoomCharacter)
           ? globalWindow.ChatRoomCharacter
           : [];
@@ -935,7 +935,7 @@ export class Roster extends CRABS_Base {
             </div>`;
     }
 
-    const getNickname = (window as any).CharacterNickname;
+    const getNickname = window.CharacterNickname;
     const rawName =
       typeof getNickname === "function"
         ? getNickname(character)
@@ -1018,7 +1018,7 @@ export class Roster extends CRABS_Base {
       this.isFetching = true;
       this.lastSentTime = now;
 
-      const serverSend = (window as any).ServerSend;
+      const serverSend = window.ServerSend;
       if (typeof serverSend === "function") {
         serverSend("AccountQuery", { Query: "OnlineFriends" });
       }
@@ -1136,7 +1136,7 @@ export class Roster extends CRABS_Base {
       }
 
       const isMe =
-        typeof character.IsPlayer === "function"
+        "IsPlayer" in character && typeof character.IsPlayer === "function"
           ? character.IsPlayer()
           : character.MemberNumber ===
             (typeof Player !== "undefined" ? Player?.MemberNumber : undefined);

@@ -219,7 +219,7 @@ export function syncCanvasHoverToDOM(memberNumber: number | null): void {
  * @param {number} targetId - The MemberNumber of the player to locate.
  */
 export function autoPaginateToPlayer(targetId: number): void {
-  const globalWindow = window as any;
+  const globalWindow = window;
 
   if (
     globalWindow.CurrentScreen !== "ChatRoom" ||
@@ -375,7 +375,7 @@ export function drawCompass(
   const targetId = trackedMapPlayer || hoveredMapPlayer;
   if (!targetId || !Settings.instance.data.showMapCompass) return;
 
-  const globalWindow = window as any;
+  const globalWindow = window;
   if (
     typeof globalWindow.ChatRoomMapViewIsActive !== "function" ||
     !globalWindow.ChatRoomMapViewIsActive()
@@ -473,7 +473,7 @@ export function drawNameIndicator(
   y: number,
   getColorBrightness: (color: string) => number,
 ): void {
-  const globalWindow = window as any;
+  const globalWindow = window;
   const canvas = globalWindow.MainCanvas as HTMLCanvasElement | undefined;
   const canvasContext = canvas?.getContext("2d");
   if (!canvasContext || !character) return;
@@ -547,7 +547,7 @@ export function drawFocusGlow(
 ): void {
   if (!Settings.instance.data.enableFocusHalo) return;
 
-  const globalWindow = window as any;
+  const globalWindow = window;
   const context = (globalWindow.MainCanvas as HTMLCanvasElement)?.getContext(
     "2d",
   );

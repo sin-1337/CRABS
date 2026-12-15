@@ -93,7 +93,7 @@ export class PrivacyMode extends CRABS_Base {
     this.safeHook(
       "NotificationTitleUpdate",
       10,
-      (args: any[], next: (args: any[]) => any) => {
+      (args, next) => {
         if (this.isVisible) {
           const spoofedTitle = this.t("window.title") || "Blank.html";
           if (document.title !== spoofedTitle) {
@@ -113,7 +113,7 @@ export class PrivacyMode extends CRABS_Base {
    * @private
    */
   private registerNativeKeybind(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
 
     if (
       !globalWindow.KeyManager ||
@@ -123,9 +123,9 @@ export class PrivacyMode extends CRABS_Base {
       return;
     }
 
-    if (!globalWindow.KeyManager.getCategory("crabs")) {
+    if (!globalWindow.KeyManager.getCategory("crabs" as any)) {
       globalWindow.KeyManager.registerCategory({
-        id: "crabs",
+        id: "crabs" as any,
         name: { EN: "CRABS Mod" },
       });
     }
@@ -146,7 +146,7 @@ export class PrivacyMode extends CRABS_Base {
           EN: "Blanks out the left side (canvas) of the chat room.",
         },
         contextIds: [],
-        categoryId: "crabs",
+        categoryId: "crabs" as any,
         readonly: false,
         defaultKeyCombo: {
           key: "KeyB",
@@ -169,7 +169,7 @@ export class PrivacyMode extends CRABS_Base {
         action: fullAction,
         description: { EN: "Blanks out the entire screen." },
         contextIds: [],
-        categoryId: "crabs",
+        categoryId: "crabs" as any,
         readonly: false,
         defaultKeyCombo: {
           key: "KeyB",
@@ -201,7 +201,7 @@ export class PrivacyMode extends CRABS_Base {
     }
 
     this.currentMode = mode;
-    const globalWindow = window as any;
+    const globalWindow = window;
     const inMainChat =
       globalWindow.CurrentScreen === "ChatRoom" &&
       globalWindow.CurrentCharacter === null;
@@ -236,7 +236,7 @@ export class PrivacyMode extends CRABS_Base {
    * @private
    */
   private syncTitle(): void {
-    const globalWindow = window as any;
+    const globalWindow = window;
     if (typeof globalWindow.NotificationTitleUpdate === "function") {
       globalWindow.NotificationTitleUpdate();
     } else if (this.isVisible) {
@@ -257,7 +257,7 @@ export class PrivacyMode extends CRABS_Base {
     this.monitorTimer = window.setInterval(() => {
       if (this.currentMode !== "left") return;
 
-      const globalWindow = window as any;
+      const globalWindow = window;
       const inMainChat =
         globalWindow.CurrentScreen === "ChatRoom" &&
         globalWindow.CurrentCharacter === null;
