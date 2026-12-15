@@ -476,8 +476,8 @@ export class Settings extends CRABS_Base {
       );
       const phrasesData = this.sanitizeList(this.data.ignorePhrases, "\n", 250);
 
-      let words = wordsData.items;
-      let phrases = phrasesData.items;
+      const words = wordsData.items;
+      const phrases = phrasesData.items;
       const hadInvalidItems = wordsData.dropped || phrasesData.dropped;
 
       let hitCapacityLimit = false;
@@ -1171,7 +1171,7 @@ export class Settings extends CRABS_Base {
           perceptionValue !== 50
         );
       },
-      (_enabled) => {
+      () => {
         this.syncGameState();
       },
     );

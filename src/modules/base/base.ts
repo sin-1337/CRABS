@@ -269,7 +269,7 @@ export abstract class CRABS_Base {
 
     if (!Array.isArray(list)) return false;
 
-    for (const [_, command] of list.entries()) {
+    for (const [, command] of list.entries()) {
       if (command.Tag === tag && typeof command.Action === "function") {
         command.Action(action);
         return true;
