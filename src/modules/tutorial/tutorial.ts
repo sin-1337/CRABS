@@ -1,6 +1,6 @@
-import { CRABS_Base } from "../base";
+import { CRABS_Base, Assets, unlockAchievement } from "../base";
 import { ModSDKModAPI } from "bondage-club-mod-sdk";
-import { Assets } from "../base";
+import { getKeybindString } from "../base/keybinds";
 import DOMPurify from "dompurify";
 import locales from "./i18n.json";
 import { TUTORIAL_STEPS } from "./steps";
@@ -9,10 +9,137 @@ import tutorialTemplate from "./templates/tutorial.html";
 
 type StepNavMode = "default" | "back" | "resume";
 
+type SkitStage =
+  | "none"
+  | "chest"
+  | "crotch"
+  | "indignant"
+  | "turned_upset"
+  | "angry_exit";
+
+type CharacterZone = "chest" | "crotch" | "butt" | "body";
+
+interface SkitPhrase {
+  i18nKey: string;
+  poseKey: string;
+}
+
+interface ActiveInsertSlide {
+  text: string;
+  poseKey: string;
+  targetStepIndex: number | null;
+  kind: "backtrack" | "poke" | "skit" | "sore_resume" | "gang_dunce";
+  peekGang?: boolean;
+  gangPoseKey?: string | null;
+  speaker?: "sin" | "gang";
+}
+
+interface GangSkitBeat {
+  speaker: "sin" | "gang";
+  sinPose: string;
+  gangPose: string | null;
+  i18nKey?: string;
+  bank?: keyof typeof SKIT_PHRASE_COUNTS;
+}
+
+const GANG_DUNCE_BEATS: GangSkitBeat[] = [
+  { speaker: "gang", sinPose: "char_confused", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.0" },
+  { speaker: "sin", sinPose: "char_determined", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.1" },
+  { speaker: "gang", sinPose: "char_determined", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.2" },
+  { speaker: "sin", sinPose: "char_frustrated", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.3" },
+  { speaker: "gang", sinPose: "char_frustrated", gangPose: "gang_smirk", i18nKey: "skits.gang_dunce_seq.4" },
+  { speaker: "sin", sinPose: "char_determined", gangPose: null, i18nKey: "skits.gang_dunce_seq.5" },
+  { speaker: "gang", sinPose: "char_determined", gangPose: "gang_dunce", bank: "gang_dunce_snark" },
+  { speaker: "sin", sinPose: "char_thinking", gangPose: "gang_dunce", bank: "sin_defuse" },
+  { speaker: "gang", sinPose: "char_dunce_wyme", gangPose: "gang_smirk", i18nKey: "skits.gang_dunce_seq.8" },
+  { speaker: "sin", sinPose: "char_dunce_wyme", gangPose: "gang_laughing", i18nKey: "skits.gang_dunce_seq.9" },
+  { speaker: "gang", sinPose: "char_dunce_wyme", gangPose: "gang_laughing", i18nKey: "skits.gang_dunce_seq.10" },
+  { speaker: "sin", sinPose: "char_dunce", gangPose: null, bank: "sin_dunce_sad" },
+  { speaker: "sin", sinPose: "char_angry", gangPose: null, i18nKey: "skits.gang_dunce_seq.12" },
+  { speaker: "sin", sinPose: "char_thinking", gangPose: null, i18nKey: "skits.gang_dunce_seq.13" },
+];
+
+interface ZoneRect {
+  xMin: number;
+  xMax: number;
+  yMin: number;
+  yMax: number;
+}
+
+interface PoseHotZones {
+  chest?: ZoneRect;
+  crotch?: ZoneRect;
+  butt?: ZoneRect;
+}
+
+const DEFAULT_STANDING_ZONES: PoseHotZones = {
+  chest: { xMin: 0.39, xMax: 0.61, yMin: 0.44, yMax: 0.52 },
+  crotch: { xMin: 0.41, xMax: 0.59, yMin: 0.58, yMax: 0.67 },
+};
+
+const POSE_HOT_ZONES: Record<string, PoseHotZones> = {
+  char_very_excited: {
+    chest: { xMin: 0.38, xMax: 0.6, yMin: 0.45, yMax: 0.53 },
+    crotch: { xMin: 0.4, xMax: 0.58, yMin: 0.59, yMax: 0.68 },
+  },
+  char_byebye: {
+    chest: { xMin: 0.38, xMax: 0.6, yMin: 0.45, yMax: 0.53 },
+    crotch: { xMin: 0.4, xMax: 0.58, yMin: 0.59, yMax: 0.68 },
+  },
+  char_pointing_right: {
+    chest: { xMin: 0.28, xMax: 0.46, yMin: 0.44, yMax: 0.52 },
+    crotch: { xMin: 0.29, xMax: 0.45, yMin: 0.58, yMax: 0.67 },
+  },
+  char_pointing_right_v2: {
+    chest: { xMin: 0.28, xMax: 0.46, yMin: 0.44, yMax: 0.52 },
+    crotch: { xMin: 0.29, xMax: 0.45, yMin: 0.58, yMax: 0.67 },
+  },
+  char_pointing_upper_right: {
+    chest: { xMin: 0.31, xMax: 0.5, yMin: 0.44, yMax: 0.52 },
+    crotch: { xMin: 0.32, xMax: 0.49, yMin: 0.58, yMax: 0.67 },
+  },
+  char_pointing_left: {
+    chest: { xMin: 0.46, xMax: 0.66, yMin: 0.44, yMax: 0.52 },
+    crotch: { xMin: 0.48, xMax: 0.64, yMin: 0.58, yMax: 0.67 },
+  },
+  char_pointing_down: {
+    chest: { xMin: 0.39, xMax: 0.59, yMin: 0.43, yMax: 0.51 },
+    crotch: { xMin: 0.4, xMax: 0.58, yMin: 0.57, yMax: 0.67 },
+  },
+  char_turned_upset: {
+    butt: { xMin: 0.42, xMax: 0.88, yMin: 0.58, yMax: 0.82 },
+  },
+};
+
+const BACKTRACK_SKIT_BANK: SkitPhrase[] = [
+  { i18nKey: "skits.backtrack.0", poseKey: "char_thinking" },
+  { i18nKey: "skits.backtrack.1", poseKey: "char_determined" },
+  { i18nKey: "skits.backtrack.2", poseKey: "char_idea" },
+  { i18nKey: "skits.backtrack.3", poseKey: "char_thinking" },
+  { i18nKey: "skits.backtrack.4", poseKey: "char_excited" },
+];
+
+const SKIT_PHRASE_COUNTS = {
+  poke_body: 3,
+  poke_tickle: 4,
+  chest: 5,
+  crotch: 5,
+  repeat_no: 4,
+  indignant: 2,
+  turned_upset: 2,
+  angry_exit: 1,
+  sore_resume: 5,
+  gang_dunce_snark: 3,
+  sin_defuse: 3,
+  sin_dunce_sad: 3,
+} as const;
+
 interface StoredTutorialState {
   stepIndex: number;
   completed: boolean;
   dismissed: boolean;
+  forcedQuitBySpank?: boolean;
+  achievements?: string[];
 }
 
 export class Tutorial extends CRABS_Base {
@@ -24,9 +151,18 @@ export class Tutorial extends CRABS_Base {
     stepIndex: 0,
     completed: false,
     dismissed: false,
+    achievements: [],
   };
 
   private lastMode: StepNavMode = "default";
+
+  private activeInsert: ActiveInsertSlide | null = null;
+  private skitStage: SkitStage = "none";
+  private consecutiveBacks: number = 0;
+  private gangBeatIndex: number = 0;
+  private gangReturnStepIndex: number = 0;
+  private lastBacktrackIdx: number = -1;
+  private lastPhraseByBank: Record<string, number> = {};
 
   constructor(CRABS: ModSDKModAPI) {
     super(CRABS, "tutorial", locales);
@@ -49,12 +185,37 @@ export class Tutorial extends CRABS_Base {
   }
 
   public resetState(): void {
-    this.state = { stepIndex: 0, completed: false, dismissed: false };
+    const preservedAchievements = this.state.achievements || [];
+    this.state = {
+      stepIndex: 0,
+      completed: false,
+      dismissed: false,
+      achievements: preservedAchievements,
+    };
     this.saveState();
+  }
+
+  private unlockAchievement(id: string): void {
+    if (!Array.isArray(this.state.achievements)) {
+      this.state.achievements = [];
+    }
+    if (!this.state.achievements.includes(id)) {
+      this.state.achievements.push(id);
+      this.saveState();
+    }
+    // type sin.1337 in the secret checklist page to earn a special unique achievement!
+    if (id === "tutorial_spanked") {
+      unlockAchievement("flunk_out");
+    } else if (id === "tutorial_dunce") {
+      unlockAchievement("dunce");
+    }
   }
 
   /** Starts or resumes the tutorial overlay */
   public startTutorial(forceRestart: boolean = false): void {
+    this.loadState();
+    const wasSpankedOut = Boolean(this.state.forcedQuitBySpank);
+
     if (forceRestart) {
       this.state.stepIndex = 0;
       this.state.completed = false;
@@ -67,25 +228,298 @@ export class Tutorial extends CRABS_Base {
       this.lastMode = "default";
     }
 
+    this.skitStage = "none";
+    this.consecutiveBacks = 0;
+    this.gangBeatIndex = 0;
+    if (wasSpankedOut) {
+      this.state.forcedQuitBySpank = false;
+      this.activeInsert = {
+        text: this.pickSkitPhrase("sore_resume"),
+        poseKey: "char_sore",
+        targetStepIndex: this.state.stepIndex,
+        kind: "sore_resume",
+      };
+    } else {
+      this.activeInsert = null;
+    }
+
     this.saveState();
     this.render();
   }
 
+  private pickBacktrackSkit(
+    targetStepIndex: number,
+    peekGang: boolean = false,
+  ): ActiveInsertSlide {
+    let idx = Math.floor(Math.random() * BACKTRACK_SKIT_BANK.length);
+    if (BACKTRACK_SKIT_BANK.length > 1 && idx === this.lastBacktrackIdx) {
+      idx = (idx + 1) % BACKTRACK_SKIT_BANK.length;
+    }
+    this.lastBacktrackIdx = idx;
+    const entry = BACKTRACK_SKIT_BANK[idx];
+    return {
+      text: this.t(entry.i18nKey),
+      poseKey: entry.poseKey,
+      targetStepIndex,
+      kind: "backtrack",
+      peekGang,
+    };
+  }
+
+  private renderGangDunceBeat(beatIdx: number): void {
+    const beat = GANG_DUNCE_BEATS[beatIdx];
+    if (!beat) return;
+
+    if (beatIdx === 8) {
+      this.unlockAchievement("tutorial_dunce");
+    }
+
+    const text = beat.bank
+      ? this.pickSkitPhrase(beat.bank)
+      : this.t(beat.i18nKey || "");
+
+    this.activeInsert = {
+      text,
+      poseKey: beat.sinPose,
+      gangPoseKey: beat.gangPose,
+      speaker: beat.speaker,
+      targetStepIndex: this.gangReturnStepIndex,
+      kind: "gang_dunce",
+    };
+    this.render();
+  }
+
+  private startGangDunceSkit(targetStepIndex: number): void {
+    this.gangBeatIndex = 0;
+    this.gangReturnStepIndex = targetStepIndex;
+    this.renderGangDunceBeat(0);
+  }
+
+  private pickSkitPhrase(bank: keyof typeof SKIT_PHRASE_COUNTS): string {
+    const count = SKIT_PHRASE_COUNTS[bank];
+    let idx = Math.floor(Math.random() * count);
+    if (count > 1 && idx === this.lastPhraseByBank[bank]) {
+      idx = (idx + 1) % count;
+    }
+    this.lastPhraseByBank[bank] = idx;
+    return this.t(`skits.${bank}.${idx}`);
+  }
+
+  private inRect(relX: number, relY: number, rect?: ZoneRect): boolean {
+    if (!rect) return false;
+    return (
+      relX >= rect.xMin &&
+      relX <= rect.xMax &&
+      relY >= rect.yMin &&
+      relY <= rect.yMax
+    );
+  }
+
+  private getCurrentPoseKey(): string {
+    if (this.activeInsert) return this.activeInsert.poseKey;
+    return TUTORIAL_STEPS[this.state.stepIndex]?.poseKey || "char_pointing_right";
+  }
+
+  private detectCharacterZone(
+    e: MouseEvent,
+    img: HTMLImageElement,
+  ): CharacterZone {
+    const rect = img.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return "body";
+
+    const relX = (e.clientX - rect.left) / rect.width;
+    const relY = (e.clientY - rect.top) / rect.height;
+
+    const poseKey = this.getCurrentPoseKey();
+    const zones = POSE_HOT_ZONES[poseKey] || DEFAULT_STANDING_ZONES;
+
+    if (this.skitStage === "turned_upset") {
+      return this.inRect(relX, relY, zones.butt) ? "butt" : "body";
+    }
+
+    if (this.inRect(relX, relY, zones.chest)) return "chest";
+    if (this.inRect(relX, relY, zones.crotch)) return "crotch";
+    return "body";
+  }
+
+  private onCharacterClick(e: MouseEvent): void {
+    const img = (e.currentTarget as HTMLElement)?.querySelector("img");
+    if (!img) return;
+
+    const currentStep = TUTORIAL_STEPS[this.state.stepIndex];
+    if (!this.activeInsert && currentStep?.isTerminal) {
+      this.state.completed = true;
+      this.saveState();
+      this.destroy();
+      return;
+    }
+
+    if (this.activeInsert?.kind === "gang_dunce") {
+      return;
+    }
+
+    if (this.skitStage === "angry_exit") {
+      this.skitStage = "none";
+      this.activeInsert = null;
+      this.destroy();
+      return;
+    }
+
+    const zone = this.detectCharacterZone(e, img);
+
+    // Active chest/crotch skit stage
+    if (this.skitStage === "chest" || this.skitStage === "crotch") {
+      if (zone === this.skitStage) {
+        const poseKey =
+          this.skitStage === "chest" ? "char_frustrated" : "char_embarrassed";
+        this.activeInsert = {
+          text: this.pickSkitPhrase("repeat_no"),
+          poseKey,
+          targetStepIndex: null,
+          kind: "skit",
+        };
+        this.render();
+        return;
+      }
+
+      const opposite = this.skitStage === "chest" ? "crotch" : "chest";
+      if (zone === opposite) {
+        this.skitStage = "indignant";
+        this.activeInsert = {
+          text: this.pickSkitPhrase("indignant"),
+          poseKey: "char_indignant",
+          targetStepIndex: null,
+          kind: "skit",
+        };
+        this.render();
+        return;
+      }
+
+      // Clicking elsewhere on her body cancels the skit
+      this.skitStage = "none";
+      this.activeInsert = null;
+      this.render();
+      return;
+    }
+
+    if (this.skitStage === "indignant") {
+      this.skitStage = "turned_upset";
+      this.activeInsert = {
+        text: this.pickSkitPhrase("turned_upset"),
+        poseKey: "char_turned_upset",
+        targetStepIndex: null,
+        kind: "skit",
+      };
+      this.render();
+      return;
+    }
+
+    if (this.skitStage === "turned_upset") {
+      if (zone === "butt") {
+        this.skitStage = "angry_exit";
+        this.state.forcedQuitBySpank = true;
+        this.state.dismissed = true;
+        this.unlockAchievement("tutorial_spanked");
+        this.saveState();
+        this.activeInsert = {
+          text: this.pickSkitPhrase("angry_exit"),
+          poseKey: "char_angry",
+          targetStepIndex: null,
+          kind: "skit",
+        };
+        this.render();
+        return;
+      }
+
+      this.skitStage = "none";
+      this.activeInsert = null;
+      this.render();
+      return;
+    }
+
+    // Starting from normal tutorial (or backtrack/poke)
+    if (zone === "chest") {
+      this.skitStage = "chest";
+      this.activeInsert = {
+        text: this.pickSkitPhrase("chest"),
+        poseKey: "char_frustrated",
+        targetStepIndex: null,
+        kind: "skit",
+      };
+      this.render();
+      return;
+    }
+
+    if (zone === "crotch") {
+      this.skitStage = "crotch";
+      this.activeInsert = {
+        text: this.pickSkitPhrase("crotch"),
+        poseKey: "char_embarrassed",
+        targetStepIndex: null,
+        kind: "skit",
+      };
+      this.render();
+      return;
+    }
+
+    // Full-body poke easter egg (always responds with funny dialogue, never advances tutorial)
+    const useTickle = Math.random() < 0.5;
+    this.activeInsert = {
+      text: this.pickSkitPhrase(useTickle ? "poke_tickle" : "poke_body"),
+      poseKey: useTickle ? "char_tickle" : "char_frustrated",
+      targetStepIndex: null,
+      kind: "poke",
+    };
+    this.render();
+  }
+
+  private static readonly MUSIC_ICON_DATA_URI =
+    "data:image/svg+xml," +
+    encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>`,
+    );
+
+  private formatDialogue(text: string): string {
+    const drawerBind = getKeybindString(
+      "crabs_drawer_toggle",
+      "CTRL + ALT + D",
+    );
+    return text
+      .replace(/\{\{drawerBind\}\}/g, drawerBind)
+      .replace(/\{\{icon:([a-zA-Z0-9_]+)\}\}/g, (_, key: string) => {
+        if (key === "music") {
+          return `<img src="${Tutorial.MUSIC_ICON_DATA_URI}" class="CRABS_tut_inline_icon" alt="music" >`;
+        }
+        return Assets.printimage({
+          key: key as any,
+          css_class_override: "CRABS_tut_inline_icon",
+          tooltip_override: false,
+          alt_override: key,
+        });
+      });
+  }
+
   private getStepDialogue(step: TutorialStep): string {
     const base = step.i18nKey;
+    let text = "";
     if (this.lastMode === "back") {
       const backLine = this.t(`${base}.back`);
-      if (backLine && backLine !== `${base}.back`) return backLine;
+      if (backLine && backLine !== `${base}.back`) text = backLine;
     }
-    if (this.lastMode === "resume") {
+    if (!text && this.lastMode === "resume") {
       const resumeLine = this.t(`${base}.resume`);
-      if (resumeLine && resumeLine !== `${base}.resume`) return resumeLine;
+      if (resumeLine && resumeLine !== `${base}.resume`) text = resumeLine;
     }
-    return this.t(`${base}.default`);
+    if (!text) {
+      text = this.t(`${base}.default`);
+    }
+
+    return this.formatDialogue(text);
   }
 
   private buildChapterSidebar(currentStep: TutorialStep): string {
     const seenChapters = new Set<string>();
+    const seenSections = new Set<string>();
     let html = "";
 
     TUTORIAL_STEPS.forEach((step, index) => {
@@ -105,6 +539,25 @@ export class Tutorial extends CRABS_Base {
             ${label}
           </button>
         `;
+      }
+
+      if (step.sectionId && step.sectionTitleKey) {
+        const sectionKey = `${step.chapterId || ""}:${step.sectionId}`;
+        if (!seenSections.has(sectionKey)) {
+          seenSections.add(sectionKey);
+          const isSubActive =
+            step.sectionId === currentStep.sectionId &&
+            step.chapterId === currentStep.chapterId
+              ? "active"
+              : "";
+          const subLabel = this.t(step.sectionTitleKey);
+
+          html += `
+            <button class="CRABS_tut_chapter_item CRABS_tut_subchapter_item ${isSubActive}" data-jump-step="${index}">
+              ${subLabel}
+            </button>
+          `;
+        }
       }
     });
 
@@ -158,15 +611,63 @@ export class Tutorial extends CRABS_Base {
       if (!step) return; // Abort completely if TUTORIAL_STEPS is empty
     }
 
-    const isFirst = this.state.stepIndex === 0;
-    const isLast = this.state.stepIndex === TUTORIAL_STEPS.length - 1;
-    const maxW = step.bubbleMaxWidth ? `${step.bubbleMaxWidth}px` : "360px";
+    const isInsert = this.activeInsert !== null;
+    const isGangDunce = this.activeInsert?.kind === "gang_dunce";
+    const isCenteredInsert =
+      this.activeInsert?.kind === "backtrack" ||
+      this.activeInsert?.kind === "sore_resume";
+    const isPeekGang = Boolean(this.activeInsert?.peekGang);
+    const hasGangOnStage =
+      isGangDunce && Boolean(this.activeInsert?.gangPoseKey);
+    const gangSpeaking = isGangDunce && this.activeInsert?.speaker === "gang";
+    const isAngryExit = this.skitStage === "angry_exit";
+    const isFirst = !isInsert && this.state.stepIndex === 0;
+    const isLast =
+      isAngryExit ||
+      (!isInsert && this.state.stepIndex === TUTORIAL_STEPS.length - 1);
+    const maxW =
+      isCenteredInsert || isGangDunce
+        ? "380px"
+        : step.bubbleMaxWidth
+          ? `${step.bubbleMaxWidth}px`
+          : "360px";
+
+    const char1Left = isGangDunce
+      ? hasGangOnStage
+        ? 36
+        : 50
+      : isCenteredInsert
+        ? 50
+        : step.characterPos.left;
+    const char1Top =
+      isGangDunce || isCenteredInsert ? 62 : step.characterPos.top;
+    const bubble1Left = isGangDunce
+      ? hasGangOnStage
+        ? 36
+        : 50
+      : isCenteredInsert
+        ? 50
+        : step.bubblePos.left;
+    const bubble1Top =
+      isGangDunce || isCenteredInsert ? 26 : step.bubblePos.top;
+
+    const formattedText = isInsert
+      ? this.formatDialogue(this.activeInsert!.text)
+      : this.getStepDialogue(step);
+
+    const char2Visible = isPeekGang || hasGangOnStage;
+    const char2Pose = isPeekGang
+      ? "gang_around_corner"
+      : this.activeInsert?.gangPoseKey || "gang_neutral";
 
     const templateVars: Record<string, string> = {
       sidebarTitle: this.t("headers.chapters"),
       chapterItems: this.buildChapterSidebar(step),
-      dialogueText: this.getStepDialogue(step),
-      stepCounter: `${this.state.stepIndex + 1} / ${TUTORIAL_STEPS.length}`,
+      dialogueText: gangSpeaking ? "" : formattedText,
+      bubbleDisplay: gangSpeaking ? "none" : "block",
+      stepCounter: isInsert
+        ? `-- / ${TUTORIAL_STEPS.length}`
+        : `${this.state.stepIndex + 1} / ${TUTORIAL_STEPS.length}`,
       prevLabel: this.t("controls.prev"),
       nextLabel: isLast ? this.t("controls.finish") : this.t("controls.next"),
       closeTooltip: this.t("controls.close"),
@@ -174,14 +675,31 @@ export class Tutorial extends CRABS_Base {
         key: "close",
         css_class_override: "CRABS_icon",
       }),
-      characterImage: Assets.printimage({ key: step.poseKey as any }),
-      charTop: `${step.characterPos.top}`,
-      charLeft: `${step.characterPos.left}`,
-      bubbleTop: `${step.bubblePos.top}`,
-      bubbleLeft: `${step.bubblePos.left}`,
-      bubbleTailClass: step.bubbleTail,
+      characterImage: Assets.printimage({
+        key: (isInsert ? this.activeInsert!.poseKey : step.poseKey) as any,
+      }),
+      charTop: `${char1Top}`,
+      charLeft: `${char1Left}`,
+      bubbleTop: `${bubble1Top}`,
+      bubbleLeft: `${bubble1Left}`,
+      bubbleTailClass:
+        isCenteredInsert || isGangDunce ? "tail-bottom" : step.bubbleTail,
       bubbleMaxWidth: maxW,
-      propsContainer: this.buildPropsHtml(step),
+      char2Display: char2Visible ? "block" : "none",
+      char2ExtraClass: isPeekGang ? "CRABS_tut_character_peek" : "",
+      char2Top: `${isPeekGang ? 56 : 62}`,
+      char2Left: `${isPeekGang ? 95 : 64}`,
+      character2Image: char2Visible
+        ? Assets.printimage({ key: char2Pose as any })
+        : "",
+      bubble2Display: gangSpeaking ? "block" : "none",
+      bubble2Top: "26",
+      bubble2Left: "64",
+      bubble2TailClass: "tail-bottom",
+      bubble2MaxWidth: "380px",
+      dialogue2Text: gangSpeaking ? formattedText : "",
+      propsContainer:
+        isCenteredInsert || isGangDunce ? "" : this.buildPropsHtml(step),
     };
 
     const compiledHtml = this.template(tutorialTemplate, templateVars, false);
@@ -198,6 +716,13 @@ export class Tutorial extends CRABS_Base {
     });
 
     this.buildui(undefined, undefined, container);
+
+    const charEl = container.querySelector(
+      "#CRABS_tut_character",
+    ) as HTMLElement | null;
+    if (charEl) {
+      charEl.addEventListener("click", (e) => this.onCharacterClick(e));
+    }
 
     const prevBtn = container.querySelector(
       "#CRABS_tut_btn_prev",
@@ -247,7 +772,10 @@ export class Tutorial extends CRABS_Base {
       (jumpIndex: string) => {
         const idx = parseInt(jumpIndex, 10);
         if (!isNaN(idx) && idx >= 0 && idx < TUTORIAL_STEPS.length) {
-          this.lastMode = idx < this.state.stepIndex ? "back" : "default";
+          this.activeInsert = null;
+          this.skitStage = "none";
+          this.consecutiveBacks = 0;
+          this.lastMode = "default";
           this.state.stepIndex = idx;
           this.saveState();
           this.render();
@@ -265,19 +793,73 @@ export class Tutorial extends CRABS_Base {
       window.removeEventListener("keydown", this.boundKeyHandler, true);
     }
 
-    // Capture Escape key to close the tutorial
+    // Capture Escape and Left/Right arrow keys for tutorial navigation
     this.boundKeyHandler = (e: KeyboardEvent) => {
       if (e.key === "Escape" || e.code === "Escape") {
         e.preventDefault();
         e.stopPropagation();
         this.onDismiss();
+      } else if (e.key === "ArrowRight" || e.code === "ArrowRight") {
+        e.preventDefault();
+        e.stopPropagation();
+        this.onNext();
+      } else if (e.key === "ArrowLeft" || e.code === "ArrowLeft") {
+        e.preventDefault();
+        e.stopPropagation();
+        this.onPrev();
       }
     };
 
     window.addEventListener("keydown", this.boundKeyHandler, true);
   }
 
+  private advanceGangDunceSkit(): void {
+    this.gangBeatIndex++;
+    if (this.gangBeatIndex < GANG_DUNCE_BEATS.length) {
+      this.renderGangDunceBeat(this.gangBeatIndex);
+      return;
+    }
+
+    this.state.stepIndex = this.gangReturnStepIndex;
+    this.activeInsert = null;
+    this.skitStage = "none";
+    this.consecutiveBacks = 0;
+    this.lastMode = "default";
+    this.saveState();
+    this.render();
+  }
+
   private onNext(): void {
+    if (this.skitStage === "angry_exit") {
+      this.skitStage = "none";
+      this.activeInsert = null;
+      this.consecutiveBacks = 0;
+      this.destroy();
+      return;
+    }
+
+    if (this.activeInsert?.kind === "gang_dunce") {
+      this.advanceGangDunceSkit();
+      return;
+    }
+
+    if (this.activeInsert) {
+      const wasBacktrack = this.activeInsert.kind === "backtrack";
+      if (this.activeInsert.targetStepIndex !== null) {
+        this.state.stepIndex = this.activeInsert.targetStepIndex;
+      }
+      this.activeInsert = null;
+      this.skitStage = "none";
+      if (!wasBacktrack) {
+        this.consecutiveBacks = 0;
+      }
+      this.lastMode = "default";
+      this.saveState();
+      this.render();
+      return;
+    }
+
+    this.consecutiveBacks = 0;
     if (this.state.stepIndex < TUTORIAL_STEPS.length - 1) {
       this.state.stepIndex++;
       this.lastMode = "default";
@@ -291,15 +873,63 @@ export class Tutorial extends CRABS_Base {
   }
 
   private onPrev(): void {
-    if (this.state.stepIndex > 0) {
-      this.state.stepIndex--;
-      this.lastMode = "back";
+    if (this.skitStage === "angry_exit") {
+      this.skitStage = "none";
+      this.activeInsert = null;
+      this.consecutiveBacks = 0;
+      this.destroy();
+      return;
+    }
+
+    if (this.activeInsert?.kind === "gang_dunce") {
+      this.advanceGangDunceSkit();
+      return;
+    }
+
+    if (this.activeInsert) {
+      if (this.activeInsert.targetStepIndex !== null) {
+        this.state.stepIndex = this.activeInsert.targetStepIndex;
+      }
+      this.activeInsert = null;
+      this.skitStage = "none";
+      this.lastMode = "default";
       this.saveState();
+      this.render();
+      return;
+    }
+
+    if (this.state.stepIndex > 0) {
+      this.consecutiveBacks++;
+      const targetIdx = this.state.stepIndex - 1;
+      const alreadyEarned = Boolean(
+        this.state.achievements?.includes("tutorial_dunce"),
+      );
+
+      if (this.consecutiveBacks >= 5) {
+        const triggerChance = alreadyEarned
+          ? Math.min(0.9, 0.3 + (this.consecutiveBacks - 5) * 0.15)
+          : 1.0;
+        if (Math.random() < triggerChance) {
+          this.startGangDunceSkit(targetIdx);
+          return;
+        }
+      }
+
+      const peekChance =
+        this.consecutiveBacks >= 2
+          ? Math.min(0.75, (this.consecutiveBacks - 1) * 0.25)
+          : 0;
+      const peekGang = Math.random() < peekChance;
+
+      this.activeInsert = this.pickBacktrackSkit(targetIdx, peekGang);
       this.render();
     }
   }
 
   private onDismiss(): void {
+    this.activeInsert = null;
+    this.skitStage = "none";
+    this.consecutiveBacks = 0;
     this.state.dismissed = true;
     this.saveState();
     this.destroy();

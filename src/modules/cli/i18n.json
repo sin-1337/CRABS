@@ -273,6 +273,64 @@
           "Краб старається з усіх сил {arg}, але зрештою просто крутиться на місці.",
           "Краб залишається незворушним."
         ]
+      },
+      "pinch_action": {
+        "en": "A Crab pinches {name} on {pronoun} {part}!",
+        "cn": "一只螃蟹夹了一下 {name} 的{part}！",
+        "de": "Eine Krabbe kneift {name} in {pronoun} {part}!",
+        "fr": "Un crabe pince {name} à {pronoun} {part} !",
+        "ru": "Краб щипает {name} за {part}!",
+        "tw": "一隻螃蟹夾了一下 {name} 的{part}！",
+        "uk": "Краб щипає {name} за {part}!"
+      },
+      "pronouns": {
+        "her": {
+          "en": "her",
+          "cn": "她的",
+          "de": "ihr",
+          "fr": "son",
+          "ru": "её",
+          "tw": "她的",
+          "uk": "її"
+        },
+        "his": {
+          "en": "his",
+          "cn": "他的",
+          "de": "sein",
+          "fr": "son",
+          "ru": "его",
+          "tw": "他的",
+          "uk": "його"
+        },
+        "their": {
+          "en": "their",
+          "cn": "他们的",
+          "de": "ihr",
+          "fr": "leur",
+          "ru": "их",
+          "tw": "他們的",
+          "uk": "їх"
+        }
+      },
+      "body_parts": {
+        "nose": { "en": "nose", "cn": "鼻子", "de": "Nase", "fr": "nez", "ru": "нос", "tw": "鼻子", "uk": "ніс" },
+        "cheek": { "en": "cheek", "cn": "脸颊", "de": "Wange", "fr": "joue", "ru": "щеку", "tw": "臉頰", "uk": "щоку" },
+        "ear": { "en": "ear", "cn": "耳朵", "de": "Ohr", "fr": "oreille", "ru": "ухо", "tw": "耳朵", "uk": "вухо" },
+        "chin": { "en": "chin", "cn": "下巴", "de": "Kinn", "fr": "menton", "ru": "подбородок", "tw": "下巴", "uk": "підборіддя" },
+        "shoulder": { "en": "shoulder", "cn": "肩膀", "de": "Schulter", "fr": "épaule", "ru": "плечо", "tw": "肩膀", "uk": "плече" },
+        "arm": { "en": "arm", "cn": "手臂", "de": "Arm", "fr": "bras", "ru": "руку", "tw": "手臂", "uk": "руку" },
+        "wrist": { "en": "wrist", "cn": "手腕", "de": "Handgelenk", "fr": "poignet", "ru": "запястье", "tw": "手腕", "uk": "зап'ястя" },
+        "hand": { "en": "hand", "cn": "手", "de": "Hand", "fr": "main", "ru": "ладонь", "tw": "手", "uk": "долоню" },
+        "finger": { "en": "finger", "cn": "手指", "de": "Finger", "fr": "doigt", "ru": "палец", "tw": "手指", "uk": "палець" },
+        "waist": { "en": "waist", "cn": "腰", "de": "Taille", "fr": "taille", "ru": "талию", "tw": "腰", "uk": "талію" },
+        "hip": { "en": "hip", "cn": "臀部", "de": "Hüfte", "fr": "hanche", "ru": "бедро", "tw": "臀部", "uk": "стегно" },
+        "thigh": { "en": "thigh", "cn": "大腿", "de": "Oberschenkel", "fr": "cuisse", "ru": "бедро", "tw": "大腿", "uk": "стегно" },
+        "knee": { "en": "knee", "cn": "膝盖", "de": "Knie", "fr": "genou", "ru": "колено", "tw": "膝蓋", "uk": "коліно" },
+        "calf": { "en": "calf", "cn": "小腿", "de": "Wade", "fr": "mollet", "ru": "икру", "tw": "小腿", "uk": "литку" },
+        "ankle": { "en": "ankle", "cn": "脚踝", "de": "Knöchel", "fr": "cheville", "ru": "лодыжку", "tw": "腳踝", "uk": "щиколотку" },
+        "toe": { "en": "toe", "cn": "脚趾", "de": "Zeh", "fr": "orteil", "ru": "палец ноги", "tw": "腳趾", "uk": "палець ноги" },
+        "belly": { "en": "belly", "cn": "肚子", "de": "Bauch", "fr": "ventre", "ru": "живот", "tw": "肚子", "uk": "живіт" },
+        "back": { "en": "back", "cn": "后背", "de": "Rücken", "fr": "dos", "ru": "спину", "tw": "後背", "uk": "спину" }
       }
     }
   }

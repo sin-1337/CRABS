@@ -19,7 +19,13 @@ import { Orchestrator } from "../orchestrator";
 import { Notification } from "../notifications/notifications";
 import { Performance } from "../performance/performance";
 import { Tutorial } from "../tutorial/tutorial";
-import { CRABS_Base, Drawer, type DrawerPage, getActiveLocale } from "../base";
+import {
+  CRABS_Base,
+  Drawer,
+  type DrawerPage,
+  getActiveLocale,
+  unlockAchievement,
+} from "../base";
 import locales from "./i18n.json";
 
 /**
@@ -277,6 +283,8 @@ export class CLI extends CRABS_Base {
           }
 
           if (trimmedArgs === "rave") {
+            // type sin.1337 in the secret checklist page to earn a special unique achievement!
+            unlockAchievement("rave");
             Assets.PlayAudio("rave");
             Drawer.RaveTab();
             Notification.send({
@@ -284,6 +292,83 @@ export class CLI extends CRABS_Base {
               image: "rave",
               duration: 10000,
             });
+            return;
+          }
+
+          if (trimmedArgs === "pinch") {
+            // type sin.1337 in the secret checklist page to earn a special unique achievement!
+            unlockAchievement("pinched");
+            const bodyPartKeys = [
+              "nose",
+              "cheek",
+              "ear",
+              "chin",
+              "shoulder",
+              "arm",
+              "wrist",
+              "hand",
+              "finger",
+              "waist",
+              "hip",
+              "thigh",
+              "knee",
+              "calf",
+              "ankle",
+              "toe",
+              "belly",
+              "back",
+            ];
+            const partKey =
+              bodyPartKeys[Math.floor(Math.random() * bodyPartKeys.length)];
+            const globalWin = window as any;
+            const player = globalWin.Player;
+            const playerName =
+              player?.Nickname || player?.Name || "Someone";
+
+            const rawPronoun =
+              typeof player?.GetPronouns === "function"
+                ? player.GetPronouns()
+                : player?.Appearance?.find(
+                    (a: any) => a?.Asset?.Group?.Name === "Pronouns",
+                  )?.Asset?.Name;
+            const pronounKey =
+              rawPronoun === "SheHer"
+                ? "her"
+                : rawPronoun === "HeHim"
+                  ? "his"
+                  : "their";
+
+            const msg = this.t("crab_easter_egg.pinch_action", {
+              name: playerName,
+              pronoun: this.t(`crab_easter_egg.pronouns.${pronounKey}`),
+              part: this.t(`crab_easter_egg.body_parts.${partKey}`),
+            });
+
+            if (typeof globalWin.CharacterSetFacialExpression === "function" && player) {
+              globalWin.CharacterSetFacialExpression(player, "Eyes", "Closed", 4);
+              globalWin.CharacterSetFacialExpression(player, "Eyebrows", "Soft", 4);
+              globalWin.CharacterSetFacialExpression(player, "Mouth", "Grimace", 4);
+              globalWin.CharacterSetFacialExpression(player, "Blush", "Low", 4);
+              if (typeof globalWin.ChatRoomCharacterUpdate === "function" && globalWin.ChatRoomData) {
+                globalWin.ChatRoomCharacterUpdate(player);
+              }
+            }
+
+            if (typeof globalWin.ServerSend === "function" && globalWin.ChatRoomData) {
+              globalWin.ServerSend("ChatRoomChat", {
+                Content: "Beep",
+                Type: "Action",
+                Dictionary: [
+                  { Tag: "Beep", Text: "msg" },
+                  { Tag: "发送私聊", Text: "msg" },
+                  { Tag: "Biep", Text: "msg" },
+                  { Tag: "Sonner", Text: "msg" },
+                  { Tag: "msg", Text: msg },
+                ],
+              });
+            } else if (typeof ChatRoomSendLocal === "function") {
+              ChatRoomSendLocal(msg);
+            }
             return;
           }
 

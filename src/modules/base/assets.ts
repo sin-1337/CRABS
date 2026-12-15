@@ -32,7 +32,10 @@ export abstract class Assets {
   }
 
   protected static readonly IMAGES: ImageStore = {
-    basePath: "https://sin-1337.github.io/CRABS/images/",
+    basePath:
+      typeof __BRANCH__ !== "undefined" && __BRANCH__ === "Test"
+        ? "http://localhost:8080/CRABS/images/"
+        : "https://sin-1337.github.io/CRABS/images/",
 
     image: {
       logo: {
@@ -358,6 +361,54 @@ export abstract class Assets {
         altKey: "alt.gag_total",
         toolTipKey: "tooltips.gag_total",
       },
+      tut_banner: { file: "tutorial/01-banner.webp" },
+      tut_tab: { file: "tutorial/02-tab.webp" },
+      tut_drawer: { file: "tutorial/03-drawer.webp" },
+      tut_music: { file: "tutorial/04-music.webp" },
+      tut_hover: { file: "tutorial/05-hover.webp" },
+      tut_hover_avatar: { file: "tutorial/06-hover-avatar.webp" },
+      tut_name_highlight: { file: "tutorial/07-name-highlight.webp" },
+      tut_keys: { file: "tutorial/08-keys.webp" },
+      tut_keys_page: { file: "tutorial/09-keys-page.webp" },
+      tut_settings_overview: { file: "tutorial/10-settings-overview.webp" },
+      tut_settings_general: { file: "tutorial/11-settings-general.webp" },
+      tut_settings_drawer: { file: "tutorial/12-settings-drawer.webp" },
+      tut_settings_immersion: { file: "tutorial/13-settings-immersion.webp" },
+      tut_settings_maps: { file: "tutorial/14-settings-maps.webp" },
+      tut_settings_chat: { file: "tutorial/15-settings-chat.webp" },
+      tut_settings_chat_2: { file: "tutorial/16-settings-chat-2.webp" },
+      tut_settings_config: { file: "tutorial/17-settings-config.webp" },
+      char_angry: { file: "tutorial/characters/sin-angry.webp" },
+      char_byebye: { file: "tutorial/characters/sin-byebye.webp" },
+      char_confused: { file: "tutorial/characters/sin-confused.webp" },
+      char_determined: { file: "tutorial/characters/sin-determined.webp" },
+      char_dunce_wyme: { file: "tutorial/characters/sin-dunce-wyme.webp" },
+      char_dunce: { file: "tutorial/characters/sin-dunce.webp" },
+      char_embarrassed: { file: "tutorial/characters/sin-embarrassed.webp" },
+      char_excited: { file: "tutorial/characters/sin-excited.webp" },
+      char_frustrated: { file: "tutorial/characters/sin-frustrated.webp" },
+      char_idea: { file: "tutorial/characters/sin-idea.webp" },
+      char_indignant: { file: "tutorial/characters/sin-indignant.webp" },
+      char_pointing_down: { file: "tutorial/characters/sin-pointing-down-kneeling.webp" },
+      char_pointing_left: { file: "tutorial/characters/sin-pointing-left.webp" },
+      char_pointing_right: { file: "tutorial/characters/sin-pointing-right.webp" },
+      char_pointing_right_v2: { file: "tutorial/characters/sin-pointing-right-variant2.webp" },
+      char_pointing_upper_right: { file: "tutorial/characters/sin-pointing-upper-right.webp" },
+      char_sore: { file: "tutorial/characters/sin-sore.webp" },
+      char_thinking: { file: "tutorial/characters/sin-thinking.webp" },
+      char_tickle: { file: "tutorial/characters/sin-tickle.webp" },
+      char_turned_upset: { file: "tutorial/characters/sin-turned-around-upset.webp" },
+      char_very_excited: { file: "tutorial/characters/sin-very-excited.webp" },
+      gang_around_corner: { file: "tutorial/characters/gang-aroundcorner-annoyed.webp" },
+      gang_dunce: { file: "tutorial/characters/gang-dunce.webp" },
+      gang_laughing: { file: "tutorial/characters/gang-laughing.webp" },
+      gang_neutral: { file: "tutorial/characters/gang-neutral.webp" },
+      gang_smirk: { file: "tutorial/characters/gang-smirk.webp" },
+      checklist_rave: { file: "checklist/rave.webp" },
+      checklist_flunk: { file: "checklist/flunk.webp" },
+      checklist_dunce: { file: "checklist/dunce.webp" },
+      checklist_pinch: { file: "checklist/pinch.webp" },
+      checklist_cheater: { file: "checklist/cheater.webp" },
     },
   } as const;
 

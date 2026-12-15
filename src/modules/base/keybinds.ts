@@ -71,3 +71,39 @@ export function registerKeybind(
     defaultKeyCombo: { key: key, modifiers: modifiers },
   });
 }
+
+/**
+ * Resolves the human-readable shortcut string for a registered keybind ID.
+ */
+export function getKeybindString(
+  bindId: string,
+  fallback: string = "Unbound",
+): string {
+  try {
+    const globalWindow = window as any;
+    const bind = globalWindow.KeyManager?.getKeybinding?.(bindId);
+    if (!bind || !bind.keyCombo) return fallback;
+
+    const mods = Array.from(bind.keyCombo.modifiers || []).join(" + ");
+    let keyText = "";
+
+    if (bind.keyCombo.key) {
+      keyText =
+        globalWindow.KeybindingManager?.ASCIIKeyboardMap?.[
+          bind.keyCombo.key
+        ] ?? "";
+      if (!keyText) {
+        keyText = String(bind.keyCombo.key)
+          .replace("Key", "")
+          .replace("Digit", "");
+      }
+    } else if (bind.keyCombo.char) {
+      keyText = bind.keyCombo.char.toUpperCase();
+    }
+
+    if (!keyText && !mods) return fallback;
+    return mods && keyText ? `${mods} + ${keyText}` : mods || keyText;
+  } catch {
+    return fallback;
+  }
+}
