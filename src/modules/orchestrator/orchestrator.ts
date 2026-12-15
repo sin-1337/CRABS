@@ -442,7 +442,7 @@ export class Orchestrator extends CRABS_Base {
     this.safeHook(
       "ChatRoomRun",
       -10000,
-      (args: any[], next: (args: any[]) => any) => {
+      (args, next) => {
         try {
           if (typeof ChatRoomData !== "undefined" && ChatRoomData) {
             if (!ChatRoomData.Custom) {
@@ -477,7 +477,7 @@ export class Orchestrator extends CRABS_Base {
     this.safeHook(
       "TranslationLoad",
       10,
-      (args: any, next: (args: any[]) => any) => {
+      (args, next) => {
         return next(args);
       },
     );

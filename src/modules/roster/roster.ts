@@ -268,7 +268,7 @@ export class Roster extends CRABS_Base {
     });
 
     // Hook: Character rendering pass to inject tracking glows and deferred name indicators
-    this.safeHook("DrawCharacter", -100, (args: any, next: Function) => {
+    this.safeHook("DrawCharacter", -100, (args, next) => {
       const globalWindow = window as any;
       let isTarget = false;
 
@@ -337,7 +337,7 @@ export class Roster extends CRABS_Base {
     });
 
     // Hook: Per-frame room render cycle to calculate map coordinate hovers and canvas compass
-    this.safeHook("ChatRoomRun", 10, (args: any, next: Function) => {
+    this.safeHook("ChatRoomRun", 10, (args, next) => {
       Compass.setCurrentFrameHoveredPlayer(null);
       Compass.setDeferredIndicator(null);
 
@@ -712,7 +712,7 @@ export class Roster extends CRABS_Base {
       return result;
     };
 
-    this.safeHook("ChatRoomSync", 10, (args: any, next: Function) => {
+    this.safeHook("ChatRoomSync", 10, (args, next) => {
       const result = next(args);
       const data = args[0];
 
@@ -730,7 +730,7 @@ export class Roster extends CRABS_Base {
       return result;
     });
 
-    this.safeHook("ChatRoomSyncMemberJoin", 10, (args: any, next: Function) => {
+    this.safeHook("ChatRoomSyncMemberJoin", 10, (args, next) => {
       const result = next(args);
       const data = args[0];
 
@@ -745,7 +745,7 @@ export class Roster extends CRABS_Base {
     this.safeHook(
       "ChatRoomSyncMemberLeave",
       10,
-      (args: any, next: Function) => {
+      (args, next) => {
         const data = args[0];
         const targetId =
           typeof data === "number"
@@ -787,11 +787,16 @@ export class Roster extends CRABS_Base {
     this.safeHook("ChatRoomSyncCharacter", 10, flagDirty);
     this.safeHook("TranslationLoad", 10, flagDirty);
 
-    this.safeHook("ChatRoomMessage", 10, (args: any, next: Function) => {
+    this.safeHook("ChatRoomMessage", 10, (args, next) => {
       const result = next(args);
       const data = args[0];
 
-      if (data && (data.Type === "Action" || data.Type === "Server")) {
+      const messageType = data?.Type as string | undefined;
+      if (
+        messageType === "Action" ||
+        messageType === "Server" ||
+        messageType === "ServerMessage"
+      ) {
         this.isDirty = true;
       }
       return result;
@@ -974,7 +979,7 @@ export class Roster extends CRABS_Base {
     this.safeHook(
       "ServerAccountQueryResult",
       0,
-      (args: any, next: Function) => {
+      (args, next) => {
         const data = args[0];
 
         // Validate the payload structure: { Query: "OnlineFriends", Result: [...] }
@@ -992,7 +997,7 @@ export class Roster extends CRABS_Base {
     this.safeHook(
       "FriendListLoadFriendList",
       0,
-      (args: any, next: Function) => {
+      (args, next) => {
         const friendData = args[0];
 
         // In the native screen, the array is passed directly as the first argument

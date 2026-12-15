@@ -191,10 +191,10 @@ export class ChatManager extends CRABS_Base {
     this.safeHook(
       "ChatRoomMessageDisplay",
       10,
-      (hookArguments: any, nextFunction: Function) => {
-        const messageData = hookArguments[0];
-        const rawSender = hookArguments[2];
-        const messageDiv = nextFunction(hookArguments);
+      (args, next) => {
+        const messageData = args[0];
+        const rawSender = args[2];
+        const messageDiv = next(args);
 
         const globalWindow = window as any;
         let wasAtBottom = true;

@@ -93,13 +93,13 @@ export class PrivacyMode extends CRABS_Base {
     this.safeHook(
       "NotificationTitleUpdate",
       10,
-      (args: any[], next: (args: any[]) => any) => {
+      (args, next) => {
         if (this.isVisible) {
           const spoofedTitle = this.t("window.title") || "Blank.html";
           if (document.title !== spoofedTitle) {
             document.title = spoofedTitle;
           }
-          return null; // Suppresses native title update execution
+          return; // Suppresses native title update execution
         }
         return next(args);
       },

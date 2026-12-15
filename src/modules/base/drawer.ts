@@ -312,7 +312,7 @@ export class Drawer extends CRABS_Base {
     this.safeHook(
       "TranslationLoad",
       12,
-      (args: any, next: (args: any[]) => any) => {
+      (args, next) => {
         const result = next(args);
         if (this.instance) {
           this.refresh();
@@ -324,8 +324,8 @@ export class Drawer extends CRABS_Base {
     this.safeHook(
       "ChatRoomRun",
       15,
-      (functionArguments: any, next: (args: any[]) => any) => {
-        const result = next(functionArguments);
+      (args, next) => {
+        const result = next(args);
 
         const currentPerf = CRABS_Base.currentPerformanceLevel;
         const isLowPerformance = currentPerf !== PerformanceLevel.NORMAL;

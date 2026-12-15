@@ -8,7 +8,12 @@
  * @module base
  */
 
-import { ModSDKModAPI } from "bondage-club-mod-sdk";
+import {
+  AnyFunction,
+  GetDotedPathType,
+  ModSDKModAPI,
+  PatchHook,
+} from "bondage-club-mod-sdk";
 import DOMPurify from "dompurify";
 import "./templates/base.css";
 import wrappertemplate from "./templates/wrapper.html";
@@ -28,6 +33,18 @@ export enum PerformanceLevel {
   LOW = 1,
   CRITICAL = 2,
 }
+
+/**
+ * Signature of the global function named by a `safeHook` target.
+ * A known function keeps its parameters and return type. An unknown name
+ * falls back to a generic function so the callback stays usable.
+ */
+type SafeHookTarget<TName extends string> =
+  [GetDotedPathType<typeof globalThis, TName>] extends [never]
+    ? AnyFunction
+    : GetDotedPathType<typeof globalThis, TName> extends AnyFunction
+      ? GetDotedPathType<typeof globalThis, TName>
+      : AnyFunction;
 
 export abstract class CRABS_Base {
   declare CRABS: ModSDKModAPI;
@@ -129,16 +146,16 @@ export abstract class CRABS_Base {
    * @param priority - Execution order priority.
    * @param callback - Hook handler callback receiving `args` and `next`.
    */
-  protected safeHook(
-    targetFunction: string,
+  protected safeHook<TFunctionName extends string>(
+    targetFunction: TFunctionName,
     priority: number,
-    callback: (args: any[], next: (args: any[]) => any) => any,
+    callback: PatchHook<SafeHookTarget<TFunctionName>>,
   ): void {
     try {
-      (this.CRABS.hookFunction as any)(
+      this.CRABS.hookFunction(
         targetFunction,
         priority,
-        (args: any[], next: (args: any[]) => any) => {
+        (args, next) => {
           if (this.disabledHooks.has(targetFunction)) {
             return next(args);
           }
@@ -146,7 +163,7 @@ export abstract class CRABS_Base {
           let nextWasCalled = false;
           let baseGameCrashed = false;
 
-          const trackedNext = (nextArgs: any[]) => {
+          const trackedNext = (nextArgs: typeof args) => {
             nextWasCalled = true;
             try {
               return next(nextArgs);
@@ -204,6 +221,10 @@ export abstract class CRABS_Base {
                 // Base game also threw on fallback, prevent unhandled rejection
               }
             }
+
+            return undefined as ReturnType<
+              GetDotedPathType<typeof globalThis, TFunctionName>
+            >;
           }
         },
       );

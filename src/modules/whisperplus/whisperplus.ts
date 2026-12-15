@@ -87,14 +87,14 @@ export class WhisperPlus extends CRABS_Base {
     this.safeHook(
       "CommandParse",
       10,
-      (functionArguments: any[], next: (functionArguments: any[]) => void) => {
+      (args, next) => {
         try {
-          const command = functionArguments[0];
+          const command = args[0];
 
           if (typeof command === "string") {
             // Always normalize /w+ to /whisper+
             if (/^\/w\+\s+/i.test(command)) {
-              functionArguments[0] = command.replace(
+              args[0] = command.replace(
                 /^\/w\+\s+/i,
                 "/whisper+ ",
               );
@@ -104,7 +104,7 @@ export class WhisperPlus extends CRABS_Base {
               Settings.instance?.data?.whisperPlusAlwaysOn &&
               /^\/(whisper|w)\s+/i.test(command)
             ) {
-              functionArguments[0] = command.replace(
+              args[0] = command.replace(
                 /^\/(whisper|w)\s+/i,
                 "/whisper+ ",
               );
@@ -114,7 +114,7 @@ export class WhisperPlus extends CRABS_Base {
           console.error("[CRABS] CommandParse hook error:", err);
         }
 
-        return next(functionArguments);
+        return next(args);
       },
     );
 
@@ -125,9 +125,9 @@ export class WhisperPlus extends CRABS_Base {
     this.safeHook(
       "ChatRoomSendLocal",
       10,
-      (functionArguments: any[], next: (functionArguments: any[]) => void) => {
+      (args, next) => {
         try {
-          const message = functionArguments[0];
+          const message = args[0];
           const settings = Settings.instance?.data;
 
           if (
@@ -183,7 +183,7 @@ export class WhisperPlus extends CRABS_Base {
           console.error("[CRABS] ChatRoomSendLocal hook error:", err);
         }
 
-        return next(functionArguments);
+        return next(args);
       },
     );
 
@@ -194,15 +194,12 @@ export class WhisperPlus extends CRABS_Base {
     this.safeHook(
       "ChatRoomMessageDisplay",
       10,
-      (
-        functionArguments: any[],
-        next: (functionArguments: any[]) => HTMLDivElement,
-      ) => {
-        const div = next(functionArguments);
+      (args, next) => {
+        const div = next(args);
 
         try {
-          const data = functionArguments[0];
-          const message = functionArguments[1] as string;
+          const data = args[0];
+          const message = args[1] as string;
 
           if (
             div &&

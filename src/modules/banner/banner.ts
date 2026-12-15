@@ -114,7 +114,7 @@ export class Banner extends CRABS_Base {
     this.safeHook(
       "ServerAccountQueryResult",
       0,
-      (args: any, next: Function) => {
+      (args, next) => {
         const data = args[0];
         if (data?.Query === "OnlineFriends" && Array.isArray(data?.Result)) {
           this.onlineFriendsCache = data.Result.length;
@@ -128,7 +128,7 @@ export class Banner extends CRABS_Base {
     this.safeHook(
       "FriendListLoadFriendList",
       0,
-      (args: any, next: Function) => {
+      (args, next) => {
         const friendData = args[0];
         if (Array.isArray(friendData)) {
           this.onlineFriendsCache = friendData.length;
@@ -260,7 +260,7 @@ export class Banner extends CRABS_Base {
     this.safeHook("ChatRoomSyncCharacter", 10, flagDirty);
 
     // Frame-level loop: React to inventory key changes AND map active view transitions
-    this.safeHook("ChatRoomRun", 10, (args: any, next: Function) => {
+    this.safeHook("ChatRoomRun", 10, (args, next) => {
       const result = next(args);
 
       const isMapActive =
