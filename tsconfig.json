@@ -34,9 +34,10 @@
 		}
 	},
 	"include": [
-		"src/**/*"
-	], //Include your source TypeScript files/Include your source TypeScript files
+		"src/**/*",
+		"node_modules/bc-stubs/bc/**/*.d.ts"
+	],
 	"exclude": [
-		"node_modules",
+		"**/NativeDeclarations/Scripts/reset.d.ts"
 	]
 }

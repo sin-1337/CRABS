@@ -46,39 +46,11 @@ declare global {
   };
 
   function addChatMessage(msg: string): void;
-  function CommandCombine(command: Array<any>): void;
-  function CharacterGetEffects(C: Character): Array<string>;
-  function CharacterNickname(C: Character): string;
   function ChatRoomExit(): void;
-  function ChatRoomFocusCharacter(C: Character): void;
-  function ChatRoomGenerateChatRoomChatMessage(
-    type: string,
-    msg: string,
-  ): {
-    Content: string;
-    Type: string;
-    Dictionary: {};
-    Target?: number;
-    Sender?: number;
-  };
-  function ChatRoomMessage(data: any): void;
-  function ChatRoomRegisterMessageHandler(message: {
-    Description: string;
-    Priority: number;
-    Callback: any;
-  }): any;
-  function ChatRoomSendLocal(Content: string, Timeout?: number): void;
   function ChatRoomSendLocalChatRoomSendLocal(
     Content: string,
     Timeout?: number,
   ): void;
-  function ChatRoomStatusUpdate(payload: string): any;
-  function ChatRoomMapViewCharacterOnWhisperRange(target: Character): boolean;
-  function ChatRoomMapViewIsActive(): boolean;
-  function ElementScrollToEnd(element: string): void;
-  function ServerSend(message: string, ...args: any): Promise<any>;
-  function TextGet(text: string): void;
-  function TextGetInScope(path_to_csv: string, permission: string): void;
 }
 
 export {};
