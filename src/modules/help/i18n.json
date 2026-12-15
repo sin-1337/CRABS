@@ -423,6 +423,24 @@
             "ru": "Полная поддержка локализации для всех базовых языков игры с возвратом к английскому при отсутствии перевода.",
             "tw": "原生支援遊戲自帶的所有語言，並提供無縫的英文回退支援。",
             "uk": "Повна підтримка локалізації для всіх базових мов гри з переходом на англійську за відсутності перекладу."
+        },
+        "music_title": {
+            "en": "🎵 Music Player & Live Lyrics",
+            "cn": "🎵 音乐播放器与实时歌词",
+            "de": "🎵 Musikplayer & Live-Texte",
+            "fr": "🎵 Lecteur de musique & paroles en direct",
+            "ru": "🎵 Музыкальный плеер и тексты песен",
+            "tw": "🎵 音樂播放器與即時歌詞",
+            "uk": "🎵 Музичний плеєр та тексти пісень"
+        },
+        "music_desc": {
+            "en": "Integrated Songbird music panel showing album artwork, track title and artist, seek bar, volume slider, and real-time synced lyrics.",
+            "cn": "集成 Songbird 音乐面板，显示专辑封面、曲目标题与艺术家、进度条、音量滑块以及实时同步歌词。",
+            "de": "Integriertes Songbird-Musikpanel mit Albumcover, Titel und Interpret, Fortschrittsbalken, Lautstärkeregler und synchronisierten Live-Texten.",
+            "fr": "Panneau musical Songbird intégré affichant la pochette d'album, le titre et l'artiste, la barre de progression, le volume et les paroles synchronisées en direct.",
+            "ru": "Встроенная музыкальная панель Songbird с обложкой альбома, названием и исполнителем, полосой перемотки, громкостью и синхронизированным текстом песен.",
+            "tw": "整合 Songbird 音樂面板，顯示專輯封面、曲目標題與藝術家、進度條、音量滑桿以及即時同步歌詞。",
+            "uk": "Вбудована музична панель Songbird з обкладинкою альбому, назвою та виконавцем, смужкою перемотування, гучністю та синхронізованим текстом пісень."
         }
     },
     "commands": {
@@ -545,6 +563,15 @@
             "tw": "<b>離隊歷史：</b> 查看最近 50 位離隊玩家。點擊圖示打開 WCE 資料，點擊好友名字呼叫，點擊 ID 複製。",
             "uk": "<b>Історія виходу:</b> Перегляд 50 останніх гравців. Натисніть на піктограму профілю для WCE, на ім'я друга для сигналу або на номер для копіювання."
         },
+        "music_panel": {
+            "en": "<b>Music Panel:</b> Click the music note button in the drawer header (active when music is playing, greyed out otherwise) to open Songbird playback controls, artwork, and live lyrics.",
+            "cn": "<b>音乐面板：</b> 点击抽屉顶部的音符按钮（播放音乐时亮起，未播放时变灰）即可打开 Songbird 播放控制、封面与实时歌词。",
+            "de": "<b>Musikpanel:</b> Klicken Sie auf das Musiknoten-Symbol in der Schubladen-Kopfzeile (aktiv bei laufender Musik, sonst ausgegraut), um Songbird-Steuerung, Cover und Live-Texte zu öffnen.",
+            "fr": "<b>Panneau musical :</b> Cliquez sur l'icône de note de musique dans l'en-tête du tiroir (active lorsqu'une musique est jouée, grisée sinon) pour ouvrir les contrôles Songbird, la pochette et les paroles.",
+            "ru": "<b>Музыкальная панель:</b> Нажмите на иконку ноты в шапке панели (активна при воспроизведении, иначе серая), чтобы открыть управление Songbird, обложку и текст песни.",
+            "tw": "<b>音樂面板：</b> 點擊抽屜頂部的音符按鈕（播放音樂時亮起，未播放時變灰）即可打開 Songbird 播放控制、封面與即時歌詞。",
+            "uk": "<b>Музична панель:</b> Натисніть на піктограму ноти в шапці панелі (активна під час відтворення, інакше сіра), щоб відкрити керування Songbird, обкладинку та текст пісні."
+        },
         "font_hover": {
             "en": "<b>Font Normalization:</b> Hover over stylized player names or chat messages to decode stylized unicode fonts instantly.",
             "cn": "<b>字体标准化：</b> 悬停在花体字玩家名称或聊天信息上，立即解码样式化字体。",
@@ -573,13 +600,13 @@
             "uk": "<b>Сортування:</b> Сортуйте гравців за ролями, сім'єю D/s, коханими, друзями або природним порядком кімнати через випадний список панелі."
         },
         "drawer_layouts": {
-            "en": "<b>Layout Switching:</b> Manually switch between multiple drawer layouts to fit your display preferences.",
-            "cn": "<b>布局切换：</b> 手动在多种抽屉布局之间切换，以适应不同的显示偏好。",
-            "de": "<b>Layout-Wechsel:</b> Schalten Sie manuell zwischen verschiedenen Schubladen-Layouts um, passend zu Ihren Anzeigevorlieben.",
-            "fr": "<b>Changement de disposition :</b> Basculez manuellement entre plusieurs dispositions de tiroir selon vos préférences d'affichage.",
-            "ru": "<b>Смена макета:</b> Вручную переключайтесь между несколькими вариантами макета панели в соответствии с вашими предпочтениями.",
-            "tw": "<b>佈局切換：</b> 手動在多種抽屜佈局之間切換，以適應不同的顯示偏好。",
-            "uk": "<b>Зміна макета:</b> Вручну перемикайтеся між кількома варіантами макета панелі відповідно до ваших уподобань."
+            "en": "<b>Layout Switching:</b> Manually switch between multiple drawer layouts to fit your display preferences. When viewing Help, History, or Music, clicking this button returns you to the roster.",
+            "cn": "<b>布局切换：</b> 手动在多种抽屉布局之间切换，以适应不同的显示偏好。在查看帮助、历史或音乐面板时，点击此按钮可返回名单。",
+            "de": "<b>Layout-Wechsel:</b> Schalten Sie manuell zwischen verschiedenen Schubladen-Layouts um, passend zu Ihren Anzeigevorlieben. In den Ansichten Hilfe, Verlauf oder Musik kehren Sie damit zum Roster zurück.",
+            "fr": "<b>Changement de disposition :</b> Basculez manuellement entre plusieurs dispositions de tiroir selon vos préférences d'affichage. Depuis l'Aide, l'Historique ou la Musique, ce bouton vous ramène à la liste.",
+            "ru": "<b>Смена макета:</b> Вручную переключайтесь между несколькими вариантами макета панели. При просмотре Справки, Истории или Музыки эта кнопка возвращает к списку участников.",
+            "tw": "<b>佈局切換：</b> 手動在多種抽屜佈局之間切換，以適應不同的顯示偏好。在檢視幫助、歷史或音樂面板時，點擊此按鈕可返回名單。",
+            "uk": "<b>Зміна макета:</b> Вручну перемикайтеся між кількома варіантами макета панелі. Під час перегляду Довідки, Історії чи Музики ця кнопка повертає до списку учасників."
         },
         "reverse_hover": {
             "en": "<b>Reverse Hover:</b> Hovering a character in the game world highlights their card in the roster.",

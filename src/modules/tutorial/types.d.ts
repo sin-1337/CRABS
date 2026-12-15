@@ -1,3 +1,12 @@
+/**
+ * CRABS Tutorial Type Definitions
+ *
+ * Defines the data structures for tutorial steps and on-screen visual props.
+ *
+ * @module tutorial/types
+ */
+
+/** Represents an image or asset prop displayed during a tutorial step. */
 interface TutorialProp {
   assetKey?: string;
   imageSrc?: string;
@@ -8,6 +17,7 @@ interface TutorialProp {
   highlightGlow?: boolean;
 }
 
+/** Represents a single slide in the interactive CRABS tutorial sequence. */
 interface TutorialStep {
   id: string;
   poseKey: string;

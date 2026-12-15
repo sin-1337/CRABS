@@ -296,35 +296,68 @@ export class ChatManager extends CRABS_Base {
           const doCapitalize = !!Settings.instance?.data?.capitalizeNames;
           let isMentioned = false;
 
-          const processTextChunk = (textChunk: string): string => {
-            mentionRegex.lastIndex = 0;
-            if (mentionRegex.test(textChunk)) isMentioned = true;
-            if (!doInlineColor && !doCapitalize) return textChunk;
+          const appendProcessedTextChunk = (
+            fragment: DocumentFragment,
+            textChunk: string,
+          ): boolean => {
+            if (!textChunk) return false;
 
             mentionRegex.lastIndex = 0;
-            return textChunk.replace(
-              mentionRegex,
-              (
-                _match: string,
-                precedingBoundary: string,
-                matchedName: string,
-              ) => {
-                let formattedName = matchedName;
+            if (!doInlineColor && !doCapitalize) {
+              if (mentionRegex.test(textChunk)) isMentioned = true;
+              fragment.appendChild(document.createTextNode(textChunk));
+              return false;
+            }
 
-                if (doCapitalize) {
-                  formattedName = formattedName.replace(
-                    /\b\w/g,
-                    (firstLetter: string) => firstLetter.toUpperCase(),
-                  );
+            let modified = false;
+            let lastIndex = 0;
+            mentionRegex.lastIndex = 0;
+            let match: RegExpExecArray | null;
+
+            while ((match = mentionRegex.exec(textChunk)) !== null) {
+              isMentioned = true;
+              const matchStart = match.index;
+              const precedingBoundary = match[1];
+              const matchedName = match[2];
+
+              const prefix =
+                textChunk.slice(lastIndex, matchStart) + precedingBoundary;
+              if (prefix) {
+                fragment.appendChild(document.createTextNode(prefix));
+              }
+
+              let formattedName = matchedName;
+              if (doCapitalize) {
+                formattedName = formattedName.replace(
+                  /\b\w/g,
+                  (firstLetter: string) => firstLetter.toUpperCase(),
+                );
+              }
+
+              if (doInlineColor) {
+                const nameSpan = document.createElement("span");
+                nameSpan.style.setProperty("color", playerColor, "important");
+                nameSpan.style.setProperty("font-weight", "bold", "important");
+                nameSpan.textContent = formattedName;
+                fragment.appendChild(nameSpan);
+                modified = true;
+              } else {
+                fragment.appendChild(document.createTextNode(formattedName));
+                if (formattedName !== matchedName) {
+                  modified = true;
                 }
+              }
 
-                if (doInlineColor) {
-                  return `${precedingBoundary}<span style="color: ${playerColor} !important; font-weight: bold !important;">${formattedName}</span>`;
-                }
+              lastIndex = matchStart + match[0].length;
+            }
 
-                return `${precedingBoundary}${formattedName}`;
-              },
-            );
+            if (lastIndex < textChunk.length) {
+              fragment.appendChild(
+                document.createTextNode(textChunk.slice(lastIndex)),
+              );
+            }
+
+            return modified;
           };
 
           const searchAndHighlight = (domNode: Node) => {
@@ -335,7 +368,7 @@ export class ChatManager extends CRABS_Base {
                 const rawTextValue = childNode.nodeValue;
                 if (!rawTextValue) continue;
 
-                let newlyGeneratedHTML = "";
+                const fragment = document.createDocumentFragment();
                 let hasModifications = false;
 
                 if (ignoreRegex) {
@@ -348,29 +381,29 @@ export class ChatManager extends CRABS_Base {
                     partIndex++
                   ) {
                     if (partIndex % 2 === 0) {
-                      const processedText = processTextChunk(
-                        textPartsArray[partIndex],
-                      );
-                      if (processedText !== textPartsArray[partIndex])
+                      if (
+                        appendProcessedTextChunk(
+                          fragment,
+                          textPartsArray[partIndex],
+                        )
+                      ) {
                         hasModifications = true;
-                      newlyGeneratedHTML += processedText;
-                    } else {
-                      newlyGeneratedHTML += textPartsArray[partIndex];
+                      }
+                    } else if (textPartsArray[partIndex]) {
+                      fragment.appendChild(
+                        document.createTextNode(textPartsArray[partIndex]),
+                      );
                     }
                   }
                 } else {
-                  const processedText = processTextChunk(rawTextValue);
-                  if (processedText !== rawTextValue) hasModifications = true;
-                  newlyGeneratedHTML += processedText;
+                  hasModifications = appendProcessedTextChunk(
+                    fragment,
+                    rawTextValue,
+                  );
                 }
 
                 if (hasModifications) {
-                  const replacementSpan = document.createElement("span");
-                  replacementSpan.innerHTML = newlyGeneratedHTML;
-                  childNode.parentNode?.replaceChild(
-                    replacementSpan,
-                    childNode,
-                  );
+                  childNode.parentNode?.replaceChild(fragment, childNode);
                 }
               } else if (childNode.nodeType === 1) {
                 // ELEMENT_NODE

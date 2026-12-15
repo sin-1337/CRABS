@@ -2,6 +2,18 @@
 
 All notable changes to the Crazy Roster Add-on By Sin (CRABS) will be documented in this file.
 
+## [3.0.0.139] - Major Feature & Polish Release
+
+### Added
+- **Interactive Tutorial**: Added a guided walkthrough hosted by Sin, accessible from the Help view (`Start Tutorial`). Covers tutorial navigation, the floating banner, roster drawer, focus halo and 3D map compass, keys interface, and a full breakdown of every Settings tab, with `Left`/`Right` arrow and `Esc` keyboard support.
+- **Songbird Music Player & Live Lyrics**: Added an integrated Music panel to the roster drawer displaying track title, artist, album artwork, playback seek bar, volume control, and real-time synced lyrics.
+- **Room Departure History**: Tracks the last 50 players who left the room, with one-click WCE profile viewing, friend beeping, and member ID copying.
+
+### Changed & Improved
+- **Drawer Header Navigation**: The Music button is now always visible in the drawer header (greyed out when inactive), and the layout button doubles as a Return to Roster button when viewing Help, History, or Music.
+- **Mobile & Settings UX**: Improved Settings close buttons for mobile devices and refined settings save/restore behavior and profile text normalization.
+- **Help Documentation**: Expanded the Help panel with Music Player documentation and localized all new UI strings across all 7 supported languages.
+
 ## [2.1.3] - Emergency Bug Fix release 
 Fix bug that broke settings automatic save and restore.
 
