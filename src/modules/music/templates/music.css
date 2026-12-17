@@ -91,7 +91,7 @@
   align-items: center;
   padding: 2px 7px;
   border-radius: 999px;
-  font-size: 0.7rem;
+  font-size: 11.2px;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -119,7 +119,7 @@
 }
 
 .CRABS_music_title {
-  font-size: 1.08rem;
+  font-size: 17.28px;
   font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
@@ -128,7 +128,7 @@
 }
 
 .CRABS_music_artist {
-  font-size: 0.88rem;
+  font-size: 14.08px;
   font-weight: 500;
   color: #d0d0e2;
   white-space: nowrap;
@@ -137,7 +137,7 @@
 }
 
 .CRABS_music_album {
-  font-size: 0.78rem;
+  font-size: 12.48px;
   color: #9395ad;
   white-space: nowrap;
   overflow: hidden;
@@ -173,7 +173,7 @@
 .CRABS_music_times {
   display: flex;
   justify-content: space-between;
-  font-size: 0.76rem;
+  font-size: 12.16px;
   font-variant-numeric: tabular-nums;
   color: #a6a8c0;
 }
@@ -218,7 +218,7 @@
 .CRABS_music_volume_value {
   min-width: 38px;
   text-align: right;
-  font-size: 0.8rem;
+  font-size: 12.8px;
   font-variant-numeric: tabular-nums;
   color: #c8cae0;
 }
@@ -245,7 +245,7 @@
 }
 
 .CRABS_music_lyrics_title {
-  font-size: 0.8rem;
+  font-size: 12.8px;
   font-weight: 700;
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -282,7 +282,7 @@
 }
 
 .CRABS_music_lyric_line {
-  font-size: 0.9rem;
+  font-size: 14.4px;
   line-height: 1.45;
   color: #9ea0b8;
   transition: color 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
@@ -302,7 +302,7 @@
   opacity: 1;
   color: #ffffff;
   font-weight: 700;
-  font-size: 1rem;
+  font-size: 16px;
   background: rgba(255, 85, 102, 0.14);
   border-left: 3px solid #ff5566;
   padding-left: 10px;
@@ -311,7 +311,7 @@
 .CRABS_music_lyrics_empty {
   margin: auto;
   text-align: center;
-  font-size: 0.86rem;
+  font-size: 13.76px;
   color: #888aa2;
   padding: 20px 10px;
 }
@@ -361,7 +361,7 @@
 }
 
 .CRABS_songbird_chat_eyebrow {
-  font-size: 0.68rem;
+  font-size: 10.88px;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -369,7 +369,7 @@
 }
 
 .CRABS_songbird_chat_title {
-  font-size: 0.92rem;
+  font-size: 14.72px;
   font-weight: 700;
   color: #ffffff;
   white-space: nowrap;
@@ -378,7 +378,7 @@
 }
 
 .CRABS_songbird_chat_sub {
-  font-size: 0.78rem;
+  font-size: 12.48px;
   color: #b8bad2;
   white-space: nowrap;
   overflow: hidden;
@@ -386,7 +386,7 @@
 }
 
 .CRABS_songbird_chat_cta {
-  font-size: 0.74rem;
+  font-size: 11.84px;
   font-weight: 700;
   padding: 5px 10px;
   border-radius: 999px;

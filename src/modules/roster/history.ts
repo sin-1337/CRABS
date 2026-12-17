@@ -554,7 +554,7 @@ export function buildHistoryRoster(
         rec.Nickname || rec.Name || `Member ${rec.MemberNumber}`,
       ),
       PlayerIcons: playerIcons,
-      StatusIcons: `<span style="font-size: 0.95rem; opacity: 0.6; padding-right: 4px;">${timeStr}</span>`,
+      StatusIcons: `<span style="font-size: 15.2px; opacity: 0.6; padding-right: 4px;">${timeStr}</span>`,
       CompassBlock: "",
     };
 
