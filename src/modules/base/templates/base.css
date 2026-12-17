@@ -100,7 +100,7 @@
 }
 
 .CRABS_icon {
-  width: 1.5rem;
+  width: 24px;
   height: auto;
 }
 
@@ -210,8 +210,8 @@
 /* Universal constraint for standalone fallback and menu icons */
 img.CRABS_error_icon,
 img.CRABS_menu_icon {
-  width: 1.5rem !important;
-  height: 1.5rem !important;
+  width: 24px !important;
+  height: 24px !important;
   max-width: 24px !important;
   max-height: 24px !important;
   object-fit: contain !important;
