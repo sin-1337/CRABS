@@ -305,7 +305,7 @@ export class SelectWidget extends UIWidget {
       const currentHtml = options
         .map(
           (opt) =>
-            `<option value="${opt.value}" ${opt.value === this.getValue() ? "selected" : ""} style="background-color: #222222; color: #FFFFFF;">${opt.text}</option>`,
+            `<option value="${opt.value}" ${opt.value === this.getValue() ? "selected" : ""} style="background-color: #222222; color: #FFFFFF; font-size: inherit;">${opt.text}</option>`,
         )
         .join("");
 
@@ -448,6 +448,7 @@ export class InputWidget extends UIWidget {
         inputWidth,
         40,
       );
+      globalWindow.ElementSetFontSize?.(this.domID, 22);
     } else if (document.getElementById(this.domID)) {
       globalWindow.ElementPosition(this.domID, -1000, -1000, 0, 0);
     }
@@ -722,6 +723,7 @@ export class TextAreaWidget extends UIWidget {
         inputWidth,
         120,
       );
+      globalWindow.ElementSetFontSize?.(this.domID, 20);
     } else if (document.getElementById(this.domID)) {
       globalWindow.ElementPosition(this.domID, -1000, -1000, 0, 0);
     }
