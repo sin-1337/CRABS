@@ -184,6 +184,11 @@
   white-space: normal;
 }
 
+.CRABS_tut_ui_ref {
+  font-weight: 700;
+  color: #1d4ed8;
+}
+
 .CRABS_tut_inline_icon {
   display: inline-block;
   width: 1.25em;

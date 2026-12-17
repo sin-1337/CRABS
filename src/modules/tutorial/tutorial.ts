@@ -63,7 +63,7 @@ type SkitStage =
   | "turned_upset"
   | "angry_exit";
 
-type CharacterZone = "chest" | "crotch" | "butt" | "body";
+type CharacterZone = "chest" | "crotch" | "butt" | "nose" | "body";
 
 interface SkitPhrase {
   i18nKey: string;
@@ -81,27 +81,27 @@ interface ActiveInsertSlide {
 }
 
 interface ResumeSkitBeat {
-  poseKey: string;
+  poseKey: string | string[];
   bank: keyof typeof SKIT_PHRASE_COUNTS;
 }
 
 const SPANK_RESUME_BEATS: ResumeSkitBeat[] = [
-  { poseKey: "char_sore", bank: "sore_resume" },
-  { poseKey: "char_determined", bank: "sore_recover" },
+  { poseKey: ["char_sore", "char_arms_crossed"], bank: "sore_resume" },
+  { poseKey: ["char_cough", "char_determined", "char_hands_on_hips"], bank: "sore_recover" },
 ];
 
 const NORMAL_RESUME_BEATS: ResumeSkitBeat[] = [
-  { poseKey: "char_very_excited", bank: "resume_welcome" },
-  { poseKey: "char_thinking", bank: "resume_where" },
+  { poseKey: ["char_very_excited", "char_curtsy", "char_hands_folded"], bank: "resume_welcome" },
+  { poseKey: ["char_thinking", "char_thinking2", "char_cough"], bank: "resume_where" },
 ];
 
 const COMPLETED_RESUME_BEATS: ResumeSkitBeat[] = [
-  { poseKey: "char_very_excited", bank: "completed_resume" },
+  { poseKey: ["char_very_excited", "char_curtsy"], bank: "completed_resume" },
 ];
 
 interface GangSkitBeat {
   speaker: "sin" | "gang";
-  sinPose: string;
+  sinPose: string | string[];
   gangPose: string | null;
   i18nKey?: string;
   bank?: keyof typeof SKIT_PHRASE_COUNTS;
@@ -109,19 +109,19 @@ interface GangSkitBeat {
 
 const GANG_DUNCE_BEATS: GangSkitBeat[] = [
   { speaker: "gang", sinPose: "char_confused", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.0" },
-  { speaker: "sin", sinPose: "char_determined", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.1" },
-  { speaker: "gang", sinPose: "char_determined", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.2" },
-  { speaker: "sin", sinPose: "char_frustrated", gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.3" },
-  { speaker: "gang", sinPose: "char_frustrated", gangPose: "gang_smirk", i18nKey: "skits.gang_dunce_seq.4" },
-  { speaker: "sin", sinPose: "char_determined", gangPose: null, i18nKey: "skits.gang_dunce_seq.5" },
-  { speaker: "gang", sinPose: "char_determined", gangPose: "gang_dunce", bank: "gang_dunce_snark" },
-  { speaker: "sin", sinPose: "char_thinking", gangPose: "gang_dunce", bank: "sin_defuse" },
+  { speaker: "sin", sinPose: ["char_determined", "char_hands_on_hips"], gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.1" },
+  { speaker: "gang", sinPose: ["char_determined", "char_hands_on_hips"], gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.2" },
+  { speaker: "sin", sinPose: ["char_frustrated", "char_arms_crossed"], gangPose: "gang_neutral", i18nKey: "skits.gang_dunce_seq.3" },
+  { speaker: "gang", sinPose: ["char_frustrated", "char_arms_crossed"], gangPose: "gang_smirk", i18nKey: "skits.gang_dunce_seq.4" },
+  { speaker: "sin", sinPose: ["char_determined", "char_hands_on_hips"], gangPose: null, i18nKey: "skits.gang_dunce_seq.5" },
+  { speaker: "gang", sinPose: ["char_determined", "char_hands_on_hips"], gangPose: "gang_dunce", bank: "gang_dunce_snark" },
+  { speaker: "sin", sinPose: ["char_thinking", "char_thinking2"], gangPose: "gang_dunce", bank: "sin_defuse" },
   { speaker: "gang", sinPose: "char_dunce_wyme", gangPose: "gang_smirk", i18nKey: "skits.gang_dunce_seq.8" },
   { speaker: "sin", sinPose: "char_dunce_wyme", gangPose: "gang_laughing", i18nKey: "skits.gang_dunce_seq.9" },
   { speaker: "gang", sinPose: "char_dunce_wyme", gangPose: "gang_laughing", i18nKey: "skits.gang_dunce_seq.10" },
   { speaker: "sin", sinPose: "char_dunce", gangPose: null, bank: "sin_dunce_sad" },
-  { speaker: "sin", sinPose: "char_angry", gangPose: null, i18nKey: "skits.gang_dunce_seq.12" },
-  { speaker: "sin", sinPose: "char_thinking", gangPose: null, i18nKey: "skits.gang_dunce_seq.13" },
+  { speaker: "sin", sinPose: "char_angry", gangPose: null, bank: "sin_dunce_yell" },
+  { speaker: "sin", sinPose: ["char_cough", "char_thinking2", "char_thinking"], gangPose: null, bank: "sin_dunce_resume" },
 ];
 
 interface ZoneRect {
@@ -135,41 +135,50 @@ interface PoseHotZones {
   chest?: ZoneRect;
   crotch?: ZoneRect;
   butt?: ZoneRect;
+  nose?: ZoneRect;
 }
 
 const DEFAULT_STANDING_ZONES: PoseHotZones = {
   chest: { xMin: 0.39, xMax: 0.61, yMin: 0.44, yMax: 0.52 },
   crotch: { xMin: 0.41, xMax: 0.59, yMin: 0.58, yMax: 0.67 },
+  nose: { xMin: 0.44, xMax: 0.56, yMin: 0.24, yMax: 0.31 },
 };
 
 const POSE_HOT_ZONES: Record<string, PoseHotZones> = {
   char_very_excited: {
     chest: { xMin: 0.38, xMax: 0.6, yMin: 0.45, yMax: 0.53 },
     crotch: { xMin: 0.4, xMax: 0.58, yMin: 0.59, yMax: 0.68 },
+    nose: { xMin: 0.44, xMax: 0.56, yMin: 0.24, yMax: 0.31 },
   },
   char_byebye: {
     chest: { xMin: 0.38, xMax: 0.6, yMin: 0.45, yMax: 0.53 },
     crotch: { xMin: 0.4, xMax: 0.58, yMin: 0.59, yMax: 0.68 },
+    nose: { xMin: 0.44, xMax: 0.56, yMin: 0.24, yMax: 0.31 },
   },
   char_pointing_right: {
     chest: { xMin: 0.28, xMax: 0.46, yMin: 0.44, yMax: 0.52 },
     crotch: { xMin: 0.29, xMax: 0.45, yMin: 0.58, yMax: 0.67 },
+    nose: { xMin: 0.32, xMax: 0.43, yMin: 0.24, yMax: 0.31 },
   },
   char_pointing_right_v2: {
     chest: { xMin: 0.28, xMax: 0.46, yMin: 0.44, yMax: 0.52 },
     crotch: { xMin: 0.29, xMax: 0.45, yMin: 0.58, yMax: 0.67 },
+    nose: { xMin: 0.32, xMax: 0.43, yMin: 0.24, yMax: 0.31 },
   },
   char_pointing_upper_right: {
     chest: { xMin: 0.31, xMax: 0.5, yMin: 0.44, yMax: 0.52 },
     crotch: { xMin: 0.32, xMax: 0.49, yMin: 0.58, yMax: 0.67 },
+    nose: { xMin: 0.35, xMax: 0.46, yMin: 0.24, yMax: 0.31 },
   },
   char_pointing_left: {
     chest: { xMin: 0.46, xMax: 0.66, yMin: 0.44, yMax: 0.52 },
     crotch: { xMin: 0.48, xMax: 0.64, yMin: 0.58, yMax: 0.67 },
+    nose: { xMin: 0.5, xMax: 0.62, yMin: 0.24, yMax: 0.31 },
   },
   char_pointing_down: {
     chest: { xMin: 0.39, xMax: 0.59, yMin: 0.43, yMax: 0.51 },
     crotch: { xMin: 0.4, xMax: 0.58, yMin: 0.57, yMax: 0.67 },
+    nose: { xMin: 0.44, xMax: 0.56, yMin: 0.24, yMax: 0.31 },
   },
   char_turned_upset: {
     butt: { xMin: 0.42, xMax: 0.88, yMin: 0.58, yMax: 0.82 },
@@ -178,29 +187,32 @@ const POSE_HOT_ZONES: Record<string, PoseHotZones> = {
 
 const BACKTRACK_SKIT_BANK: SkitPhrase[] = [
   { i18nKey: "skits.backtrack.0", poseKey: "char_thinking" },
-  { i18nKey: "skits.backtrack.1", poseKey: "char_determined" },
+  { i18nKey: "skits.backtrack.1", poseKey: "char_hands_on_hips" },
   { i18nKey: "skits.backtrack.2", poseKey: "char_idea" },
-  { i18nKey: "skits.backtrack.3", poseKey: "char_thinking" },
+  { i18nKey: "skits.backtrack.3", poseKey: "char_thinking2" },
   { i18nKey: "skits.backtrack.4", poseKey: "char_excited" },
 ];
 
 const SKIT_PHRASE_COUNTS = {
-  poke_body: 3,
-  poke_tickle: 4,
+  poke_body: 5,
+  poke_tickle: 5,
+  nose_sneeze: 5,
   chest: 5,
   crotch: 5,
-  repeat_no: 4,
-  indignant: 2,
-  turned_upset: 2,
-  angry_exit: 1,
+  repeat_no: 6,
+  indignant: 5,
+  turned_upset: 5,
+  angry_exit: 4,
   sore_resume: 5,
   sore_recover: 4,
   resume_welcome: 4,
   resume_where: 4,
   completed_resume: 4,
-  gang_dunce_snark: 3,
-  sin_defuse: 3,
-  sin_dunce_sad: 3,
+  gang_dunce_snark: 5,
+  sin_defuse: 5,
+  sin_dunce_sad: 5,
+  sin_dunce_yell: 3,
+  sin_dunce_resume: 3,
 } as const;
 
 interface StoredTutorialState {
@@ -382,6 +394,17 @@ export class Tutorial extends CRABS_Base {
   }
 
   /**
+   * Resolves a single pose key or picks one at random from an array of pose keys.
+   *
+   * @param {string | string[]} poseOrList - Single pose key or candidate pose keys.
+   * @returns {string} Selected pose key.
+   */
+  private pickRandomPose(poseOrList: string | string[]): string {
+    if (typeof poseOrList === "string") return poseOrList;
+    return poseOrList[Math.floor(Math.random() * poseOrList.length)] || "char_determined";
+  }
+
+  /**
    * Renders a single beat of the active resume transition sequence.
    *
    * @param {number} beatIdx - Zero-based index into `resumeBeats`.
@@ -393,7 +416,7 @@ export class Tutorial extends CRABS_Base {
 
     this.activeInsert = {
       text: this.pickSkitPhrase(beat.bank),
-      poseKey: beat.poseKey,
+      poseKey: this.pickRandomPose(beat.poseKey),
       targetStepIndex: this.resumeReturnStepIndex,
       kind: "resume_seq",
     };
@@ -467,7 +490,7 @@ export class Tutorial extends CRABS_Base {
 
     this.activeInsert = {
       text,
-      poseKey: beat.sinPose,
+      poseKey: this.pickRandomPose(beat.sinPose),
       gangPoseKey: beat.gangPose,
       speaker: beat.speaker,
       targetStepIndex: this.gangReturnStepIndex,
@@ -556,6 +579,7 @@ export class Tutorial extends CRABS_Base {
       return this.inRect(relX, relY, zones.butt) ? "butt" : "body";
     }
 
+    if (this.inRect(relX, relY, zones.nose)) return "nose";
     if (this.inRect(relX, relY, zones.chest)) return "chest";
     if (this.inRect(relX, relY, zones.crotch)) return "crotch";
     return "body";
@@ -612,7 +636,7 @@ export class Tutorial extends CRABS_Base {
         this.skitStage = "indignant";
         this.activeInsert = {
           text: this.pickSkitPhrase("indignant"),
-          poseKey: "char_indignant",
+          poseKey: this.pickRandomPose(["char_indignant", "char_arms_crossed"]),
           targetStepIndex: null,
           kind: "skit",
         };
@@ -672,6 +696,19 @@ export class Tutorial extends CRABS_Base {
       return;
     }
 
+    // Nose boop easter egg (always interrupts with a cute sneeze)
+    if (zone === "nose") {
+      this.skitStage = "none";
+      this.activeInsert = {
+        text: this.pickSkitPhrase("nose_sneeze"),
+        poseKey: "char_sneeze",
+        targetStepIndex: null,
+        kind: "poke",
+      };
+      this.render();
+      return;
+    }
+
     // Starting from normal tutorial (or backtrack/poke)
     if (zone === "chest") {
       this.skitStage = "chest";
@@ -701,7 +738,9 @@ export class Tutorial extends CRABS_Base {
     const useTickle = Math.random() < 0.5;
     this.activeInsert = {
       text: this.pickSkitPhrase(useTickle ? "poke_tickle" : "poke_body"),
-      poseKey: useTickle ? "char_tickle" : "char_frustrated",
+      poseKey: useTickle
+        ? "char_tickle"
+        : this.pickRandomPose(["char_frustrated", "char_arms_crossed"]),
       targetStepIndex: null,
       kind: "poke",
     };
@@ -727,6 +766,10 @@ export class Tutorial extends CRABS_Base {
     );
     return text
       .replace(/\{\{drawerBind\}\}/g, drawerBind)
+      .replace(
+        /\[\[([^\]]+)\]\]/g,
+        '<span class="CRABS_tut_ui_ref">$1</span>',
+      )
       .replace(/\{\{icon:([a-zA-Z0-9_]+)\}\}/g, (_, key: string) => {
         if (key === "music") {
           return `<img src="${Tutorial.MUSIC_ICON_DATA_URI}" class="CRABS_tut_inline_icon" alt="music" >`;
