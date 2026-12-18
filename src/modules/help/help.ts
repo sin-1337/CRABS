@@ -81,6 +81,21 @@ export class Help extends CRABS_Base {
       .join("");
   }
 
+  /**
+   * Renders the Help view inline inside the chat log and binds interactive events.
+   *
+   * @returns {void}
+   */
+  public openInChat(): void {
+    this.buildui(this.showHelp(), "CRABS_Help");
+    const root = document.getElementById("CRABS_Help");
+    if (root) {
+      this.mountHelpEvents(root);
+    }
+    const helpButton = document.getElementById("CRABS_Help_Icon");
+    if (helpButton) helpButton.style.display = "none";
+  }
+
   private mountHelpEvents(root: HTMLElement): void {
     const logoBtn = root.querySelector("#CRABS_help_secret_logo");
     const mainEl = root.querySelector("#CRABS_help_main") as HTMLElement | null;
