@@ -1170,6 +1170,46 @@
                 "tw": "你真是個小機靈鬼，竟然去翻了我的原始碼！自豪地穿上這條褲子吧！",
                 "uk": "От ви й розумничка, зазирнули в мій вихідний код! Носіть ці штани з гордістю!"
             }
+        },
+        "speed_demon": {
+            "title": {
+                "en": "Speed demon",
+                "cn": "极速恶魔",
+                "de": "Tempoteufel",
+                "fr": "Démon de la vitesse",
+                "ru": "Демон скорости",
+                "tw": "極速惡魔",
+                "uk": "Демон швидкості"
+            },
+            "desc": {
+                "en": "Gotta go fast!",
+                "cn": "必须快点跑！",
+                "de": "Muss schnell gehen!",
+                "fr": "Faut aller vite !",
+                "ru": "Надо бежать быстрее!",
+                "tw": "必須快點跑！",
+                "uk": "Треба бігти швидше!"
+            }
+        },
+        "my_hero": {
+            "title": {
+                "en": "My hero!",
+                "cn": "我的英雄！",
+                "de": "Mein Held!",
+                "fr": "Mon héros !",
+                "ru": "Мой герой!",
+                "tw": "我的英雄！",
+                "uk": "Мій герой!"
+            },
+            "desc": {
+                "en": "You bonked a troublemaker and rescued Sin!",
+                "cn": "你敲晕了捣蛋鬼并救下了 Sin！",
+                "de": "Du hast einem Unruhestifter eins verpasst und Sin gerettet!",
+                "fr": "Vous avez assommé un fauteur de troubles et sauvé Sin !",
+                "ru": "Вы треснули хулиганку по голове и спасли Sin!",
+                "tw": "你敲暈了搗蛋鬼並救下了 Sin！",
+                "uk": "Ти стукнув бешкетницю по голові та врятував Sin!"
+            }
         }
     }
 }

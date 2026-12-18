@@ -1147,6 +1147,482 @@
                 "tw": "咳咳……深呼吸，Sin。讓我們回到正經的教學吧！",
                 "uk": "Кхм... вдих-видих, Sin. Повертаємося до самого навчання!"
             }
+        },
+        "prop_click": {
+            "0": {
+                "en": "No silly, that's just a prop! It's not actually interactive!",
+                "cn": "傻瓜，那只是个道具图片啦！点它可不会有反应哦！",
+                "de": "Nein Dummerchen, das ist nur eine Requisite! Das ist nicht wirklich interaktiv!",
+                "fr": "Mais non idiot, c'est juste un accessoire ! Ce n'est pas vraiment interactif !",
+                "ru": "Глупышка, это просто картинка-декорация! Она не интерактивная!",
+                "tw": "傻瓜，那只是個道具圖片啦！點它可不會有反應喔！",
+                "uk": "Дурнику, це ж просто картинка-декорація! Вона не інтерактивна!"
+            },
+            "1": {
+                "en": "Haha, nice try! That's just a screenshot, not the real UI!",
+                "cn": "哈哈，想得美！那只是一张截图，不是真的界面啦！",
+                "de": "Haha, guter Versuch! Das ist nur ein Screenshot, nicht die echte UI!",
+                "fr": "Haha, bien essayé ! C'est juste une capture d'écran, pas la vraie interface !",
+                "ru": "Ха-ха, хорошая попытка! Это всего лишь скриншот, а не настоящий интерфейс!",
+                "tw": "哈哈，想得美！那只是一張截圖，不是真的介面啦！",
+                "uk": "Ха-ха, гарна спроба! Це лише скріншот, а не справжній інтерфейс!"
+            },
+            "2": {
+                "en": "Boop! Nothing happens! Those buttons are only for show right now.",
+                "cn": "戳戳！什么也不会发生哦！那些按钮现在只是摆设啦。",
+                "de": "Stups! Nichts passiert! Diese Buttons sind hier gerade nur zur Deko da.",
+                "fr": "Boop ! Rien ne se passe ! Ces boutons sont juste là pour le décor pour l'instant.",
+                "ru": "Тык! И ничего не произошло! Эти кнопочки сейчас просто для красоты.",
+                "tw": "戳戳！什麼也不會發生喔！那些按鈕現在只是擺設啦。",
+                "uk": "Тиць! І нічого не сталося! Ці кнопочки зараз просто для краси."
+            },
+            "3": {
+                "en": "Eager to test it out, huh? Save your clicks for the real CRABS UI after the tour!",
+                "cn": "迫不及待想试试了吗？留着等教程结束后再去点真正的 CRABS 界面吧！",
+                "de": "Schon ganz ungeduldig? Heb dir deine Klicks für die echte CRABS-UI nach der Tour auf!",
+                "fr": "Impatient d'essayer ? Garde tes clics pour la vraie interface CRABS après la visite !",
+                "ru": "Не терпится потыкать? Прибереги клики для настоящего интерфейса CRABS после обучения!",
+                "tw": "迫不及待想試試了嗎？留著等教學結束後再去點真正的 CRABS 介面吧！",
+                "uk": "Не терпиться поклацати? Прибережи кліки для справжнього інтерфейсу CRABS після навчання!"
+            },
+            "4": {
+                "en": "Nope, that one's cardboard! You'll have to close the tutorial to click that for real.",
+                "cn": "不行哦，那个只是纸板模型！你得先关掉教程才能点到真的。",
+                "de": "Nö, das ist nur Pappe! Dafür musst du erst das Tutorial schließen, um es echt zu klicken.",
+                "fr": "Raté, celui-là est en carton ! Il faudra fermer le tutoriel pour cliquer dessus pour de vrai.",
+                "ru": "Неа, это муляж! Придётся закрыть обучение, чтобы нажать по-настоящему.",
+                "tw": "不行喔，那個只是紙板模型！你得先關掉教學才能點到真的。",
+                "uk": "Ні, це муляж! Доведеться закрити навчання, щоб натиснути по-справжньому."
+            },
+            "5": {
+                "en": "Hihi, you can click that all day and it won't budge! It's just a picture!",
+                "cn": "嘻嘻，就算你点上一整天它也不会动的！那只是一张图啦！",
+                "de": "Hihi, du kannst da den ganzen Tag draufklicken und nichts passiert! Das ist nur ein Bild!",
+                "fr": "Hihi, tu peux cliquer dessus toute la journée, ça ne bougera pas ! C'est juste une image !",
+                "ru": "Хи-хи, можешь кликать хоть целый день, ничего не сдвинется! Это же просто картинка!",
+                "tw": "嘻嘻，就算你點上一整天它也不會動的！那只是一張圖啦！",
+                "uk": "Хі-хі, можеш клацати хоч цілий день, нічого не зрушиться! Це ж просто картинка!"
+            }
+        },
+        "cramped_hide": {
+            "0": {
+                "en": "Oh no, it's getting too cramped in here! Let me put the props away to make some room.",
+                "cn": "哎呀，这里变得太挤啦！让我把道具收起来腾点空间吧。",
+                "de": "Oh je, hier wird es langsam zu eng! Ich räume die Requisiten weg, um etwas Platz zu schaffen.",
+                "fr": "Oh là là, ça devient trop serré ici ! Laisse-moi ranger les accessoires pour faire de la place.",
+                "ru": "Ой, тут становится тесновато! Дай-ка я уберу картинки-реквизиты, чтобы освободить место.",
+                "tw": "哎呀，這裡變得太擠啦！讓我把道具收起來騰點空間吧。",
+                "uk": "Ой, тут стає тіснувато! Дай-но я приберу картинки-реквізити, щоб звільнити місце."
+            },
+            "1": {
+                "en": "Whoa, the screen just shrank! Hold on, I'll tuck these screenshots away so we can actually breathe.",
+                "cn": "哇，屏幕突然变小了！等一下，我先把这些截图收起来，这样才不会挤成一团。",
+                "de": "Whoa, der Bildschirm ist geschrumpft! Moment, ich packe die Screenshots weg, damit wir wieder Platz haben.",
+                "fr": "Ouah, l'écran vient de rétrécir ! Attends, je range ces captures pour qu'on puisse respirer.",
+                "ru": "Ого, экран сжался! Секунду, уберу скриншоты, чтобы нам было посвободнее.",
+                "tw": "哇，螢幕突然變小了！等一下，我先把這些截圖收起來，這樣才不會擠成一團。",
+                "uk": "Ого, екран стиснувся! Секунду, приберу скріншоти, щоб нам було вільніше."
+            },
+            "2": {
+                "en": "Oof, getting a little cozy in here! Let's clear away the props and just chat cozy-style.",
+                "cn": "唔，这里有点太紧凑了！我把道具先收好，我们轻松聊吧。",
+                "de": "Uff, ganz schön kuschelig hier! Räumen wir die Requisiten weg und machen es uns gemütlich.",
+                "fr": "Ouf, on est un peu à l'étroit ! Rangeons les accessoires pour continuer tranquillement.",
+                "ru": "Уф, тесновато стало! Уберём реквизит и продолжим налегке.",
+                "tw": "唔，這裡有點太緊湊了！我把道具先收好，我們輕鬆聊吧。",
+                "uk": "Уф, тіснувато стало! Приберемо реквізит і продовжимо без нього."
+            },
+            "3": {
+                "en": "Whoops, not enough elbow room for my visual aids! Let me fold these up for now.",
+                "cn": "哎呀，展示板快放不下啦！我先帮它们收起来。",
+                "de": "Ups, nicht genug Platz für meine Schautafeln! Ich klappe sie vorerst zusammen.",
+                "fr": "Oups, plus assez de place pour mes visuels ! Je les plie pour le moment.",
+                "ru": "Ой, не хватает места для наглядных пособий! Пока сверну их.",
+                "tw": "哎呀，展示板快放不下啦！我先幫它們收起來。",
+                "uk": "Ой, бракує місця для наочних матеріалів! Поки згорну їх."
+            },
+            "4": {
+                "en": "Squeezing in! I'll hide the props while the window is narrow so nothing gets squished.",
+                "cn": "好挤好挤！窗口比较窄的时候我先把道具藏起来，免得被压扁啦。",
+                "de": "Ganz schön eng! Ich verstecke die Requisiten bei schmalem Fenster, damit nichts zerquetscht wird.",
+                "fr": "On se serre ! Je cache les accessoires tant que la fenêtre est étroite pour que rien ne soit écrasé.",
+                "ru": "Сжимаемся! Спрячу реквизит, пока окно узкое, чтобы ничего не помялось.",
+                "tw": "好擠好擠！視窗比較窄的時候我先把道具藏起來，免得被壓扁啦。",
+                "uk": "Стискаємося! Сховаю реквізит, доки вікно вузьке, щоб нічого не зім'ялося."
+            }
+        },
+        "cramped_restore": {
+            "0": {
+                "en": "Oh, now that there's more room, let's get our props back out!",
+                "cn": "哦！现在空间宽敞多了，把我们的道具再拿出来吧！",
+                "de": "Oh, jetzt wo wieder mehr Platz ist, holen wir unsere Requisiten wieder raus!",
+                "fr": "Oh, maintenant qu'il y a plus de place, ressortons nos accessoires !",
+                "ru": "О, теперь места побольше, достаём наши картинки обратно!",
+                "tw": "哦！現在空間寬敞多了，把我們的道具再拿出來吧！",
+                "uk": "О, тепер місця більше, дістаємо наші картинки назад!"
+            },
+            "1": {
+                "en": "Aha, breathing room! Bringing the screenshots back onto the stage!",
+                "cn": "啊哈，有空间啦！把截图重新请回舞台！",
+                "de": "Aha, wieder Platz zum Atmen! Zurück mit den Screenshots auf die Bühne!",
+                "fr": "Aha, de l'espace ! Je remets les captures d'écran en scène !",
+                "ru": "Ага, простор! Возвращаю скриншоты обратно на сцену!",
+                "tw": "啊哈，有空間啦！把截圖重新請回舞台！",
+                "uk": "Ага, простір! Повертаю скріншоти назад на сцену!"
+            },
+            "2": {
+                "en": "Ooh, nice and roomy again! Let me set the visual aids back up!",
+                "cn": "噢，又变得宽敞起来了！让我把展示板重新摆好！",
+                "de": "Ooh, wieder schön geräumig! Ich stelle die Schautafeln wieder auf!",
+                "fr": "Ooh, c'est de nouveau spacieux ! Laisse-moi réinstaller les visuels !",
+                "ru": "Ой, снова просторно! Сейчас расставлю наглядные пособия обратно!",
+                "tw": "噢，又變得寬敞起來了！讓我把展示板重新擺好！",
+                "uk": "Ой, знову просторо! Зараз розставлю наочні матеріали назад!"
+            },
+            "3": {
+                "en": "Yay, we have space again! Unpacking the props!",
+                "cn": "耶，又有空间啦！把道具重新打开！",
+                "de": "Juhu, wir haben wieder Platz! Requisiten auspacken!",
+                "fr": "Youpi, on a de nouveau de la place ! Je déballe les accessoires !",
+                "ru": "Ура, снова есть место! Распаковываем реквизит!",
+                "tw": "耶，又有空間啦！把道具重新打開！",
+                "uk": "Ура, знову є місце! Розпаковуємо реквізит!"
+            },
+            "4": {
+                "en": "Much better! Now that the window is wide enough, here come the props again!",
+                "cn": "舒服多啦！现在窗口够宽了，道具们重新登场！",
+                "de": "Viel besser! Jetzt ist das Fenster breit genug, also her mit den Requisiten!",
+                "fr": "C'est beaucoup mieux ! Maintenant que la fenêtre est assez large, revoici les accessoires !",
+                "ru": "Так намного лучше! Раз окно снова широкое, возвращаю картинки!",
+                "tw": "舒服多啦！現在視窗夠寬了，道具們重新登場！",
+                "uk": "Так набагато краще! Раз вікно знову широке, повертаю картинки!"
+            }
+        },
+        "sonic_chaos_seq": {
+            "0": {
+                "en": "Sin...",
+                "cn": "Sin……",
+                "de": "Sin...",
+                "fr": "Sin...",
+                "ru": "Sin...",
+                "tw": "Sin……",
+                "uk": "Sin..."
+            },
+            "1": {
+                "en": "Sin Sin Sin Sin",
+                "cn": "Sin Sin Sin Sin",
+                "de": "Sin Sin Sin Sin",
+                "fr": "Sin Sin Sin Sin",
+                "ru": "Sin Sin Sin Sin",
+                "tw": "Sin Sin Sin Sin",
+                "uk": "Sin Sin Sin Sin"
+            },
+            "2": {
+                "en": "What, Sonic?!",
+                "cn": "干嘛啦 Sonic？！",
+                "de": "Was ist, Sonic?!",
+                "fr": "Quoi encore, Sonic ?!",
+                "ru": "Чего тебе, Sonic?!",
+                "tw": "幹嘛啦 Sonic？！",
+                "uk": "Чого тобі, Sonic?!"
+            },
+            "3": {
+                "en": "Look what I got!",
+                "cn": "看我带了什么好东西！",
+                "de": "Schau mal, was ich habe!",
+                "fr": "Regarde ce que j'ai trouvé !",
+                "ru": "Смотри, что у меня есть!",
+                "tw": "看我帶了什麼好東西！",
+                "uk": "Дивись, що в мене є!"
+            },
+            "4": {
+                "en": "Normal. Human. Girl!",
+                "cn": "我是。普通。人类。女孩！",
+                "de": "Normales. Menschliches. Mädchen!",
+                "fr": "Fille. Humaine. Normale !",
+                "ru": "Обычная. Человеческая. Девочка!",
+                "tw": "我是。普通。人類。女孩！",
+                "uk": "Звичайна. Людська. Дівчинка!"
+            },
+            "5": {
+                "en": "NO! Kitty Sin!",
+                "cn": "才不是！是猫娘 Sin！",
+                "de": "NEIN! Kätzchen-Sin!",
+                "fr": "NON ! Kitty Sin !",
+                "ru": "НЕТ! Киса Sin!",
+                "tw": "才不是！是貓娘 Sin！",
+                "uk": "НІ! Киця Sin!"
+            },
+            "6": {
+                "en": "Kitty Sin!",
+                "cn": "猫娘 Sin！",
+                "de": "Kätzchen-Sin!",
+                "fr": "Kitty Sin !",
+                "ru": "Киса Sin!",
+                "tw": "貓娘 Sin！",
+                "uk": "Киця Sin!"
+            },
+            "7": {
+                "en": "NORMAL... HUMAN... GIRL...",
+                "cn": "普。通。人。类。女。孩……",
+                "de": "NORMALES... MENSCHLICHES... MÄDCHEN...",
+                "fr": "FILLE... HUMAINE... NORMALE...",
+                "ru": "ОБЫЧНАЯ... ЧЕЛОВЕЧЕСКАЯ... ДЕВОЧКА...",
+                "tw": "普。通。人。類。女。孩……",
+                "uk": "ЗВИЧАЙНА... ЛЮДСЬКА... ДІВЧИНКА..."
+            },
+            "8": {
+                "en": "Tendy... Sic 'em!",
+                "cn": "Tendy……上，咬她！",
+                "de": "Tendy... Fass!",
+                "fr": "Tendy... Attaque !",
+                "ru": "Tendy... Фас!",
+                "tw": "Tendy……上，咬她！",
+                "uk": "Tendy... Фас!"
+            },
+            "9": {
+                "en": "Can't catch me! Ha Ha Ha!",
+                "cn": "抓不到我哒！哈哈哈！",
+                "de": "Kriegst mich nicht! Ha Ha Ha!",
+                "fr": "Tu peux pas m'attraper ! Ha Ha Ha !",
+                "ru": "Не догонишь! Ха-ха-ха!",
+                "tw": "抓不到我噠！哈哈哈！",
+                "uk": "Не наздоженеш! Ха-ха-ха!"
+            }
+        },
+        "gang_tendy_alt": {
+            "0": {
+                "en": "Not this time, Gang...",
+                "cn": "这次可没门了，Gang……",
+                "de": "Nicht diesmal, Gang...",
+                "fr": "Pas cette fois, Gang...",
+                "ru": "Не в этот раз, Gang...",
+                "tw": "這次可沒門了，Gang……",
+                "uk": "Не цього разу, Gang..."
+            },
+            "1": {
+                "en": "Tendy... Sic 'em!",
+                "cn": "Tendy……上，咬她！",
+                "de": "Tendy... Fass!",
+                "fr": "Tendy... Attaque !",
+                "ru": "Tendy... Фас!",
+                "tw": "Tendy……上，咬她！",
+                "uk": "Tendy... Фас!"
+            },
+            "2": {
+                "en": "HAAAALP!",
+                "cn": "救命啊——！",
+                "de": "HIIIIILFE!",
+                "fr": "À L'AAAIDE !",
+                "ru": "ПОМОГИИИТЕ!",
+                "tw": "救命啊——！",
+                "uk": "ДОПОМОЖІІІТЬ!"
+            }
+        },
+        "sonic_chaos_resume": {
+            "0": {
+                "en": "Ahem... anyway! Sorry about that chaos. Where were we?",
+                "cn": "咳咳……总之！抱歉刚才那么混乱，我们讲到哪儿了？",
+                "de": "Ähem... wie auch immer! Entschuldige das Chaos. Wo waren wir?",
+                "fr": "Hum... bref ! Désolée pour ce chaos. Où en étions-nous ?",
+                "ru": "Кхм... в общем! Прости за этот бардак. На чём мы остановились?",
+                "tw": "咳咳……總之！抱歉剛才那麼混亂，我們講到哪兒了？",
+                "uk": "Кхм... словом! Вибач за цей гармидер. На чому ми зупинилися?"
+            },
+            "1": {
+                "en": "Hmph... she'll think twice before trying that again! Now, back to CRABS!",
+                "cn": "哼……她下次再想捣乱之前肯定得掂量掂量了！好了，回到 CRABS 吧！",
+                "de": "Hmpf... das überlegt sie sich beim nächsten Mal zweimal! Zurück zu CRABS!",
+                "fr": "Hmph... elle y réfléchira à deux fois la prochaine fois ! Revenons à CRABS !",
+                "ru": "Хмпф... в следующий раз дважды подумает! А теперь вернёмся к CRABS!",
+                "tw": "哼……她下次再想搗亂之前肯定得掂量掂量了！好了，回到 CRABS 吧！",
+                "uk": "Хмпф... наступного разу двічі подумає! А тепер повернімося до CRABS!"
+            },
+            "2": {
+                "en": "Ahem... deep breath, Sin. Everything is fine! Let's continue the tutorial.",
+                "cn": "咳咳……深呼吸，Sin。一切正常！我们继续看教程吧。",
+                "de": "Ähem... tief durchatmen, Sin. Alles gut! Machen wir weiter mit dem Tutorial.",
+                "fr": "Hum... on respire, Sin. Tout va bien ! Continuons le tutoriel.",
+                "ru": "Кхм... вдох-выдох, Sin. Всё в порядке! Продолжаем обучение.",
+                "tw": "咳咳……深呼吸，Sin。一切正常！我們繼續看教學吧。",
+                "uk": "Кхм... вдих-видих, Sin. Усе гаразд! Продовжуємо навчання."
+            }
+        },
+        "bonk_hit": {
+            "0": {
+                "en": "OW!! Hey!! What was that for?!",
+                "cn": "好痛！！喂！！干嘛突然打我？！",
+                "de": "AU!! Hey!! Wofür war das denn?!",
+                "fr": "AÏE !! Hé !! C'était pour quoi ça ?!",
+                "ru": "АЙ!! Эй!! За что это было?!",
+                "tw": "好痛！！喂！！幹嘛突然打我？！",
+                "uk": "АЙ!! Гей!! За що це було?!"
+            },
+            "1": {
+                "en": "Oww, my head!!",
+                "cn": "好痛，我的头！！",
+                "de": "Aua, mein Kopf!!",
+                "fr": "Aïe, ma tête !!",
+                "ru": "Ой, моя голова!!",
+                "tw": "好痛，我的頭！！",
+                "uk": "Ой, моя голова!!"
+            },
+            "2": {
+                "en": "Ouch!! Watch it, that really hurt!",
+                "cn": "哎呀！！小心点，那真的很痛耶！",
+                "de": "Autsch!! Pass auf, das tat echt weh!",
+                "fr": "Ouille !! Fais gaffe, ça fait vraiment mal !",
+                "ru": "Ой!! Полегче, это было больно!",
+                "tw": "哎呀！！小心點，那真的很痛耶！",
+                "uk": "Ой!! Обережніше, це було боляче!"
+            },
+            "3": {
+                "en": "Yowch! Hey, knock it off!",
+                "cn": "好疼！喂，别乱敲！",
+                "de": "Auatsch! Hey, lass das!",
+                "fr": "Aïe ! Hé, arrête ça !",
+                "ru": "Ауч! Эй, прекрати!",
+                "tw": "好疼！喂，別亂敲！",
+                "uk": "Ауч! Гей, припини!"
+            }
+        },
+        "gang_bonk_run": {
+            "0": {
+                "en": "Grrr, you'll pay for that!!",
+                "cn": "可恶，你给我等着！！",
+                "de": "Grrr, das zahlst du mir heim!!",
+                "fr": "Grrr, tu vas me le payer !!",
+                "ru": "Гррр, ты за это ещё заплатишь!!",
+                "tw": "可惡，你給我等著！！",
+                "uk": "Гррр, ти за це ще поплатишся!!"
+            },
+            "1": {
+                "en": "Ow, forget this! I'm outta here!!",
+                "cn": "痛死了，不玩了！我先溜啦！！",
+                "de": "Au, vergiss es! Ich bin weg hier!!",
+                "fr": "Aïe, laisse tomber ! Je me taille !!",
+                "ru": "Ай, ну вас! Я сваливаю!!",
+                "tw": "痛死了，不玩了！我先溜啦！！",
+                "uk": "Ай, та ну вас! Я тікаю!!"
+            }
+        },
+        "sonic_bonk_run": {
+            "0": {
+                "en": "Hey, no fair!! Cheater!!",
+                "cn": "喂，不公平！！作弊啦！！",
+                "de": "Hey, unfair!! Schummeln zählt nicht!!",
+                "fr": "Hé, pas juste !! Tricheur !!",
+                "ru": "Эй, нечестно!! Жулик!!",
+                "tw": "喂，不公平！！作弊啦！！",
+                "uk": "Гей, нечесно!! Шахрай!!"
+            },
+            "1": {
+                "en": "No fair!! I'm telling!!",
+                "cn": "不公平！！我要去告状了！！",
+                "de": "Unfair!! Das sag ich weiter!!",
+                "fr": "Pas juste !! Je vais le dire !!",
+                "ru": "Нечестно!! Я пожалуюсь!!",
+                "tw": "不公平！！我要去告狀了！！",
+                "uk": "Нечесно!! Я поскаржуся!!"
+            }
+        },
+        "sin_hero_thanks": {
+            "0": {
+                "en": "Oh thank you so much, you really saved me there!",
+                "cn": "呀，太谢谢你了，刚才你真的帮大忙了！",
+                "de": "Oh vielen lieben Dank, du hast mich da echt gerettet!",
+                "fr": "Oh merci beaucoup, tu m'as vraiment sauvée là !",
+                "ru": "Ой, огромное спасибо, ты меня просто спас!",
+                "tw": "呀，太謝謝你了，剛才你真的幫大忙了！",
+                "uk": "Ой, величезне дякую, ти мене просто врятував!"
+            }
+        },
+        "sin_hero_kiss": {
+            "0": {
+                "en": "My hero!",
+                "cn": "我的英雄！",
+                "de": "Mein Held!",
+                "fr": "Mon héros !",
+                "ru": "Мой герой!",
+                "tw": "我的英雄！",
+                "uk": "Мій герой!"
+            }
+        },
+        "gang_dunce_taunt": {
+            "0": {
+                "en": "No way, you can't stop me now!",
+                "cn": "没门，你现在可拦不住我了！",
+                "de": "Keine Chance, jetzt hältst du mich nicht mehr auf!",
+                "fr": "Pas question, tu ne peux plus m'arrêter maintenant !",
+                "ru": "Не выйдет, теперь тебе меня не остановить!",
+                "tw": "沒門，你現在可攔不住我了！",
+                "uk": "Дзуськи, тепер ти мене вже не зупиниш!"
+            },
+            "1": {
+                "en": "It's too late for that now, chump!",
+                "cn": "现在才想动手已经太晚啦，傻瓜！",
+                "de": "Dafür ist es jetzt zu spät, Trottel!",
+                "fr": "C'est trop tard pour ça maintenant, l'andouille !",
+                "ru": "Слишком поздно для этого, простак!",
+                "tw": "現在才想動手已經太晚啦，傻瓜！",
+                "uk": "Тепер уже запізно, телепню!"
+            },
+            "2": {
+                "en": "Hands off! The dunce cap stays right where it is!",
+                "cn": "拿开你的手！笨蛋帽就老老实实戴在上面吧！",
+                "de": "Finger weg! Die Narrenkappe bleibt schön genau da, wo sie ist!",
+                "fr": "Bas les pattes ! Le bonnet d'âne reste exactement là où il est !",
+                "ru": "Руки прочь! Колпак дурака остаётся на месте!",
+                "tw": "拿開你的手！笨蛋帽就老老實實戴在上面吧！",
+                "uk": "Руки геть! Ковпак дурня залишається на місці!"
+            },
+            "3": {
+                "en": "Nice try, tough guy, but this show's already over!",
+                "cn": "想得美，大英雄，好戏早就收场啦！",
+                "de": "Netter Versuch, Held, aber die Show ist längst gelaufen!",
+                "fr": "Bien essayé, gros dur, mais le spectacle est déjà terminé !",
+                "ru": "Хорошая попытка, смельчак, но шоу уже окончено!",
+                "tw": "想得美，大英雄，好戲早就收場啦！",
+                "uk": "Гарна спроба, сміливцю, але вистава вже скінчилася!"
+            }
+        },
+        "sonic_kitty_taunt": {
+            "0": {
+                "en": "Mew~ Too slow! Kitty Sin is already purr-fect!",
+                "cn": "喵~ 太慢啦！猫咪 Sin 已经完美上线咯！",
+                "de": "Miau~ Zu langsam! Kätzchen Sin ist schon schnurr-fekt!",
+                "fr": "Miaou~ Trop lent ! Kitty Sin est déjà par-faite !",
+                "ru": "Мяу~ Слишком медленно! Кошечка Син уже мур-идеальна!",
+                "tw": "喵~ 太慢啦！貓咪 Sin 已經完美上線咯！",
+                "uk": "Мяу~ Занадто повільно! Киця Сін уже мур-ідеальна!"
+            },
+            "1": {
+                "en": "Nya-ha-ha! You're way too late to stop me now!",
+                "cn": "喵哈哈！你现在想拦我也太晚啦！",
+                "de": "Miau-ha-ha! Du kommst viel zu spät, um mich aufzuhalten!",
+                "fr": "Nya-ha-ha ! Tu es bien trop en retard pour m'arrêter maintenant !",
+                "ru": "Ня-ха-ха! Слишком поздно меня останавливать!",
+                "tw": "喵哈哈！你現在想攔我也太晚啦！",
+                "uk": "Ня-ха-ха! Ти занадто спізнився, щоб мене зупинити!"
+            },
+            "2": {
+                "en": "Hands off the ears! Kitty Sin is here to stay, nya~!",
+                "cn": "别碰猫耳朵！猫咪 Sin 可是要常驻的喵~！",
+                "de": "Finger weg von den Öhrchen! Kätzchen Sin bleibt, miau~!",
+                "fr": "Touche pas aux oreilles ! Kitty Sin est là pour rester, nya~ !",
+                "ru": "Лапки прочь от ушек! Кошечка Син остаётся с нами, ня~!",
+                "tw": "別碰貓耳朵！貓咪 Sin 可是要常駐的喵~！",
+                "uk": "Лапки геть від вушок! Киця Сін залишається з нами, ня~!"
+            },
+            "3": {
+                "en": "Purr-lease, you can't bonk me now! Just look how cute she is!",
+                "cn": "拜托啦，现在敲我可没用哦！快看她多可爱呀！",
+                "de": "Schnurr-te, jetzt kannst du mich nicht mehr bonken! Schau doch, wie süß sie ist!",
+                "fr": "Ronron-s'il-te-plaît, tu ne peux plus me bonker maintenant ! Regarde comme elle est mignonne !",
+                "ru": "Мур-пожалуйста, теперь меня уже не стукнешь! Посмотри, какая она милашка!",
+                "tw": "拜託啦，現在敲我可沒用哦！快看她多可愛呀！",
+                "uk": "Мур-будь ласка, тепер мене вже не стукнеш! Поглянь, яка вона мила!"
+            }
         }
     },
     "steps": {
@@ -1210,31 +1686,31 @@
         },
         "tutorial_reopen": {
             "default": {
-                "en": "If you want to get back to this tutorial at any time, you can find a link in the [[CRABS help menu]].",
-                "cn": "如果你想随时回到这个教程，可以在 [[CRABS 帮助菜单]]里找到入口链接。",
-                "de": "Wenn du jederzeit zu diesem Tutorial zurückkehren möchtest, findest du einen Link im [[CRABS-Hilfemenü]].",
-                "fr": "Si tu veux revenir à ce tutoriel à tout moment, tu trouveras un lien dans le [[menu d'aide de CRABS]].",
-                "ru": "Если захочешь вернуться к этому обучению в любое время, ссылку можно найти в [[меню справки CRABS]].",
-                "tw": "如果你想隨時回到這個教學，可以在 [[CRABS 說明選單]]裡找到入口連結。",
-                "uk": "Якщо захочеш повернутися до цього навчання будь-коли, посилання можна знайти в [[меню довідки CRABS]]."
+                "en": "If you want to get back to this tutorial at any time, you can find a link in the [[CRABS help menu]] or type [[/crabs tutorial]] in chat.",
+                "cn": "如果你想随时回到这个教程，可以在 [[CRABS 帮助菜单]] 里找到入口链接，或在聊天中输入 [[/crabs tutorial]]。",
+                "de": "Wenn du jederzeit zu diesem Tutorial zurückkehren möchtest, findest du einen Link im [[CRABS-Hilfemenü]] oder kannst [[/crabs tutorial]] im Chat eingeben.",
+                "fr": "Si tu veux revenir à ce tutoriel à tout moment, tu trouveras un lien dans le [[menu d'aide de CRABS]] ou tu peux taper [[/crabs tutorial]] dans le chat.",
+                "ru": "Если захочешь вернуться к этому обучению в любое время, ссылку можно найти в [[меню справки CRABS]] или ввести [[/crabs tutorial]] в чат.",
+                "tw": "如果你想隨時回到這個教學，可以在 [[CRABS 說明選單]] 裡找到入口連結，或在聊天中輸入 [[/crabs tutorial]]。",
+                "uk": "Якщо захочеш повернутися до цього навчання будь-коли, посилання можна знайти в [[меню довідки CRABS]] або ввести [[/crabs tutorial]] у чат."
             },
             "back": {
-                "en": "Remember, you can always reopen this tutorial from the [[CRABS help menu]].",
-                "cn": "记住哦，你随时都能从 [[CRABS 帮助菜单]]重新打开这个教程。",
-                "de": "Denk daran, du kannst dieses Tutorial jederzeit über das [[CRABS-Hilfemenü]] wieder öffnen.",
-                "fr": "N'oublie pas que tu peux toujours rouvrir ce tutoriel depuis le [[menu d'aide de CRABS]].",
-                "ru": "Помни, ты всегда можешь снова открыть это обучение из [[меню справки CRABS]].",
-                "tw": "記住喔，你隨時都能從 [[CRABS 說明選單]]重新打開這個教學。",
-                "uk": "Пам'ятай, ти завжди можеш знову відкрити це навчання з [[меню довідки CRABS]]."
+                "en": "Remember, you can always reopen this tutorial from the [[CRABS help menu]] or with [[/crabs tutorial]].",
+                "cn": "记住哦，你随时都能从 [[CRABS 帮助菜单]] 或输入 [[/crabs tutorial]] 重新打开这个教程。",
+                "de": "Denk daran, du kannst dieses Tutorial jederzeit über das [[CRABS-Hilfemenü]] oder mit [[/crabs tutorial]] wieder öffnen.",
+                "fr": "N'oublie pas que tu peux toujours rouvrir ce tutoriel depuis le [[menu d'aide de CRABS]] ou avec [[/crabs tutorial]].",
+                "ru": "Помни, ты всегда можешь снова открыть это обучение из [[меню справки CRABS]] или командой [[/crabs tutorial]].",
+                "tw": "記住喔，你隨時都能從 [[CRABS 說明選單]] 或輸入 [[/crabs tutorial]] 重新打開這個教學。",
+                "uk": "Пам'ятай, ти завжди можеш знову відкрити це навчання з [[меню довідки CRABS]] або командою [[/crabs tutorial]]."
             },
             "resume": {
-                "en": "You can always jump back into this tutorial anytime from the [[CRABS help menu]].",
-                "cn": "你随时都可以从 [[CRABS 帮助菜单]]再次进入这个教程。",
-                "de": "Du kannst dieses Tutorial jederzeit über das [[CRABS-Hilfemenü]] erneut aufrufen.",
-                "fr": "Tu peux toujours relancer ce tutoriel à tout moment depuis le [[menu d'aide de CRABS]].",
-                "ru": "Ты всегда можешь вернуться в это обучение из [[меню справки CRABS]].",
-                "tw": "你隨時都可以從 [[CRABS 說明選單]]再次進入這個教學。",
-                "uk": "Ти завжди можеш повернутися до цього навчання з [[меню довідки CRABS]]."
+                "en": "You can always jump back into this tutorial anytime from the [[CRABS help menu]] or by typing [[/crabs tutorial]].",
+                "cn": "你随时都可以从 [[CRABS 帮助菜单]] 或输入 [[/crabs tutorial]] 再次进入这个教程。",
+                "de": "Du kannst dieses Tutorial jederzeit über das [[CRABS-Hilfemenü]] oder per [[/crabs tutorial]] erneut aufrufen.",
+                "fr": "Tu peux toujours relancer ce tutoriel à tout moment depuis le [[menu d'aide de CRABS]] ou en tapant [[/crabs tutorial]].",
+                "ru": "Ты всегда можешь вернуться в это обучение из [[меню справки CRABS]] или командой [[/crabs tutorial]].",
+                "tw": "你隨時都可以從 [[CRABS 說明選單]] 或輸入 [[/crabs tutorial]] 再次進入這個教學。",
+                "uk": "Ти завжди можеш повернутися до цього навчання з [[меню довідки CRABS]] або командою [[/crabs tutorial]]."
             }
         },
         "tutorial_guide_close": {
@@ -1293,6 +1769,15 @@
                 "ru": "И снова привет! Через [[меню глав]] слева ты можешь сразу перейти к любому разделу.",
                 "tw": "又見面啦！你可以使用左側的[[章節選單]]直接跳轉到任何部分。",
                 "uk": "І знову привіт! Через [[меню розділів]] ліворуч ти можеш одразу перейти до будь-якого розділу."
+            },
+            "compact": {
+                "en": "Up in the top left is the collapsible [[Chapters]] menu button! Tap it anytime and click any chapter or [[Settings]] subsection to jump straight to whatever you want to learn about.",
+                "cn": "左上角是可折叠的 [[章节]] 菜单按钮！随时点击展开，即可点击任意章节或 [[设置]] 子栏目直接跳转到你想了解的内容。",
+                "de": "Oben links findest du das einklappbare [[Kapitelmenü]]! Öffne es jederzeit und klicke auf ein beliebiges Kapitel oder einen [[Einstellungen]]-Unterpunkt, um direkt dorthin zu springen.",
+                "fr": "En haut à gauche se trouve le bouton du [[menu des chapitres]] repliable ! Ouvre-le à tout moment et clique sur n'importe quel chapitre ou sous-section des [[paramètres]] pour y accéder directement.",
+                "ru": "Вверху слева находится сворачиваемое [[меню глав]]! Открой его в любой момент и нажми на нужную главу или подраздел [[настроек]], чтобы сразу перейти к теме.",
+                "tw": "左上角是可摺疊的 [[章節]] 選單按鈕！隨時點擊展開，即可點擊任意章節或 [[設定]] 子欄目直接跳轉到你想了解的內容。",
+                "uk": "Угорі ліворуч розташована кнопка згортаного [[меню розділів]]! Відкрий його будь-коли й натисни на потрібний розділ або підрозділ [[налаштувань]], щоб одразу перейти до теми."
             }
         },
         "tutorial_guide_nav": {

@@ -280,7 +280,16 @@
    ───────────────────────────────────────────────────────────── */
 .CRABS_help_secret_logo {
   display: inline-block;
-  cursor: default;
+  cursor: pointer;
+  transition: transform 0.18s ease;
+}
+
+.CRABS_help_secret_logo:hover {
+  transform: scale(1.06);
+}
+
+.CRABS_help_secret_logo:active {
+  transform: scale(0.98);
 }
 
 .CRABS_checklist_panel {
