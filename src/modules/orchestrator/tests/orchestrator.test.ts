@@ -211,4 +211,162 @@ describe("Orchestrator Module", () => {
       );
     });
   });
+
+  describe("Non-Friend & Mod Beep Filter", () => {
+    it("allows all beeps through when filterNonFriendBeeps is disabled", () => {
+      const win = window as any;
+      win.Player.FriendList = [20002];
+      Settings.instance.data.filterNonFriendBeeps = false;
+      const downstream = vi.fn();
+      mockSdk.hookFunction("ServerAccountBeep", 0, (args, next) => {
+        downstream(args[0]);
+        return next(args);
+      });
+
+      mockSdk.triggerHook("ServerAccountBeep", [
+        {
+          MemberNumber: -1,
+          MemberName: "The Void",
+          BeepType: "WCE",
+          Message: "void beep",
+        },
+      ]);
+
+      expect(downstream).toHaveBeenCalledTimes(1);
+    });
+
+    it("blocks WCE void, non-friend, and mod-typed beeps when enabled", () => {
+      const win = window as any;
+      win.Player.FriendList = [20002];
+      Settings.instance.data.filterNonFriendBeeps = true;
+      const downstream = vi.fn();
+      mockSdk.hookFunction("ServerAccountBeep", 0, (args, next) => {
+        downstream(args[0]);
+        return next(args);
+      });
+
+      // Void / negative ID beep
+      mockSdk.triggerHook("ServerAccountBeep", [
+        {
+          MemberNumber: -1,
+          MemberName: "The Void",
+          BeepType: "",
+          Message: "hello from void",
+        },
+      ]);
+      // Non-friend beep
+      mockSdk.triggerHook("ServerAccountBeep", [
+        {
+          MemberNumber: 99999,
+          MemberName: "Stranger",
+          BeepType: "",
+          Message: "hi",
+        },
+      ]);
+      // Mod-typed beep from a friend
+      mockSdk.triggerHook("ServerAccountBeep", [
+        {
+          MemberNumber: 20002,
+          MemberName: "Friend",
+          BeepType: "BCX",
+          Message: "mod payload",
+        },
+      ]);
+
+      expect(downstream).not.toHaveBeenCalled();
+    });
+
+    it("allows genuine friend and leash beeps when enabled", () => {
+      const win = window as any;
+      win.Player.FriendList = [20002];
+      Settings.instance.data.filterNonFriendBeeps = true;
+      const downstream = vi.fn();
+      mockSdk.hookFunction("ServerAccountBeep", 0, (args, next) => {
+        downstream(args[0]);
+        return next(args);
+      });
+
+      mockSdk.triggerHook("ServerAccountBeep", [
+        {
+          MemberNumber: 20002,
+          MemberName: "Friend",
+          BeepType: "",
+          Message: "hey!",
+        },
+      ]);
+      mockSdk.triggerHook("ServerAccountBeep", [
+        {
+          MemberNumber: 20002,
+          MemberName: "Friend",
+          BeepType: "Leash",
+          Message: "",
+        },
+      ]);
+
+      expect(downstream).toHaveBeenCalledTimes(2);
+    });
+
+    it("blocks WCE SDK.callOriginal ServerAccountBeep notifications via ServerShowBeep and prunes log", async () => {
+      const win = window as any;
+      win.Player.FriendList = [20002];
+      win.FriendListBeepLog = [
+        { MemberNumber: 20002, MemberName: "Friend" },
+        { MemberNumber: 10001, MemberName: "WCE" },
+      ];
+      Settings.instance.data.filterNonFriendBeeps = true;
+      const downstreamShow = vi.fn();
+      mockSdk.hookFunction("ServerShowBeep", 0, (args, next) => {
+        downstreamShow(args);
+        return next(args);
+      });
+
+      // WCE fbcBeepNotify passes Player.MemberNumber (10001) directly to ServerShowBeep
+      mockSdk.triggerHook("ServerShowBeep", [
+        "WCE has received significant updates",
+        10000,
+        {
+          memberNumber: 10001,
+          memberName: "WCE",
+          chatRoomName: "WCE Changelog",
+        },
+      ]);
+
+      expect(downstreamShow).not.toHaveBeenCalled();
+
+      await Promise.resolve();
+      expect(win.FriendListBeepLog).toEqual([
+        { MemberNumber: 20002, MemberName: "Friend" },
+      ]);
+    });
+
+    it("blocks inline ShowBeepChat VOID/mod beeps in ChatRoomAppendChat while allowing friend beeps", () => {
+      const win = window as any;
+      win.Player.FriendList = [20002];
+      Settings.instance.data.filterNonFriendBeeps = true;
+      const downstreamAppend = vi.fn();
+      mockSdk.hookFunction("ChatRoomAppendChat", 0, (args, next) => {
+        downstreamAppend(args[0]);
+        return next(args);
+      });
+
+      const makeBeepDiv = (sender: number, target: number) => {
+        const div = document.createElement("div");
+        div.className = "ChatMessage ChatMessageLocalMessage ChatMessageBeep";
+        div.dataset.sender = String(sender);
+        div.dataset.target = String(target);
+        return div;
+      };
+
+      // WCE VOID beep (sender=Player.MemberNumber, target=Player.MemberNumber)
+      mockSdk.triggerHook("ChatRoomAppendChat", [makeBeepDiv(10001, 10001)]);
+      // Stranger beep
+      mockSdk.triggerHook("ChatRoomAppendChat", [makeBeepDiv(99999, 10001)]);
+      expect(downstreamAppend).not.toHaveBeenCalled();
+
+      // Incoming friend beep & outgoing beep to friend
+      mockSdk.triggerHook("ChatRoomAppendChat", [makeBeepDiv(20002, 10001)]);
+      mockSdk.triggerHook("ChatRoomAppendChat", [makeBeepDiv(10001, 20002)]);
+      expect(downstreamAppend).toHaveBeenCalledTimes(2);
+    });
+  });
 });

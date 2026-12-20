@@ -81,6 +81,7 @@ interface CRABS_Settings {
   browserNotifications: boolean;
   enableFocusHalo: boolean;
   autoBeepOnLeave: boolean;
+  filterNonFriendBeeps: boolean;
   privacyModeFull: boolean;
   autoScrollRoster: boolean;
   chatLogHover: boolean;

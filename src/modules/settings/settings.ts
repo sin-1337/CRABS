@@ -52,6 +52,7 @@ const DEFAULT_SETTINGS: any = {
   highlightColor: "#FFFF00",
   enableFocusHalo: true,
   autoBeepOnLeave: true,
+  filterNonFriendBeeps: false,
   whisperPlusAlwaysOn: false,
   autoBeepOnRegularWhisper: false,
   autoScrollRoster: true,
@@ -1251,6 +1252,12 @@ export class Settings extends CRABS_Base {
     );
     createCheck(
       "Chat",
+      "filterNonFriendBeeps",
+      "settings.chat.filter_non_friend_beeps_label",
+      "settings.chat.filter_non_friend_beeps_hint",
+    );
+    createCheck(
+      "Chat",
       "whisperPlusAlwaysOn",
       "settings.chat.whisper_plus_always_on_label",
       "settings.chat.whisper_plus_always_on_hint",
@@ -1739,7 +1746,7 @@ export class Settings extends CRABS_Base {
     CRABS_Base.subscreenDef = {
       Identifier: "CRABS",
       ButtonText: "CRABS",
-      Image: "https://sin-1337.github.io/CRABS/images/CRABS_Logo.png",
+      Image: "https://sin-1337.github.io/CRABS/images/CRABS_Logo.webp",
       click: () => this.click(),
       run: () => this.draw(),
       load: () => {

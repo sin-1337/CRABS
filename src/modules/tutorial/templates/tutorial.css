@@ -144,6 +144,25 @@
   max-height: 425px;
 }
 
+.CRABS_tut_character_recover {
+  animation: CRABS_tut_recover_pop 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes CRABS_tut_recover_pop {
+  0% {
+    transform: translate(-50%, -35%) scale(0.75);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -53%) scale(1.06);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
 .CRABS_tut_character_secondary {
   pointer-events: none;
 }
@@ -222,9 +241,54 @@
   white-space: normal;
 }
 
+.CRABS_tut_bubble_actions {
+  margin-top: 12px;
+  display: flex;
+  justify-content: center;
+}
+
+.CRABS_tut_whatsnew_btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease,
+    filter 0.15s ease;
+}
+
+.CRABS_tut_whatsnew_btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.45);
+  filter: brightness(1.06);
+}
+
+.CRABS_tut_whatsnew_btn:active {
+  transform: translateY(0);
+}
+
 .CRABS_tut_ui_ref {
   font-weight: 700;
   color: #1d4ed8;
+}
+
+.CRABS_tut_changelog_link {
+  font-weight: 700;
+  color: #1d4ed8;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.CRABS_tut_changelog_link:hover {
+  color: #1e40af;
 }
 
 .CRABS_tut_icon_pair {

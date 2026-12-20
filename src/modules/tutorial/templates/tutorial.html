@@ -27,7 +27,7 @@
     {{closeIcon}}
   </button>
   <!-- Dynamic Character Sprite -->
-  <div id="CRABS_tut_character" class="CRABS_tut_character {{charExtraClass}}" style="top: {{charTop}}%; left: {{charLeft}}%;">
+  <div id="CRABS_tut_character" class="CRABS_tut_character {{charExtraClass}}" style="display: {{charDisplay}}; top: {{charTop}}%; left: {{charLeft}}%;">
     {{characterImage}}
   </div>
   <!-- Secondary Character Sprite (e.g., Gang / Sonic) -->
@@ -41,6 +41,9 @@
   <!-- Clean Floating Speech Bubble (Text Only) -->
   <div id="CRABS_tut_bubble" class="CRABS_tut_bubble {{bubbleTailClass}}" style="display: {{bubbleDisplay}}; top: {{bubbleTop}}%; left: {{bubbleLeft}}%; --bubble-max-w: {{bubbleMaxWidth}};">
     <div class="CRABS_tut_bubble_text">{{dialogueText}}</div>
+    <div class="CRABS_tut_bubble_actions" style="display: {{whatsNewBtnDisplay}};">
+      <button id="CRABS_tut_btn_whatsnew" class="CRABS_tut_whatsnew_btn" type="button">{{whatsNewBtnLabel}}</button>
+    </div>
   </div>
   <!-- Secondary Speech Bubble (for Gang) -->
   <div id="CRABS_tut_bubble_2" class="CRABS_tut_bubble {{bubble2TailClass}}" style="display: {{bubble2Display}}; top: {{bubble2Top}}%; left: {{bubble2Left}}%; --bubble-max-w: {{bubble2MaxWidth}};">

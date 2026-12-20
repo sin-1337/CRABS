@@ -851,6 +851,24 @@
             "tw": "如果朋友離開房間，允許標準 /whisper 命令自動作為帳號提示音發送。",
             "uk": "Дозволяє стандартним командам /whisper автоматично надсилатися як Beep акаунта, якщо друг виходить з кімнати."
         },
+        "filter_non_friend_beeps_label": {
+            "en": "Beep Filter",
+            "cn": "提示音过滤",
+            "de": "Beep-Filter",
+            "fr": "Filtre de beeps",
+            "ru": "Фильтр Beep",
+            "tw": "提示音過濾",
+            "uk": "Фільтр Beep"
+        },
+        "filter_non_friend_beeps_hint": {
+            "en": "Blocks incoming account beeps that do not come from an actual friend on your friend list (such as mod beeps or WCE void beeps).",
+            "cn": "拦截并非来自你好友列表中真实好友的账号提示音（例如模组提示音或 WCE 虚空提示音）。",
+            "de": "Blockiert eingehende Account-Beeps, die nicht von einem echten Freund auf deiner Freundesliste stammen (z. B. Mod-Beeps oder WCE-Void-Beeps).",
+            "fr": "Bloque les beeps de compte entrants qui ne proviennent pas d'un véritable ami de votre liste d'amis (comme les beeps de mods ou du vide WCE).",
+            "ru": "Блокирует входящие Beep аккаунта, которые приходят не от реального друга из вашего списка друзей (например, от модов или пустоты WCE).",
+            "tw": "攔截並非來自你好友列表中真實好友的帳號提示音（例如模組提示音或 WCE 虛空提示音）。",
+            "uk": "Блокує вхідні Beep акаунта, які надходять не від реального друга з вашого списку друзів (наприклад, від модів або порожнечі WCE)."
+        },
         "hover_links_label": {
             "en": "Chat Log Hover Links",
             "cn": "聊天记录悬停链接",
