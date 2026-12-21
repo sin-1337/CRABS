@@ -317,28 +317,17 @@ export class SelectWidget extends UIWidget {
 
     if (!locked && isVisible && el) {
       const inputWidth = 320;
-      const inputStartX = bounds.x + 230;
+      const inputStartX = bounds.x + 320;
       const centerX = inputStartX + inputWidth / 2;
-      const centerY = bounds.y - 18;
 
-      if (typeof globalWindow.ElementPositionFix === "function") {
-        globalWindow.ElementPositionFix(
-          this.domID,
-          20,
-          centerX,
-          centerY,
-          inputWidth,
-          40,
-        );
-      } else {
-        globalWindow.ElementPosition(
-          this.domID,
-          centerX,
-          centerY,
-          inputWidth,
-          40,
-        );
-      }
+      globalWindow.ElementPosition(
+        this.domID,
+        centerX,
+        bounds.y,
+        inputWidth,
+        40,
+      );
+      globalWindow.ElementSetFontSize?.(this.domID, 22);
     } else if (el) {
       globalWindow.ElementPosition(this.domID, -1000, -1000, 0, 0);
     }
