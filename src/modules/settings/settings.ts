@@ -121,6 +121,18 @@ export class Settings extends CRABS_Base {
   constructor(CRABS: ModSDKModAPI) {
     super(CRABS, "settings", locales);
     Settings.instance = this;
+    Drawer.registerSettingsBridge({
+      getCompactDrawer: () => Boolean(this.data.compactDrawer),
+      setCompactDrawer: (compact: boolean) => {
+        this.data.compactDrawer = compact;
+        this.save();
+      },
+      getThinDrawer: () => Boolean(this.data.thinDrawer),
+      setThinDrawer: (thin: boolean) => {
+        this.data.thinDrawer = thin;
+        this.save();
+      },
+    });
 
     this.data = this.loadLocal();
     window.CRABS_Settings = this.data;
