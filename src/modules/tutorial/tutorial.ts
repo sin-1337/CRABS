@@ -1562,6 +1562,7 @@ export class Tutorial extends CRABS_Base {
       this.activeInsert?.kind === "whats_new_intro" ||
       this.activeInsert?.kind === "whats_new_changelog" ||
       this.activeInsert?.kind === "whats_new_outro" ||
+      this.activeInsert?.poseKey === "char_whisper" ||
       isTendyScare;
     const isPeekGang = Boolean(this.activeInsert?.peekGang);
     const hasCompanionOnStage =
@@ -2207,6 +2208,17 @@ export class Tutorial extends CRABS_Base {
           this.startSonicChaosSkit(targetIdx);
           return;
         }
+      }
+
+      if (TUTORIAL_STEPS[this.state.stepIndex]?.id === "help_screen") {
+        this.activeInsert = {
+          text: this.t("skits.help_checklist_secret.0"),
+          poseKey: "char_whisper",
+          targetStepIndex: targetIdx,
+          kind: "skit",
+        };
+        this.render();
+        return;
       }
 
       this.state.stepIndex = targetIdx;

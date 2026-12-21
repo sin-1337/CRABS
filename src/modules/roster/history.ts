@@ -501,6 +501,7 @@ export function buildHistoryRoster(
   convertColor: (color: string, alpha: number) => string,
   getLabelShadow: (color: string) => string,
   sortMode: string = "natural",
+  invertSort: boolean = false,
 ): string {
   const records = [...historyCache];
 
@@ -520,6 +521,10 @@ export function buildHistoryRoster(
     });
 
     records.splice(0, records.length, ...scored.map((item) => item.rec));
+  }
+
+  if (invertSort) {
+    records.reverse();
   }
 
   // Check if WCE is present and past profiles tracking (/profiles) is active

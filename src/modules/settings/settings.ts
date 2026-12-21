@@ -39,6 +39,7 @@ const DEFAULT_SETTINGS: any = {
   immersiveGag: false,
   respectBcxRules: false,
   compactDrawer: true,
+  thinDrawer: false,
   closeDrawerOnWhisper: false,
   closeDrawerOnChat: false,
   enableDrawer: true,
@@ -1068,6 +1069,21 @@ export class Settings extends CRABS_Base {
       1,
       isDrawerDisabled,
       () => {
+        Drawer.updateVisibility();
+      },
+    );
+    createCheck(
+      "Drawer",
+      "thinDrawer",
+      "settings.drawer.thin_label",
+      "settings.drawer.thin_hint",
+      1,
+      isDrawerDisabled,
+      () => {
+        const roster = (
+          window as unknown as { CRABS?: { Roster?: { isDirty?: boolean } } }
+        ).CRABS?.Roster;
+        if (roster) roster.isDirty = true;
         Drawer.updateVisibility();
       },
     );

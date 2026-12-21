@@ -38,6 +38,15 @@
             "tw": "檢視更新日誌",
             "uk": "Переглянути журнал змін"
         },
+        "view_source": {
+            "en": "View Source",
+            "cn": "查看源码",
+            "de": "Quellcode ansehen",
+            "fr": "Voir le code source",
+            "ru": "Исходный код",
+            "tw": "檢視原始碼",
+            "uk": "Вихідний код"
+        },
         "start_tutorial": {
             "en": "Start Tutorial",
             "cn": "开始教程",
@@ -218,13 +227,13 @@
             "uk": "🗄️ Інтерактивна панель"
         },
         "drawer_desc": {
-            "en": "A sleek, stowable roster interface featuring multiple layouts and natural room sorting. Fully event-driven for lag-free updates.",
-            "cn": "一个简洁、可收纳的名单界面，支持多种布局与房间自然排序。完全事件驱动，实现无延迟实时更新。",
-            "de": "Eine schlanke, verstaubare Roster-Oberfläche mit mehreren Layouts und natürlicher Raum-Sortierung. Vollständig ereignisgesteuert für verzögerungsfreie Aktualisierungen.",
-            "fr": "Une interface de liste élégante et escamotable proposant plusieurs dispositions et un tri naturel de la salle. Entièrement pilotée par événements pour des mises à jour sans latence.",
-            "ru": "Элегантная убирающаяся панель списка участников с несколькими макетами и естественной сортировкой комнаты. Полностью событийно-ориентированная для работы без задержек.",
-            "tw": "一個簡潔、可收納的名單介面，支援多種佈局與房間自然排序。完全事件驅動，實現零延遲即時更新。",
-            "uk": "Елегантна висувна панель списку учасників із декількома макетами та природним сортуванням кімнати. Повністю подієво-орієнтована для роботи без затримок."
+            "en": "A sleek, stowable roster interface featuring multiple layouts and natural room sorting. Right-click the tab or floating icon to dock left, dock right, or undock into a movable floating window.",
+            "cn": "一个简洁、可收纳的名单界面，支持多种布局与房间自然排序。右键点击标签页或悬浮图标，即可停靠左侧、停靠右侧或取消停靠为可移动的悬浮窗口。",
+            "de": "Eine schlanke, verstaubare Roster-Oberfläche mit mehreren Layouts und natürlicher Raum-Sortierung. Rechtsklicke auf den Tab oder das schwebende Icon, um links/rechts anzudocken oder ein bewegliches schwebendes Fenster zu nutzen.",
+            "fr": "Une interface de liste élégante et escamotable proposant plusieurs dispositions et un tri naturel. Fais un clic droit sur l'onglet ou l'icône flottante pour l'ancrer à gauche, à droite ou la détacher en fenêtre flottante.",
+            "ru": "Элегантная панель списка участников с несколькими макетами и естественной сортировкой. Нажмите правой кнопкой на ярлычок или плавающую иконку, чтобы прикрепить слева, справа или открепить в плавающее окно.",
+            "tw": "一個簡潔、可收納的名單介面，支援多種佈局與房間自然排序。右鍵點擊標籤頁或懸浮圖示，即可停靠左側、停靠右側或取消停靠為可移動的懸浮視窗。",
+            "uk": "Елегантна панель списку учасників із декількома макетами та природним сортуванням. Натисніть правою кнопкою на ярличок або плаваючу іконку, щоб прикріпити ліворуч, праворуч або відкріпити в плаваюче вікно."
         },
         "normalizer_title": {
             "en": "🔤 Font Normalizer",
@@ -333,6 +342,24 @@
             "ru": "Подсвечивает сообщения, содержащие ваше имя или пользовательские слова. Включает подбор цвета, авто-капитализацию и фразы-исключения.",
             "tw": "高亮顯示包含您的姓名或自訂詞彙的訊息。包含顏色匹配、自動首字母大寫和排除短語以防止誤報。",
             "uk": "Підсвічує повідомлення, що містять ваше ім'я або власні слова. Включає підбір кольору, авто-капіталізацію та фрази-виключення."
+        },
+        "beep_filter_title": {
+            "en": "🔕 Beep Filter",
+            "cn": "🔕 提示音过滤",
+            "de": "🔕 Beep-Filter",
+            "fr": "🔕 Filtre de beeps",
+            "ru": "🔕 Фильтр Beep",
+            "tw": "🔕 提示音過濾",
+            "uk": "🔕 Фільтр Beep"
+        },
+        "beep_filter_desc": {
+            "en": "Opt-in protection that blocks incoming account beeps that do not come from actual friends on your friend list (such as mod beeps or WCE void beeps).",
+            "cn": "可选的防护功能，拦截并非来自你好友列表中真实好友的账号提示音（例如模组提示音或 WCE 虚空提示音）。",
+            "de": "Optionaler Schutz, der eingehende Account-Beeps blockiert, die nicht von echten Freunden auf deiner Freundesliste stammen (z. B. Mod- oder WCE-Void-Beeps).",
+            "fr": "Protection optionnelle qui bloque les beeps entrants ne provenant pas d'amis réels de votre liste d'amis (comme les beeps de mods ou du vide WCE).",
+            "ru": "Опциональная защита, блокирующая входящие Beep не от реальных друзей из вашего списка друзей (например, модовые или WCE void Beep).",
+            "tw": "可選的防護功能，攔截並非來自你好友列表中真實好友的帳號提示音（例如模組提示音或 WCE 虛空提示音）。",
+            "uk": "Опціональний захист, що блокує вхідні Beep не від реальних друзів зі списку друзів (наприклад, модові або WCE void Beep)."
         },
         "notifications_title": {
             "en": "🔔 Desktop Notifications",

@@ -241,6 +241,15 @@
   white-space: normal;
 }
 
+.CRABS_tut_bubble_text ul {
+  margin: 8px 0 2px;
+  padding-left: 18px;
+}
+
+.CRABS_tut_bubble_text li {
+  margin: 3px 0;
+}
+
 .CRABS_tut_bubble_actions {
   margin-top: 12px;
   display: flex;

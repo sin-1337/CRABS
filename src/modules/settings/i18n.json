@@ -485,6 +485,24 @@
             "tw": "抽屜有 77% 的高度限制。",
             "uk": "Панель обмежена по висоті 77%."
         },
+        "thin_label": {
+            "en": "Compact Width",
+            "cn": "紧凑宽度",
+            "de": "Kompakte Breite",
+            "fr": "Largeur compacte",
+            "ru": "Компактная ширина",
+            "tw": "緊湊寬度",
+            "uk": "Компактна ширина"
+        },
+        "thin_hint": {
+            "en": "Limits the drawer to a narrower 480px width.",
+            "cn": "将抽屉宽度限制为更窄的 480px。",
+            "de": "Begrenzt die Schublade auf eine schmalere Breite von 480px.",
+            "fr": "Limite le tiroir à une largeur plus étroite de 480px.",
+            "ru": "Ограничивает ширину панели до 480px.",
+            "tw": "將抽屜寬度限制為更窄的 480px。",
+            "uk": "Обмежує ширину панелі до 480px."
+        },
         "close_whisper_label": {
             "en": "Auto-stow on Whisper+",
             "cn": "Whisper+ 后自动收起",

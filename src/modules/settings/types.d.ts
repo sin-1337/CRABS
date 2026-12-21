@@ -66,6 +66,7 @@ interface CRABS_Settings {
   immersiveGag: boolean;
   respectBcxRules: boolean;
   compactDrawer: boolean;
+  thinDrawer: boolean;
   closeDrawerOnWhisper: boolean;
   closeDrawerOnChat: boolean;
   enableDrawer: boolean;

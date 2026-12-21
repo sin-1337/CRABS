@@ -42,6 +42,71 @@
                 "uk": "Ключі недоступні поза режимом карти."
             }
         },
+        "dock_menu": {
+            "dock_right": {
+                "en": "Dock Right",
+                "cn": "停靠右侧",
+                "de": "Rechts andocken",
+                "fr": "Ancrer à droite",
+                "ru": "Прикрепить справа",
+                "tw": "停靠右側",
+                "uk": "Прикріпити праворуч"
+            },
+            "dock_left": {
+                "en": "Dock Left",
+                "cn": "停靠左侧",
+                "de": "Links andocken",
+                "fr": "Ancrer à gauche",
+                "ru": "Прикрепить слева",
+                "tw": "停靠左側",
+                "uk": "Прикріпити ліворуч"
+            },
+            "undock": {
+                "en": "Undock (Float)",
+                "cn": "取消停靠（悬浮）",
+                "de": "Abdocken (Schwebend)",
+                "fr": "Détacher (Flottant)",
+                "ru": "Открепить (Плавающее)",
+                "tw": "取消停靠（懸浮）",
+                "uk": "Відкріпити (Плаваюче)"
+            },
+            "full_height": {
+                "en": "Full Height",
+                "cn": "完整高度",
+                "de": "Volle Höhe",
+                "fr": "Pleine hauteur",
+                "ru": "Полная высота",
+                "tw": "完整高度",
+                "uk": "Повна висота"
+            },
+            "compact_height": {
+                "en": "Compact Height",
+                "cn": "紧凑高度",
+                "de": "Kompakte Höhe",
+                "fr": "Hauteur compacte",
+                "ru": "Компактная высота",
+                "tw": "緊湊高度",
+                "uk": "Компактна висота"
+            },
+            "full_width": {
+                "en": "Full Width",
+                "cn": "完整宽度",
+                "de": "Volle Breite",
+                "fr": "Pleine largeur",
+                "ru": "Полная ширина",
+                "tw": "完整寬度",
+                "uk": "Повна ширина"
+            },
+            "thin_width": {
+                "en": "Compact Width",
+                "cn": "紧凑宽度",
+                "de": "Kompakte Breite",
+                "fr": "Largeur compacte",
+                "ru": "Компактная ширина",
+                "tw": "緊湊寬度",
+                "uk": "Компактна ширина"
+            }
+        },
         "header": {
             "title_default": {
                 "en": "Roster",
