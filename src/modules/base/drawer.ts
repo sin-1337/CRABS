@@ -18,7 +18,6 @@ import { Notification } from "../notifications/notifications";
 import { translate } from "./localization";
 import { registerKeybind } from "./keybinds";
 import { Assets } from "./assets";
-import { Settings } from "../settings/settings";
 import { ModSDKModAPI } from "bondage-club-mod-sdk";
 import "./templates/drawer.css";
 import drawertemplate from "./templates/drawer.html";
@@ -196,6 +195,22 @@ export class Drawer extends CRABS_Base {
 
   public static RaveTab(): void {
     Drawer._instance?.RaveTab();
+  }
+
+  private static settingsBridge: {
+    getCompactDrawer: () => boolean;
+    setCompactDrawer: (compact: boolean) => void;
+    getThinDrawer: () => boolean;
+    setThinDrawer: (thin: boolean) => void;
+  } | null = null;
+
+  public static registerSettingsBridge(bridge: {
+    getCompactDrawer: () => boolean;
+    setCompactDrawer: (compact: boolean) => void;
+    getThinDrawer: () => boolean;
+    setThinDrawer: (thin: boolean) => void;
+  }): void {
+    Drawer.settingsBridge = bridge;
   }
 
   private static readonly DOCK_STORAGE_KEY = "CRABS_DrawerDockState";
@@ -596,8 +611,8 @@ export class Drawer extends CRABS_Base {
   }
 
   private isThinWidth(): boolean {
-    if (typeof Settings.instance?.data?.thinDrawer === "boolean") {
-      return Settings.instance.data.thinDrawer;
+    if (Drawer.settingsBridge) {
+      return Drawer.settingsBridge.getThinDrawer();
     }
     const win = window as unknown as {
       CRABS_Settings?: Record<string, unknown>;
@@ -619,10 +634,7 @@ export class Drawer extends CRABS_Base {
     if (win.CRABS_Settings) {
       win.CRABS_Settings.thinDrawer = isThin;
     }
-    if (Settings.instance?.data) {
-      Settings.instance.data.thinDrawer = isThin;
-      Settings.instance.save();
-    }
+    Drawer.settingsBridge?.setThinDrawer(isThin);
     this.syncToChat(true);
     if (this.activePage === "roster" && this.isOpen) {
       if (win.CRABS?.Roster) {
@@ -633,8 +645,8 @@ export class Drawer extends CRABS_Base {
   }
 
   private getCompactHeight(): boolean {
-    if (typeof Settings.instance?.data?.compactDrawer === "boolean") {
-      return Settings.instance.data.compactDrawer;
+    if (Drawer.settingsBridge) {
+      return Drawer.settingsBridge.getCompactDrawer();
     }
     const win = window as unknown as {
       CRABS_Settings?: Record<string, unknown>;
@@ -654,10 +666,7 @@ export class Drawer extends CRABS_Base {
     if (win.CRABS_Settings) {
       win.CRABS_Settings.compactDrawer = compact;
     }
-    if (Settings.instance?.data) {
-      Settings.instance.data.compactDrawer = compact;
-      Settings.instance.save();
-    }
+    Drawer.settingsBridge?.setCompactDrawer(compact);
     this.syncToChat(true);
   }
 

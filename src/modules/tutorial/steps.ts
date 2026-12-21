@@ -69,7 +69,7 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     id: "tutorial_guide_nav",
     chapterId: "basics",
     chapterTitleKey: "chapters.basics",
-    poseKey: "char_hands_on_hips",
+    poseKey: "char_pointing_down",
     i18nKey: "steps.tutorial_guide_nav",
     characterPos: { top: 68, left: 27 },
     bubblePos: { top: 34, left: 29 },

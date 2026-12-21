@@ -83,6 +83,7 @@ interface ActiveInsertSlide {
     | "gang_dunce"
     | "sonic_chaos"
     | "bonk_rescue"
+    | "blake_hug"
     | "whats_new_prompt"
     | "whats_new_intro"
     | "whats_new_changelog"
@@ -90,7 +91,7 @@ interface ActiveInsertSlide {
   showWhatsNewAction?: boolean;
   peekGang?: boolean;
   gangPoseKey?: string | null;
-  speaker?: "sin" | "gang" | "sonic" | "none";
+  speaker?: "sin" | "gang" | "sonic" | "blake" | "none";
 }
 
 interface ResumeSkitBeat {
@@ -193,6 +194,20 @@ const SONIC_CHAOS_BEATS: SonicSkitBeat[] = [
   { speaker: "none", sinPose: "tendy_idle", sonicPose: null },
   { speaker: "sonic", sinPose: "char_defiant_sicem_catears", sonicPose: "sonic_run", i18nKey: "skits.sonic_chaos_seq.9" },
   { speaker: "sin", sinPose: ["char_cough", "char_thinking2", "char_exasperated"], sonicPose: null, bank: "sonic_chaos_resume" },
+];
+
+interface BlakeSkitBeat {
+  speaker: "sin" | "blake";
+  sinPose: string;
+  blakePose: string | null;
+  i18nKey: string;
+}
+
+const BLAKE_HUG_BEATS: BlakeSkitBeat[] = [
+  { speaker: "blake", sinPose: "char_hands_folded", blakePose: "blake_excited", i18nKey: "skits.blake_hug_seq.0" },
+  { speaker: "sin", sinPose: "char_confused", blakePose: "blake_excited", i18nKey: "skits.blake_hug_seq.1" },
+  { speaker: "blake", sinPose: "char_confused", blakePose: "blake_hug", i18nKey: "skits.blake_hug_seq.2" },
+  { speaker: "sin", sinPose: "sin_blake_hug", blakePose: null, i18nKey: "skits.blake_hug_seq.3" },
 ];
 
 interface ZoneRect {
@@ -349,8 +364,8 @@ export class Tutorial extends CRABS_Base {
 
   private static readonly STORAGE_KEY = "CRABS_TutorialState";
   private static readonly CRAMPED_WIDTH_PX = 800;
-  private static readonly TINY_WIDTH_PX = 440;
-  private static readonly TINY_HEIGHT_PX = 540;
+  private static readonly TINY_WIDTH_PX = 220;
+  private static readonly TINY_HEIGHT_PX = 280;
 
   private state: StoredTutorialState = {
     stepIndex: 0,
@@ -375,6 +390,10 @@ export class Tutorial extends CRABS_Base {
   private bonkReturnStepIndex: number = 0;
   private hasTriggeredGangThisVisit: boolean = false;
   private hasTriggeredSonicThisVisit: boolean = false;
+  private hasTriggeredBlakeThisVisit: boolean = false;
+  private blakeBeatIndex: number = 0;
+  private blakeReturnStepIndex: number = 0;
+  private blakeEndJoin: boolean = false;
   private navCooldownActive: boolean = false;
   private navCooldownTimer: number | null = null;
   private resumeBeats: ResumeSkitBeat[] = [];
@@ -594,6 +613,9 @@ export class Tutorial extends CRABS_Base {
     this.sonicBeatIndex = 0;
     this.hasTriggeredGangThisVisit = false;
     this.hasTriggeredSonicThisVisit = false;
+    this.hasTriggeredBlakeThisVisit = false;
+    this.blakeBeatIndex = 0;
+    this.blakeEndJoin = false;
     this.clearNavCooldown();
     this.isSidebarOpen = false;
     const vp = this.getViewportFlags();
@@ -1316,6 +1338,7 @@ export class Tutorial extends CRABS_Base {
       this.activeInsert?.kind === "gang_dunce" ||
       this.activeInsert?.kind === "sonic_chaos" ||
       this.activeInsert?.kind === "bonk_rescue" ||
+      this.activeInsert?.kind === "blake_hug" ||
       this.skitStage === "angry_exit"
     ) {
       return;
@@ -1545,7 +1568,14 @@ export class Tutorial extends CRABS_Base {
     const isGangDunce = this.activeInsert?.kind === "gang_dunce";
     const isSonicChaos = this.activeInsert?.kind === "sonic_chaos";
     const isBonkRescue = this.activeInsert?.kind === "bonk_rescue";
-    const isDuoSkit = isGangDunce || isSonicChaos || isBonkRescue;
+    const isBlakeHug = this.activeInsert?.kind === "blake_hug";
+    const isBlakeGoodbye =
+      !isInsert &&
+      !inWhatsNewTour &&
+      step.id === "goodbye" &&
+      this.blakeEndJoin;
+    const isDuoSkit =
+      isGangDunce || isSonicChaos || isBonkRescue || isBlakeHug || isBlakeGoodbye;
     const isTendyScare =
       (isGangDunce || isSonicChaos) &&
       this.activeInsert?.poseKey === "tendy_idle" &&
@@ -1566,11 +1596,13 @@ export class Tutorial extends CRABS_Base {
       isTendyScare;
     const isPeekGang = Boolean(this.activeInsert?.peekGang);
     const hasCompanionOnStage =
-      isDuoSkit && Boolean(this.activeInsert?.gangPoseKey);
+      (isDuoSkit && Boolean(this.activeInsert?.gangPoseKey)) || isBlakeGoodbye;
     const companionSpeaking =
       isDuoSkit &&
       (this.activeInsert?.speaker === "gang" ||
-        this.activeInsert?.speaker === "sonic");
+        this.activeInsert?.speaker === "sonic" ||
+        this.activeInsert?.speaker === "blake");
+    const bothSpeaking = isBlakeGoodbye;
     const silentBeat = this.activeInsert?.speaker === "none";
     const isAngryExit = this.skitStage === "angry_exit";
     const isFirst = inWhatsNewTour
@@ -1628,7 +1660,9 @@ export class Tutorial extends CRABS_Base {
     const char2Visible = isPeekGang || hasCompanionOnStage;
     const char2Pose = isPeekGang
       ? "gang_around_corner"
-      : this.activeInsert?.gangPoseKey || "gang_neutral";
+      : isBlakeGoodbye
+        ? "blake_byebye"
+        : this.activeInsert?.gangPoseKey || "gang_neutral";
     const isCompanionEdgeRun =
       char2Pose === "gang_run" ||
       char2Pose === "sonic_run" ||
@@ -1664,14 +1698,14 @@ export class Tutorial extends CRABS_Base {
         ? silentBeat
           ? ""
           : formattedText
-        : companionSpeaking || silentBeat
+        : (!bothSpeaking && companionSpeaking) || silentBeat
           ? ""
           : formattedText,
       bubbleDisplay: isTiny
         ? silentBeat
           ? "none"
           : "block"
-        : companionSpeaking || silentBeat
+        : (!bothSpeaking && companionSpeaking) || silentBeat
           ? "none"
           : "block",
       whatsNewBtnDisplay:
@@ -1731,12 +1765,20 @@ export class Tutorial extends CRABS_Base {
       char3Left: "56",
       character3Image:
         !isTiny && isTendyChase ? Assets.printimage({ key: "tendy_idle" }) : "",
-      bubble2Display: !isTiny && companionSpeaking && !silentBeat ? "block" : "none",
+      bubble2Display:
+        !isTiny && (companionSpeaking || bothSpeaking) && !silentBeat
+          ? "block"
+          : "none",
       bubble2Top: isCompanionEdgeRun ? "38" : "26",
       bubble2Left: isCompanionEdgeRun ? "84" : "64",
       bubble2TailClass: isCompanionEdgeRun ? "tail-right" : "tail-bottom",
       bubble2MaxWidth: "380px",
-      dialogue2Text: !isTiny && companionSpeaking && !silentBeat ? formattedText : "",
+      dialogue2Text:
+        !isTiny && (companionSpeaking || bothSpeaking) && !silentBeat
+          ? bothSpeaking
+            ? this.t("skits.blake_hug_seq.4")
+            : formattedText
+          : "",
       propsContainer:
         isTiny || isCenteredInsert || isDuoSkit || this.isCrampedMode
           ? ""
@@ -1949,6 +1991,17 @@ export class Tutorial extends CRABS_Base {
   }
 
   /**
+   * Returns whether the current viewport has enough space for two-character skits.
+   */
+  private canFitDuoSkit(): boolean {
+    return (
+      !this.isTinyMode &&
+      window.innerWidth >= 300 &&
+      window.innerHeight >= 320
+    );
+  }
+
+  /**
    * Handles viewport width/height crossing the cramped-props or tiny-character thresholds
    * in a single buffered transition so jumping across both never triggers two back-to-back skits.
    *
@@ -1967,6 +2020,7 @@ export class Tutorial extends CRABS_Base {
       this.activeInsert?.kind === "gang_dunce" ||
       this.activeInsert?.kind === "sonic_chaos" ||
       this.activeInsert?.kind === "bonk_rescue" ||
+      this.activeInsert?.kind === "blake_hug" ||
       this.skitStage === "angry_exit"
     ) {
       this.render();
@@ -2094,6 +2148,61 @@ export class Tutorial extends CRABS_Base {
   }
 
   /**
+   * Renders a specific beat of the Blake hug skit sequence.
+   *
+   * @param {number} beatIdx - Zero-based index into BLAKE_HUG_BEATS.
+   * @returns {void}
+   */
+  private renderBlakeHugBeat(beatIdx: number): void {
+    const beat = BLAKE_HUG_BEATS[beatIdx];
+    if (!beat) return;
+
+    this.activeInsert = {
+      text: this.t(beat.i18nKey),
+      poseKey: beat.sinPose,
+      gangPoseKey: beat.blakePose,
+      speaker: beat.speaker,
+      targetStepIndex: this.blakeReturnStepIndex,
+      kind: "blake_hug",
+    };
+    this.render();
+  }
+
+  /**
+   * Starts the random Blake hug skit before the final goodbye slide.
+   *
+   * @param {number} targetStepIndex - Step index of the final goodbye slide.
+   * @returns {void}
+   */
+  private startBlakeHugSkit(targetStepIndex: number): void {
+    this.hasTriggeredBlakeThisVisit = true;
+    this.blakeEndJoin = true;
+    this.blakeBeatIndex = 0;
+    this.blakeReturnStepIndex = targetStepIndex;
+    this.renderBlakeHugBeat(0);
+  }
+
+  /**
+   * Advances the Blake hug skit to the next beat or transitions to the final goodbye slide.
+   *
+   * @returns {void}
+   */
+  private advanceBlakeHugSkit(): void {
+    this.blakeBeatIndex++;
+    if (this.blakeBeatIndex < BLAKE_HUG_BEATS.length) {
+      this.renderBlakeHugBeat(this.blakeBeatIndex);
+      return;
+    }
+
+    this.state.stepIndex = this.blakeReturnStepIndex;
+    this.activeInsert = null;
+    this.skitStage = "none";
+    this.lastMode = "default";
+    this.saveState();
+    this.render();
+  }
+
+  /**
    * Advances to the next tutorial step, insert target, or exits on completion.
    *
    * @returns {void}
@@ -2121,6 +2230,11 @@ export class Tutorial extends CRABS_Base {
 
     if (this.activeInsert?.kind === "bonk_rescue") {
       this.advanceBonkRescueSkit();
+      return;
+    }
+
+    if (this.activeInsert?.kind === "blake_hug") {
+      this.advanceBlakeHugSkit();
       return;
     }
 
@@ -2176,8 +2290,24 @@ export class Tutorial extends CRABS_Base {
 
     if (this.activeInsert) {
       const wasBacktrack = this.activeInsert.kind === "backtrack";
-      if (this.activeInsert.targetStepIndex !== null) {
-        this.state.stepIndex = this.activeInsert.targetStepIndex;
+      const targetIdx = this.activeInsert.targetStepIndex;
+      if (
+        targetIdx !== null &&
+        TUTORIAL_STEPS[targetIdx]?.id === "goodbye" &&
+        !this.hasTriggeredBlakeThisVisit &&
+        this.canFitDuoSkit() &&
+        Math.random() < 0.35
+      ) {
+        this.activeInsert = null;
+        this.skitStage = "none";
+        if (!wasBacktrack) {
+          this.consecutiveBacks = 0;
+        }
+        this.startBlakeHugSkit(targetIdx);
+        return;
+      }
+      if (targetIdx !== null) {
+        this.state.stepIndex = targetIdx;
       }
       this.activeInsert = null;
       this.skitStage = "none";
@@ -2199,7 +2329,11 @@ export class Tutorial extends CRABS_Base {
 
       const targetIdx = this.state.stepIndex + 1;
       const alreadyEarnedSonic = hasAchievement("speed_demon");
-      if (this.rapidNextCount >= 5 && !this.hasTriggeredSonicThisVisit) {
+      if (
+        this.rapidNextCount >= 5 &&
+        !this.hasTriggeredSonicThisVisit &&
+        this.canFitDuoSkit()
+      ) {
         const triggerChance = alreadyEarnedSonic
           ? Math.min(0.9, 0.3 + (this.rapidNextCount - 5) * 0.15)
           : 1.0;
@@ -2218,6 +2352,16 @@ export class Tutorial extends CRABS_Base {
           kind: "skit",
         };
         this.render();
+        return;
+      }
+
+      if (
+        TUTORIAL_STEPS[targetIdx]?.id === "goodbye" &&
+        !this.hasTriggeredBlakeThisVisit &&
+        this.canFitDuoSkit() &&
+        Math.random() < 0.35
+      ) {
+        this.startBlakeHugSkit(targetIdx);
         return;
       }
 
@@ -2260,6 +2404,11 @@ export class Tutorial extends CRABS_Base {
 
     if (this.activeInsert?.kind === "bonk_rescue") {
       this.advanceBonkRescueSkit();
+      return;
+    }
+
+    if (this.activeInsert?.kind === "blake_hug") {
+      this.advanceBlakeHugSkit();
       return;
     }
 
@@ -2325,7 +2474,11 @@ export class Tutorial extends CRABS_Base {
       const targetIdx = this.state.stepIndex - 1;
       const alreadyEarned = hasAchievement("dunce");
 
-      if (this.consecutiveBacks >= 5 && !this.hasTriggeredGangThisVisit) {
+      if (
+        this.consecutiveBacks >= 5 &&
+        !this.hasTriggeredGangThisVisit &&
+        this.canFitDuoSkit()
+      ) {
         const triggerChance = alreadyEarned
           ? Math.min(0.9, 0.3 + (this.consecutiveBacks - 5) * 0.15)
           : 1.0;
