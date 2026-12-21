@@ -82,7 +82,12 @@ interface ActiveInsertSlide {
     | "resume_seq"
     | "gang_dunce"
     | "sonic_chaos"
-    | "bonk_rescue";
+    | "bonk_rescue"
+    | "whats_new_prompt"
+    | "whats_new_intro"
+    | "whats_new_changelog"
+    | "whats_new_outro";
+  showWhatsNewAction?: boolean;
   peekGang?: boolean;
   gangPoseKey?: string | null;
   speaker?: "sin" | "gang" | "sonic" | "none";
@@ -292,6 +297,8 @@ const SKIT_PHRASE_COUNTS = {
   prop_click: 6,
   cramped_hide: 5,
   cramped_restore: 5,
+  tiny_hide: 4,
+  tiny_restore: 4,
   chest: 5,
   crotch: 5,
   repeat_no: 6,
@@ -314,6 +321,10 @@ const SKIT_PHRASE_COUNTS = {
   sonic_bonk_run: 2,
   gang_dunce_taunt: 4,
   sonic_kitty_taunt: 4,
+  whats_new_prompt: 4,
+  whats_new_intro: 4,
+  whats_new_changelog: 2,
+  whats_new_outro: 4,
 } as const;
 
 interface StoredTutorialState {
@@ -321,6 +332,8 @@ interface StoredTutorialState {
   completed: boolean;
   dismissed: boolean;
   forcedQuitBySpank?: boolean;
+  knownStepIds?: string[];
+  pendingWhatsNewIds?: string[];
 }
 
 /**
@@ -336,6 +349,8 @@ export class Tutorial extends CRABS_Base {
 
   private static readonly STORAGE_KEY = "CRABS_TutorialState";
   private static readonly CRAMPED_WIDTH_PX = 800;
+  private static readonly TINY_WIDTH_PX = 440;
+  private static readonly TINY_HEIGHT_PX = 540;
 
   private state: StoredTutorialState = {
     stepIndex: 0,
@@ -369,6 +384,11 @@ export class Tutorial extends CRABS_Base {
   private lastPhraseByBank: Record<string, number> = {};
   private isSidebarOpen: boolean = false;
   private isCrampedMode: boolean = false;
+  private isTinyMode: boolean = false;
+  private showRecoverAnim: boolean = false;
+  private whatsNewSteps: TutorialStep[] = [];
+  private whatsNewIndex: number = -1;
+  private simulatedWhatsNewIds: Set<string> | null = null;
 
   /**
    * Creates the Tutorial module instance and restores saved progress.
@@ -413,7 +433,124 @@ export class Tutorial extends CRABS_Base {
    * @returns {void}
    */
   private saveState(): void {
+    if (this.simulatedWhatsNewIds !== null) return;
     localStorage.setItem(Tutorial.STORAGE_KEY, JSON.stringify(this.state));
+  }
+
+  /**
+   * Compares `TUTORIAL_STEPS` against `knownStepIds` to detect any newly added slides
+   * since the user's previous visit and queues them into `pendingWhatsNewIds`.
+   *
+   * @returns {void}
+   */
+  private syncNewSlides(): void {
+    const currentIds = TUTORIAL_STEPS.filter((s) => !s.isTerminal).map(
+      (s) => s.id,
+    );
+    const isReturningUser = Boolean(
+      this.state.completed ||
+      this.state.dismissed ||
+      (this.state.knownStepIds && this.state.knownStepIds.length > 0),
+    );
+
+    if (!isReturningUser) {
+      this.state.knownStepIds = currentIds;
+      this.state.pendingWhatsNewIds = [];
+      return;
+    }
+
+    if (!Array.isArray(this.state.knownStepIds)) {
+      // Migrate pre-tracking returning users: baseline current slides so future additions are detected.
+      this.state.knownStepIds = currentIds;
+      this.state.pendingWhatsNewIds = Array.isArray(
+        this.state.pendingWhatsNewIds,
+      )
+        ? this.state.pendingWhatsNewIds.filter((id) => currentIds.includes(id))
+        : [];
+      return;
+    }
+
+    const knownSet = new Set(this.state.knownStepIds);
+    const newlyAdded = currentIds.filter((id) => !knownSet.has(id));
+    const existingPending = (this.state.pendingWhatsNewIds || []).filter((id) =>
+      currentIds.includes(id),
+    );
+    const mergedSet = new Set([...existingPending, ...newlyAdded]);
+    this.state.pendingWhatsNewIds = currentIds.filter((id) =>
+      mergedSet.has(id),
+    );
+    this.state.knownStepIds = currentIds;
+  }
+
+  /**
+   * Returns ordered non-terminal tutorial slides currently queued as What's New.
+   *
+   * @returns {TutorialStep[]} Unseen new slides (or simulated slides during a simulation run).
+   */
+  private getActiveWhatsNewSteps(): TutorialStep[] {
+    const targetIds =
+      this.simulatedWhatsNewIds ?? new Set(this.state.pendingWhatsNewIds || []);
+    if (targetIds.size === 0) return [];
+    return TUTORIAL_STEPS.filter((s) => !s.isTerminal && targetIds.has(s.id));
+  }
+
+  /**
+   * Marks a tutorial step ID as seen so it no longer appears in What's New.
+   *
+   * @param {string} stepId - Tutorial step ID just viewed by the user.
+   * @returns {void}
+   */
+  private markWhatsNewStepSeen(stepId: string): void {
+    if (this.simulatedWhatsNewIds !== null) return;
+    if (!this.state.pendingWhatsNewIds?.includes(stepId)) return;
+    this.state.pendingWhatsNewIds = this.state.pendingWhatsNewIds.filter(
+      (id) => id !== stepId,
+    );
+    this.saveState();
+  }
+
+  /**
+   * Starts a non-destructive in-game simulation of the returning-user What's New flow.
+   *
+   * @returns {void}
+   */
+  public startWhatsNewSimulation(): void {
+    const sampleIds = ["music_player", "hover_focus", "map_keys"].filter((id) =>
+      TUTORIAL_STEPS.some((s) => s.id === id && !s.isTerminal),
+    );
+    if (sampleIds.length === 0 && TUTORIAL_STEPS.length > 0) {
+      sampleIds.push(TUTORIAL_STEPS[0].id);
+    }
+    this.simulatedWhatsNewIds = new Set(sampleIds);
+    this.startTutorial(false);
+  }
+
+  /**
+   * Launches the separate What's New mini-tour starting with Sin's natural transition beat.
+   *
+   * @returns {void}
+   */
+  private startWhatsNewTour(): void {
+    const steps = this.getActiveWhatsNewSteps();
+    if (steps.length === 0) return;
+
+    this.whatsNewSteps = steps;
+    this.whatsNewIndex = -1;
+    this.skitStage = "none";
+    this.consecutiveBacks = 0;
+    this.rapidNextCount = 0;
+    this.activeInsert = {
+      text: this.pickSkitPhrase("whats_new_intro"),
+      poseKey: this.pickRandomPose([
+        "char_very_excited",
+        "char_excited",
+        "char_curtsy",
+        "char_wink",
+      ]),
+      targetStepIndex: null,
+      kind: "whats_new_intro",
+    };
+    this.render();
   }
 
   /**
@@ -438,12 +575,18 @@ export class Tutorial extends CRABS_Base {
    */
   public startTutorial(forceRestart: boolean = false): void {
     this.loadState();
+    if (this.simulatedWhatsNewIds === null) {
+      this.syncNewSlides();
+    }
     const wasSpankedOut = Boolean(this.state.forcedQuitBySpank);
     const wasCompleted = Boolean(this.state.completed);
+    const isSimulation = this.simulatedWhatsNewIds !== null;
     const isResuming =
-      !forceRestart && this.state.dismissed && !wasCompleted;
+      !forceRestart && (isSimulation || (this.state.dismissed && !wasCompleted));
 
     this.skitStage = "none";
+    this.whatsNewSteps = [];
+    this.whatsNewIndex = -1;
     this.consecutiveBacks = 0;
     this.gangBeatIndex = 0;
     this.rapidNextCount = 0;
@@ -453,14 +596,19 @@ export class Tutorial extends CRABS_Base {
     this.hasTriggeredSonicThisVisit = false;
     this.clearNavCooldown();
     this.isSidebarOpen = false;
-    this.isCrampedMode = window.innerWidth <= Tutorial.CRAMPED_WIDTH_PX;
+    const vp = this.getViewportFlags();
+    this.isCrampedMode = vp.cramped;
+    this.isTinyMode = vp.tiny;
+    this.showRecoverAnim = false;
+
+    const hasWhatsNew = !forceRestart && this.getActiveWhatsNewSteps().length > 0;
 
     if (forceRestart) {
       this.state.stepIndex = 0;
       this.state.completed = false;
       this.state.dismissed = false;
       this.lastMode = "default";
-    } else if (wasCompleted && !wasSpankedOut) {
+    } else if ((wasCompleted || isSimulation) && !wasSpankedOut) {
       const postIntroIdx = Math.max(
         0,
         TUTORIAL_STEPS.findIndex((s) => s.id === "tutorial_guide_close"),
@@ -470,7 +618,22 @@ export class Tutorial extends CRABS_Base {
       this.state.dismissed = false;
       this.lastMode = "default";
       this.saveState();
-      this.startResumeSequence(COMPLETED_RESUME_BEATS, postIntroIdx);
+      if (hasWhatsNew) {
+        this.activeInsert = {
+          text: this.pickSkitPhrase("whats_new_prompt"),
+          poseKey: this.pickRandomPose([
+            "char_very_excited",
+            "char_curtsy",
+            "char_wink",
+          ]),
+          targetStepIndex: postIntroIdx,
+          kind: "whats_new_prompt",
+          showWhatsNewAction: true,
+        };
+        this.render();
+      } else {
+        this.startResumeSequence(COMPLETED_RESUME_BEATS, postIntroIdx);
+      }
       return;
     } else if (wasCompleted) {
       this.state.stepIndex = 0;
@@ -493,7 +656,22 @@ export class Tutorial extends CRABS_Base {
 
     if (isResuming) {
       this.saveState();
-      this.startResumeSequence(NORMAL_RESUME_BEATS, this.state.stepIndex);
+      if (hasWhatsNew) {
+        this.activeInsert = {
+          text: this.pickSkitPhrase("whats_new_prompt"),
+          poseKey: this.pickRandomPose([
+            "char_very_excited",
+            "char_curtsy",
+            "char_wink",
+          ]),
+          targetStepIndex: this.state.stepIndex,
+          kind: "whats_new_prompt",
+          showWhatsNewAction: true,
+        };
+        this.render();
+      } else {
+        this.startResumeSequence(NORMAL_RESUME_BEATS, this.state.stepIndex);
+      }
       return;
     }
 
@@ -1170,8 +1348,17 @@ export class Tutorial extends CRABS_Base {
       "crabs_drawer_toggle",
       "CTRL + ALT + D",
     );
+    const branch =
+      typeof __BRANCH__ !== "undefined" && __BRANCH__ !== "Test"
+        ? __BRANCH__
+        : "Main";
+    const changelogUrl = `https://github.com/sin-1337/CRABS/blob/${branch}/changelog.md`;
     const expanded = text
       .replace(/\{\{drawerBind\}\}/g, drawerBind)
+      .replace(
+        /\{\{changelog:([^}]+)\}\}/g,
+        `<a href="${changelogUrl}" target="_blank" rel="noopener noreferrer" class="CRABS_tut_changelog_link">$1</a>`,
+      )
       .replace(
         /\[\[([^\]]+)\]\]/g,
         '<span class="CRABS_tut_ui_ref">$1</span>',
@@ -1329,7 +1516,16 @@ export class Tutorial extends CRABS_Base {
    * @returns {void}
    */
   public render(): void {
-    let step = TUTORIAL_STEPS[this.state.stepIndex];
+    const inWhatsNewTour = this.whatsNewSteps.length > 0;
+    const inWhatsNewSlide =
+      inWhatsNewTour &&
+      this.whatsNewIndex >= 0 &&
+      this.whatsNewIndex < this.whatsNewSteps.length &&
+      this.activeInsert === null;
+
+    let step = inWhatsNewSlide
+      ? this.whatsNewSteps[this.whatsNewIndex]
+      : TUTORIAL_STEPS[this.state.stepIndex];
 
     // Failsafe: If cache points to a step that no longer exists, reset it
     if (!step) {
@@ -1339,6 +1535,10 @@ export class Tutorial extends CRABS_Base {
       this.resetState();
       step = TUTORIAL_STEPS[this.state.stepIndex];
       if (!step) return; // Abort completely if TUTORIAL_STEPS is empty
+    }
+
+    if (this.activeInsert === null) {
+      this.markWhatsNewStepSeen(step.id);
     }
 
     const isInsert = this.activeInsert !== null;
@@ -1358,6 +1558,11 @@ export class Tutorial extends CRABS_Base {
       this.activeInsert?.kind === "backtrack" ||
       this.activeInsert?.kind === "sore_resume" ||
       this.activeInsert?.kind === "resume_seq" ||
+      this.activeInsert?.kind === "whats_new_prompt" ||
+      this.activeInsert?.kind === "whats_new_intro" ||
+      this.activeInsert?.kind === "whats_new_changelog" ||
+      this.activeInsert?.kind === "whats_new_outro" ||
+      this.activeInsert?.poseKey === "char_whisper" ||
       isTendyScare;
     const isPeekGang = Boolean(this.activeInsert?.peekGang);
     const hasCompanionOnStage =
@@ -1368,10 +1573,15 @@ export class Tutorial extends CRABS_Base {
         this.activeInsert?.speaker === "sonic");
     const silentBeat = this.activeInsert?.speaker === "none";
     const isAngryExit = this.skitStage === "angry_exit";
-    const isFirst = !isInsert && this.state.stepIndex === 0;
+    const isFirst = inWhatsNewTour
+      ? this.whatsNewIndex <= -1
+      : !isInsert && this.state.stepIndex === 0;
     const isLast =
       isAngryExit ||
-      (!isInsert && this.state.stepIndex === TUTORIAL_STEPS.length - 1);
+      this.activeInsert?.kind === "whats_new_outro" ||
+      (!inWhatsNewTour &&
+        !isInsert &&
+        this.state.stepIndex === TUTORIAL_STEPS.length - 1);
     const maxW =
       isCenteredInsert || isDuoSkit
         ? "380px"
@@ -1430,14 +1640,55 @@ export class Tutorial extends CRABS_Base {
       !isTendyEdgeRun &&
       !silentBeat;
 
+    const playRecoverAnim = this.showRecoverAnim;
+    this.showRecoverAnim = false;
+    const isTiny = this.isTinyMode;
+    const baseCharExtraClass = isTendyScare
+      ? "CRABS_tut_tendy_jumpscare"
+      : isInsert &&
+          (this.activeInsert!.poseKey === "char_dunce" ||
+            this.activeInsert!.poseKey === "char_dunce_wyme")
+        ? "CRABS_tut_character_dunce"
+        : "";
+    const charExtraClass = [
+      baseCharExtraClass,
+      playRecoverAnim && !isTiny ? "CRABS_tut_character_recover" : "",
+    ]
+      .filter(Boolean)
+      .join(" ");
+
     const templateVars: Record<string, string> = {
       sidebarTitle: this.t("headers.chapters"),
       chapterItems: this.buildChapterSidebar(step),
-      dialogueText: companionSpeaking || silentBeat ? "" : formattedText,
-      bubbleDisplay: companionSpeaking || silentBeat ? "none" : "block",
-      stepCounter: isInsert
-        ? `-- / ${TUTORIAL_STEPS.length}`
-        : `${this.state.stepIndex + 1} / ${TUTORIAL_STEPS.length}`,
+      dialogueText: isTiny
+        ? silentBeat
+          ? ""
+          : formattedText
+        : companionSpeaking || silentBeat
+          ? ""
+          : formattedText,
+      bubbleDisplay: isTiny
+        ? silentBeat
+          ? "none"
+          : "block"
+        : companionSpeaking || silentBeat
+          ? "none"
+          : "block",
+      whatsNewBtnDisplay:
+        this.activeInsert?.kind === "whats_new_prompt" &&
+        this.activeInsert?.showWhatsNewAction
+          ? "flex"
+          : "none",
+      whatsNewBtnLabel: this.t("controls.see_whats_new", {
+        count: String(this.getActiveWhatsNewSteps().length),
+      }),
+      stepCounter: inWhatsNewTour
+        ? inWhatsNewSlide
+          ? `${this.whatsNewIndex + 1} / ${this.whatsNewSteps.length}`
+          : this.t("controls.whats_new_counter")
+        : isInsert
+          ? `-- / ${TUTORIAL_STEPS.length}`
+          : `${this.state.stepIndex + 1} / ${TUTORIAL_STEPS.length}`,
       prevLabel: this.t("controls.prev"),
       nextLabel: isLast ? this.t("controls.finish") : this.t("controls.next"),
       closeTooltip: this.t("controls.close"),
@@ -1446,26 +1697,24 @@ export class Tutorial extends CRABS_Base {
         css_class_override: "CRABS_icon",
         tooltip_override: false,
       }),
-      characterImage: Assets.printimage({
-        key: this.getCurrentPoseKey() as any,
-      }),
-      charExtraClass: isTendyScare
-        ? "CRABS_tut_tendy_jumpscare"
-        : isInsert &&
-            (this.activeInsert!.poseKey === "char_dunce" ||
-              this.activeInsert!.poseKey === "char_dunce_wyme")
-          ? "CRABS_tut_character_dunce"
-          : "",
+      characterImage: isTiny
+        ? ""
+        : Assets.printimage({
+            key: this.getCurrentPoseKey() as any,
+          }),
+      charDisplay: isTiny ? "none" : "block",
+      charExtraClass,
       charTop: `${char1Top}`,
       charLeft: `${char1Left}`,
-      bubbleTop: `${bubble1Top}`,
-      bubbleLeft: `${bubble1Left}`,
-      bubbleTailClass:
-        isCenteredInsert || isDuoSkit || useCrampedLayout
+      bubbleTop: isTiny ? "45" : `${bubble1Top}`,
+      bubbleLeft: isTiny ? "50" : `${bubble1Left}`,
+      bubbleTailClass: isTiny
+        ? "tail-none"
+        : isCenteredInsert || isDuoSkit || useCrampedLayout
           ? "tail-bottom"
           : step.bubbleTail,
       bubbleMaxWidth: maxW,
-      char2Display: char2Visible ? "block" : "none",
+      char2Display: !isTiny && char2Visible ? "block" : "none",
       char2ExtraClass: [
         isPeekGang || isCompanionEdgeRun ? "CRABS_tut_character_peek" : "",
         isCompanionClickable ? "CRABS_tut_character_clickable" : "",
@@ -1474,24 +1723,22 @@ export class Tutorial extends CRABS_Base {
         .join(" "),
       char2Top: `${isPeekGang ? 56 : 62}`,
       char2Left: `${isPeekGang ? 95 : 64}`,
-      character2Image: char2Visible
-        ? Assets.printimage({ key: char2Pose as any })
-        : "",
-      char3Display: isTendyChase ? "block" : "none",
+      character2Image:
+        !isTiny && char2Visible ? Assets.printimage({ key: char2Pose as any }) : "",
+      char3Display: !isTiny && isTendyChase ? "block" : "none",
       char3ExtraClass: isTendyChase ? "CRABS_tut_tendy_chase" : "",
       char3Top: "54",
       char3Left: "56",
-      character3Image: isTendyChase
-        ? Assets.printimage({ key: "tendy_idle" })
-        : "",
-      bubble2Display: companionSpeaking && !silentBeat ? "block" : "none",
+      character3Image:
+        !isTiny && isTendyChase ? Assets.printimage({ key: "tendy_idle" }) : "",
+      bubble2Display: !isTiny && companionSpeaking && !silentBeat ? "block" : "none",
       bubble2Top: isCompanionEdgeRun ? "38" : "26",
       bubble2Left: isCompanionEdgeRun ? "84" : "64",
       bubble2TailClass: isCompanionEdgeRun ? "tail-right" : "tail-bottom",
       bubble2MaxWidth: "380px",
-      dialogue2Text: companionSpeaking && !silentBeat ? formattedText : "",
+      dialogue2Text: !isTiny && companionSpeaking && !silentBeat ? formattedText : "",
       propsContainer:
-        isCenteredInsert || isDuoSkit || this.isCrampedMode
+        isTiny || isCenteredInsert || isDuoSkit || this.isCrampedMode
           ? ""
           : this.buildPropsHtml(step),
     };
@@ -1507,6 +1754,7 @@ export class Tutorial extends CRABS_Base {
 
     container.innerHTML = DOMPurify.sanitize(compiledHtml, {
       USE_PROFILES: { html: true },
+      ADD_ATTR: ["target", "rel"],
     });
 
     this.buildui(undefined, undefined, container);
@@ -1594,6 +1842,16 @@ export class Tutorial extends CRABS_Base {
     );
 
     this.attachEvent(
+      "CRABS_tut_btn_whatsnew",
+      () => this.startWhatsNewTour(),
+      undefined,
+      undefined,
+      "click",
+      "id",
+      root,
+    );
+
+    this.attachEvent(
       "CRABS_tut_btn_menu",
       () => {
         this.isSidebarOpen = !this.isSidebarOpen;
@@ -1620,6 +1878,8 @@ export class Tutorial extends CRABS_Base {
         const idx = parseInt(jumpIndex, 10);
         if (!isNaN(idx) && idx >= 0 && idx < TUTORIAL_STEPS.length) {
           this.isSidebarOpen = false;
+          this.whatsNewSteps = [];
+          this.whatsNewIndex = -1;
           this.activeInsert = null;
           this.skitStage = "none";
           this.consecutiveBacks = 0;
@@ -1670,20 +1930,38 @@ export class Tutorial extends CRABS_Base {
       this.resizeDebounceTimer = window.setTimeout(() => {
         this.resizeDebounceTimer = null;
         this.handleViewportResize();
-      }, 250);
+      }, 350);
     };
     window.addEventListener("resize", this.boundResizeHandler);
   }
 
   /**
-   * Handles viewport width crossing the cramped-props threshold and plays a transition skit.
+   * Computes whether the current viewport hides props (cramped) or hides character sprites (tiny).
+   *
+   * @returns {{ cramped: boolean; tiny: boolean }} Viewport layout flags.
+   */
+  private getViewportFlags(): { cramped: boolean; tiny: boolean } {
+    const tiny =
+      window.innerWidth <= Tutorial.TINY_WIDTH_PX ||
+      window.innerHeight <= Tutorial.TINY_HEIGHT_PX;
+    const cramped = tiny || window.innerWidth <= Tutorial.CRAMPED_WIDTH_PX;
+    return { cramped, tiny };
+  }
+
+  /**
+   * Handles viewport width/height crossing the cramped-props or tiny-character thresholds
+   * in a single buffered transition so jumping across both never triggers two back-to-back skits.
    *
    * @returns {void}
    */
   private handleViewportResize(): void {
-    const nowCramped = window.innerWidth <= Tutorial.CRAMPED_WIDTH_PX;
-    if (nowCramped === this.isCrampedMode) return;
+    const { cramped: nowCramped, tiny: nowTiny } = this.getViewportFlags();
+    const prevCramped = this.isCrampedMode;
+    const prevTiny = this.isTinyMode;
+    if (nowCramped === prevCramped && nowTiny === prevTiny) return;
+
     this.isCrampedMode = nowCramped;
+    this.isTinyMode = nowTiny;
 
     if (
       this.activeInsert?.kind === "gang_dunce" ||
@@ -1696,6 +1974,25 @@ export class Tutorial extends CRABS_Base {
     }
 
     this.skitStage = "none";
+
+    if (nowTiny !== prevTiny) {
+      if (!nowTiny) {
+        this.showRecoverAnim = true;
+      }
+      this.activeInsert = {
+        text: this.pickSkitPhrase(nowTiny ? "tiny_hide" : "tiny_restore"),
+        poseKey: this.pickRandomPose(
+          nowTiny
+            ? ["char_confused", "char_exasperated", "char_arms_crossed"]
+            : ["char_very_excited", "char_excited", "char_curtsy", "char_wink"],
+        ),
+        targetStepIndex: null,
+        kind: "poke",
+      };
+      this.render();
+      return;
+    }
+
     this.activeInsert = {
       text: this.pickSkitPhrase(
         nowCramped ? "cramped_hide" : "cramped_restore",
@@ -1827,6 +2124,51 @@ export class Tutorial extends CRABS_Base {
       return;
     }
 
+    if (this.activeInsert?.kind === "whats_new_outro") {
+      this.whatsNewSteps = [];
+      this.whatsNewIndex = -1;
+      this.activeInsert = null;
+      this.destroy();
+      return;
+    }
+
+    if (
+      this.whatsNewSteps.length > 0 &&
+      !this.activeInsert?.kind?.startsWith("poke")
+    ) {
+      this.whatsNewIndex++;
+      if (this.whatsNewIndex < this.whatsNewSteps.length) {
+        this.activeInsert = null;
+        this.render();
+      } else if (this.whatsNewIndex === this.whatsNewSteps.length) {
+        this.activeInsert = {
+          text: this.pickSkitPhrase("whats_new_changelog"),
+          poseKey: this.pickRandomPose([
+            "char_idea",
+            "char_hands_folded",
+            "char_wink",
+          ]),
+          targetStepIndex: null,
+          kind: "whats_new_changelog",
+        };
+        this.render();
+      } else {
+        this.activeInsert = {
+          text: this.pickSkitPhrase("whats_new_outro"),
+          poseKey: this.pickRandomPose([
+            "char_very_excited",
+            "char_curtsy",
+            "char_wink",
+            "char_byebye",
+          ]),
+          targetStepIndex: null,
+          kind: "whats_new_outro",
+        };
+        this.render();
+      }
+      return;
+    }
+
     if (this.activeInsert?.kind === "resume_seq") {
       this.advanceResumeSequence();
       return;
@@ -1868,6 +2210,17 @@ export class Tutorial extends CRABS_Base {
         }
       }
 
+      if (TUTORIAL_STEPS[this.state.stepIndex]?.id === "help_screen") {
+        this.activeInsert = {
+          text: this.t("skits.help_checklist_secret.0"),
+          poseKey: "char_whisper",
+          targetStepIndex: targetIdx,
+          kind: "skit",
+        };
+        this.render();
+        return;
+      }
+
       this.state.stepIndex = targetIdx;
       this.lastMode = "default";
       this.saveState();
@@ -1907,6 +2260,45 @@ export class Tutorial extends CRABS_Base {
 
     if (this.activeInsert?.kind === "bonk_rescue") {
       this.advanceBonkRescueSkit();
+      return;
+    }
+
+    if (
+      this.whatsNewSteps.length > 0 &&
+      !this.activeInsert?.kind?.startsWith("poke")
+    ) {
+      if (this.whatsNewIndex > -1) {
+        this.whatsNewIndex--;
+        if (this.whatsNewIndex === -1) {
+          this.activeInsert = {
+            text: this.pickSkitPhrase("whats_new_intro"),
+            poseKey: this.pickRandomPose([
+              "char_very_excited",
+              "char_excited",
+              "char_curtsy",
+              "char_wink",
+            ]),
+            targetStepIndex: null,
+            kind: "whats_new_intro",
+          };
+          this.render();
+        } else if (this.whatsNewIndex === this.whatsNewSteps.length) {
+          this.activeInsert = {
+            text: this.pickSkitPhrase("whats_new_changelog"),
+            poseKey: this.pickRandomPose([
+              "char_idea",
+              "char_hands_folded",
+              "char_wink",
+            ]),
+            targetStepIndex: null,
+            kind: "whats_new_changelog",
+          };
+          this.render();
+        } else {
+          this.activeInsert = null;
+          this.render();
+        }
+      }
       return;
     }
 
@@ -1975,6 +2367,9 @@ export class Tutorial extends CRABS_Base {
    * @returns {void}
    */
   public destroy(): void {
+    this.whatsNewSteps = [];
+    this.whatsNewIndex = -1;
+    this.simulatedWhatsNewIds = null;
     if (this.boundKeyHandler) {
       window.removeEventListener("keydown", this.boundKeyHandler, true);
       this.boundKeyHandler = null;

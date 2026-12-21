@@ -39,6 +39,7 @@ const DEFAULT_SETTINGS: any = {
   immersiveGag: false,
   respectBcxRules: false,
   compactDrawer: true,
+  thinDrawer: false,
   closeDrawerOnWhisper: false,
   closeDrawerOnChat: false,
   enableDrawer: true,
@@ -52,6 +53,7 @@ const DEFAULT_SETTINGS: any = {
   highlightColor: "#FFFF00",
   enableFocusHalo: true,
   autoBeepOnLeave: true,
+  filterNonFriendBeeps: false,
   whisperPlusAlwaysOn: false,
   autoBeepOnRegularWhisper: false,
   autoScrollRoster: true,
@@ -1072,6 +1074,21 @@ export class Settings extends CRABS_Base {
     );
     createCheck(
       "Drawer",
+      "thinDrawer",
+      "settings.drawer.thin_label",
+      "settings.drawer.thin_hint",
+      1,
+      isDrawerDisabled,
+      () => {
+        const roster = (
+          window as unknown as { CRABS?: { Roster?: { isDirty?: boolean } } }
+        ).CRABS?.Roster;
+        if (roster) roster.isDirty = true;
+        Drawer.updateVisibility();
+      },
+    );
+    createCheck(
+      "Drawer",
       "closeDrawerOnWhisper",
       "settings.drawer.close_whisper_label",
       "settings.drawer.close_whisper_hint",
@@ -1248,6 +1265,12 @@ export class Settings extends CRABS_Base {
       "autoBeepOnLeave",
       "settings.chat.auto_beep_label",
       "settings.chat.auto_beep_hint",
+    );
+    createCheck(
+      "Chat",
+      "filterNonFriendBeeps",
+      "settings.chat.filter_non_friend_beeps_label",
+      "settings.chat.filter_non_friend_beeps_hint",
     );
     createCheck(
       "Chat",
@@ -1739,7 +1762,7 @@ export class Settings extends CRABS_Base {
     CRABS_Base.subscreenDef = {
       Identifier: "CRABS",
       ButtonText: "CRABS",
-      Image: "https://sin-1337.github.io/CRABS/images/CRABS_Logo.png",
+      Image: "https://sin-1337.github.io/CRABS/images/CRABS_Logo.webp",
       click: () => this.click(),
       run: () => this.draw(),
       load: () => {

@@ -485,6 +485,24 @@
             "tw": "抽屜有 77% 的高度限制。",
             "uk": "Панель обмежена по висоті 77%."
         },
+        "thin_label": {
+            "en": "Compact Width",
+            "cn": "紧凑宽度",
+            "de": "Kompakte Breite",
+            "fr": "Largeur compacte",
+            "ru": "Компактная ширина",
+            "tw": "緊湊寬度",
+            "uk": "Компактна ширина"
+        },
+        "thin_hint": {
+            "en": "Limits the drawer to a narrower 480px width.",
+            "cn": "将抽屉宽度限制为更窄的 480px。",
+            "de": "Begrenzt die Schublade auf eine schmalere Breite von 480px.",
+            "fr": "Limite le tiroir à une largeur plus étroite de 480px.",
+            "ru": "Ограничивает ширину панели до 480px.",
+            "tw": "將抽屜寬度限制為更窄的 480px。",
+            "uk": "Обмежує ширину панелі до 480px."
+        },
         "close_whisper_label": {
             "en": "Auto-stow on Whisper+",
             "cn": "Whisper+ 后自动收起",
@@ -850,6 +868,24 @@
             "ru": "Позволяет стандартным командам /whisper автоматически отправляться как Beep аккаунта, если друг выходит из комнаты.",
             "tw": "如果朋友離開房間，允許標準 /whisper 命令自動作為帳號提示音發送。",
             "uk": "Дозволяє стандартним командам /whisper автоматично надсилатися як Beep акаунта, якщо друг виходить з кімнати."
+        },
+        "filter_non_friend_beeps_label": {
+            "en": "Beep Filter",
+            "cn": "提示音过滤",
+            "de": "Beep-Filter",
+            "fr": "Filtre de beeps",
+            "ru": "Фильтр Beep",
+            "tw": "提示音過濾",
+            "uk": "Фільтр Beep"
+        },
+        "filter_non_friend_beeps_hint": {
+            "en": "Blocks incoming account beeps that do not come from an actual friend on your friend list (such as mod beeps or WCE void beeps).",
+            "cn": "拦截并非来自你好友列表中真实好友的账号提示音（例如模组提示音或 WCE 虚空提示音）。",
+            "de": "Blockiert eingehende Account-Beeps, die nicht von einem echten Freund auf deiner Freundesliste stammen (z. B. Mod-Beeps oder WCE-Void-Beeps).",
+            "fr": "Bloque les beeps de compte entrants qui ne proviennent pas d'un véritable ami de votre liste d'amis (comme les beeps de mods ou du vide WCE).",
+            "ru": "Блокирует входящие Beep аккаунта, которые приходят не от реального друга из вашего списка друзей (например, от модов или пустоты WCE).",
+            "tw": "攔截並非來自你好友列表中真實好友的帳號提示音（例如模組提示音或 WCE 虛空提示音）。",
+            "uk": "Блокує вхідні Beep акаунта, які надходять не від реального друга з вашого списку друзів (наприклад, від модів або порожнечі WCE)."
         },
         "hover_links_label": {
             "en": "Chat Log Hover Links",

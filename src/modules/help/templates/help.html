@@ -3,10 +3,12 @@
   <div class="CRABS_help_title_container">
     <div id="CRABS_help_secret_logo" class="CRABS_help_secret_logo">{{Logo}}</div>
     <div class="CRABS_help_title">{{Help_Title}}</div>
-    <div style="margin-top: 8px; display: flex; justify-content: center; gap: 13.6px; align-items: center;">
+    <div style="margin-top: 8px; display: flex; justify-content: center; gap: 13.6px; align-items: center; flex-wrap: wrap;">
+      <a href="javascript:void(0);" id="CRABS_help_tutorial_link" class="CRABS_changelog_link">{{t:header.start_tutorial}}</a>
+      <span style="opacity: 0.45;">•</span>
       <a href="https://github.com/sin-1337/CRABS/blob/{{Branch}}/changelog.md" target="_blank" class="CRABS_changelog_link">{{t:header.view_changelog}}</a>
       <span style="opacity: 0.45;">•</span>
-      <a href="javascript:void(0);" id="CRABS_help_tutorial_link" class="CRABS_changelog_link">{{t:header.start_tutorial}}</a>
+      <a href="https://github.com/sin-1337/CRABS" target="_blank" class="CRABS_changelog_link">{{t:header.view_source}}</a>
     </div>
   </div>
   <!-- Table of Contents -->
@@ -56,6 +58,10 @@
       <div class="CRABS_feature_card">
         <div class="CRABS_feature_title">{{t:features.chat_title}}</div>
         <div class="CRABS_help_description">{{t:features.chat_desc}}</div>
+      </div>
+      <div class="CRABS_feature_card">
+        <div class="CRABS_feature_title">{{t:features.beep_filter_title}}</div>
+        <div class="CRABS_help_description">{{t:features.beep_filter_desc}}</div>
       </div>
       <div class="CRABS_feature_card">
         <div class="CRABS_feature_title">{{t:features.notifications_title}}</div>

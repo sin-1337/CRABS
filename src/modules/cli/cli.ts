@@ -114,6 +114,10 @@ export class CLI extends CRABS_Base {
 
     // Command actions
     if (arg === "tutorial") {
+      if (splitArgs[1] === "whatsnew-simulation") {
+        this.tutorial.startWhatsNewSimulation();
+        return false;
+      }
       const forceRestart =
         splitArgs[1] === "reset" || splitArgs[1] === "restart";
       this.tutorial.startTutorial(forceRestart);

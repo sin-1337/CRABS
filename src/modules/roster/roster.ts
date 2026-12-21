@@ -109,6 +109,20 @@ export class Roster extends CRABS_Base {
     localStorage.getItem("CRABS_RosterLayout") || "layout-grid";
 
   /**
+   * Returns the effective layout mode, falling back from 2-column grid to
+   * single-column stack when the drawer is in thin mode.
+   */
+  private getEffectiveLayoutMode(): string {
+    const isThin =
+      typeof document !== "undefined" &&
+      document.getElementById("crabs-drawer")?.classList.contains("dock-thin");
+    if (isThin && this.currentLayoutMode === "layout-grid") {
+      return "layout-mobile-stack";
+    }
+    return this.currentLayoutMode;
+  }
+
+  /**
    * Gets the active roster card layout class.
    */
   public get layoutMode(): string {
@@ -145,6 +159,14 @@ export class Roster extends CRABS_Base {
   private currentHistorySortMode: string =
     localStorage.getItem("CRABS_HistorySortMode") || "natural";
 
+  /** Whether the live roster sort order is inverted. */
+  private isRosterSortInverted: boolean =
+    localStorage.getItem("CRABS_SortInverted") === "true";
+
+  /** Whether the history roster sort order is inverted. */
+  private isHistorySortInverted: boolean =
+    localStorage.getItem("CRABS_HistorySortInverted") === "true";
+
   /** Tracks last observed private key states to react instantly to map pickups. */
   private lastKnownKeyState: string = "";
 
@@ -155,6 +177,15 @@ export class Roster extends CRABS_Base {
     return this.isShowingHistory
       ? this.currentHistorySortMode
       : this.currentRosterSortMode;
+  }
+
+  /**
+   * Whether the currently active view's sort order is inverted.
+   */
+  private get activeSortInverted(): boolean {
+    return this.isShowingHistory
+      ? this.isHistorySortInverted
+      : this.isRosterSortInverted;
   }
 
   /**
@@ -180,16 +211,20 @@ export class Roster extends CRABS_Base {
         this.isDirty = false;
       },
       updateUI: (root: HTMLElement) => this.updateRosterUI(root),
-      layoutMode: () => this.currentLayoutMode,
+      layoutMode: () => this.getEffectiveLayoutMode(),
       cycleLayout: () => {
-        const layouts = [
-          "layout-grid",
-          "layout-mobile-stack",
-          "layout-compact",
-        ];
-        const currentIndex = layouts.indexOf(this.currentLayoutMode);
+        const isThin =
+          typeof document !== "undefined" &&
+          document
+            .getElementById("crabs-drawer")
+            ?.classList.contains("dock-thin");
+        const layouts = isThin
+          ? ["layout-mobile-stack", "layout-compact"]
+          : ["layout-grid", "layout-mobile-stack", "layout-compact"];
+        const current = this.getEffectiveLayoutMode();
+        const currentIndex = layouts.indexOf(current);
         const nextLayout =
-          layouts[(currentIndex + 1) % layouts.length] || "layout-grid";
+          layouts[(currentIndex + 1) % layouts.length] || layouts[0];
         this.layoutMode = nextLayout;
       },
       getKeyStateString: () => {
@@ -579,7 +614,7 @@ export class Roster extends CRABS_Base {
         "layout-mobile-stack",
         "layout-compact",
       );
-      table.classList.add(this.currentLayoutMode);
+      table.classList.add(this.getEffectiveLayoutMode());
     }
 
     const updateText = (id: string, text: string) => {
@@ -821,6 +856,7 @@ export class Roster extends CRABS_Base {
         this.convertColor.bind(this),
         this.getLabelShadow.bind(this),
         this.currentHistorySortMode,
+        this.isHistorySortInverted,
       );
     } catch (e) {
       console.error("[CRABS] Failed to build history roster:", e);
@@ -954,7 +990,7 @@ export class Roster extends CRABS_Base {
     };
 
     const targetTemplate =
-      this.currentLayoutMode === "layout-grid"
+      this.getEffectiveLayoutMode() === "layout-grid"
         ? rostercardstemplate
         : rostercardssingletemplate;
 
@@ -1174,6 +1210,9 @@ export class Roster extends CRABS_Base {
     rosterCards.sort(
       (a, b) => a.score - b.score || a.memberNumber - b.memberNumber,
     );
+    if (!wrapper && this.isRosterSortInverted) {
+      rosterCards.reverse();
+    }
 
     let output_rows = "";
     for (const card of rosterCards) {
@@ -1390,6 +1429,62 @@ export class Roster extends CRABS_Base {
       root,
     );
 
+    const rerenderSortedView = () => {
+      const drawerRosterContainer = document.getElementById(
+        "CRABS_Drawer_Roster",
+      );
+      if (!drawerRosterContainer) return;
+
+      let updatedHtml = "";
+      try {
+        if (this.isShowingKeys) {
+          updatedHtml = this.buildKeys();
+        } else if (this.isShowingHistory) {
+          updatedHtml = this.buildHistory();
+        } else {
+          updatedHtml = this.buildroster("all", false);
+        }
+      } catch (renderErr) {
+        console.error(
+          "[CRABS] Error rendering sorted roster view:",
+          renderErr,
+        );
+        updatedHtml = `<div style="padding: 16px;">Failed to re-sort view.</div>`;
+      }
+
+      drawerRosterContainer.innerHTML = DOMPurify.sanitize(updatedHtml, {
+        USE_PROFILES: { html: true },
+      });
+      this.buildui(undefined, undefined, drawerRosterContainer);
+    };
+
+    const sortIconBtn = ((root || document).querySelector(
+      "#CRABS_Drawer_Sort_Icon_Container",
+    ) ||
+      document.querySelector(
+        "#CRABS_Drawer_Sort_Icon_Container",
+      )) as HTMLElement | null;
+    if (sortIconBtn) {
+      sortIconBtn.classList.toggle("sort-inverted", this.activeSortInverted);
+      sortIconBtn.onclick = () => {
+        if (this.isShowingHistory) {
+          this.isHistorySortInverted = !this.isHistorySortInverted;
+          localStorage.setItem(
+            "CRABS_HistorySortInverted",
+            String(this.isHistorySortInverted),
+          );
+        } else {
+          this.isRosterSortInverted = !this.isRosterSortInverted;
+          localStorage.setItem(
+            "CRABS_SortInverted",
+            String(this.isRosterSortInverted),
+          );
+        }
+        sortIconBtn.classList.toggle("sort-inverted", this.activeSortInverted);
+        rerenderSortedView();
+      };
+    }
+
     const dropdown = (root || document).querySelector(
       "#CRABS_sort_dropdown",
     ) as HTMLSelectElement;
@@ -1418,32 +1513,7 @@ export class Roster extends CRABS_Base {
           localStorage.setItem("CRABS_SortMode", selectedMode);
         }
 
-        const drawerRosterContainer = document.getElementById(
-          "CRABS_Drawer_Roster",
-        );
-        if (drawerRosterContainer) {
-          let updatedHtml = "";
-          try {
-            if (this.isShowingKeys) {
-              updatedHtml = this.buildKeys();
-            } else if (this.isShowingHistory) {
-              updatedHtml = this.buildHistory();
-            } else {
-              updatedHtml = this.buildroster("all", false);
-            }
-          } catch (renderErr) {
-            console.error(
-              "[CRABS] Error rendering sorted roster view:",
-              renderErr,
-            );
-            updatedHtml = `<div style="padding: 16px;">Failed to re-sort view.</div>`;
-          }
-
-          drawerRosterContainer.innerHTML = DOMPurify.sanitize(updatedHtml, {
-            USE_PROFILES: { html: true },
-          });
-          this.buildui(undefined, undefined, drawerRosterContainer);
-        }
+        rerenderSortedView();
       };
     }
   }

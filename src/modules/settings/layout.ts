@@ -54,7 +54,7 @@ export class LayoutEngine {
     x: 500,
     y: 200,
     w: 1280,
-    h: 680,
+    h: 760,
   };
 
   /** Scrollbar visual geometry definitions. */
@@ -62,11 +62,15 @@ export class LayoutEngine {
     x: 1760,
     y: 200,
     w: 20,
-    h: 680,
+    h: 760,
     minThumbH: 40,
   };
 
-  /** Minimum cumulative drag displacement (px) required before suppressing click actions. */
+  /** DOM element ID for the floating settings popup tooltip. */
+  private static readonly TOOLTIP_ID = "CRABS_settings_tooltip";
+
+  /** Hover delay (ms) before showing the floating popup tooltip. */
+  private static readonly TOOLTIP_DELAY_MS = 450;
   private readonly DRAG_SLOP_PX = 8;
 
   /** Currently selected setting category tab. */
@@ -83,6 +87,12 @@ export class LayoutEngine {
 
   /** Active pointer dragging state. */
   public isDragging: boolean = false;
+
+  /** Pending tooltip text waiting on hover delay. */
+  private tooltipPendingText: string = "";
+
+  /** Timestamp (ms) when the user began hovering the current tooltip target. */
+  private tooltipHoverStart: number = 0;
 
   /** Most recent vertical coordinate of active drag. */
   private lastTouchY: number = 0;
@@ -282,11 +292,15 @@ export class LayoutEngine {
           w: 500,
           h: item.widget.rowHeight,
         };
-        isSafelyOnScreen = isMenuOpen && currentY > 210 && currentY < 870;
+        isSafelyOnScreen = isMenuOpen && currentY > 210 && currentY < 940;
         currentY += item.widget.rowHeight;
       }
 
       item.widget.updateDOM(bounds, isSafelyOnScreen);
+    }
+
+    if (!isMenuOpen) {
+      this.hidePopupTooltip();
     }
   }
 
@@ -310,7 +324,7 @@ export class LayoutEngine {
 
     let totalHeight = 0;
     for (const item of visible) totalHeight += item.widget.rowHeight;
-    this.maxScroll = Math.max(0, totalHeight - 500);
+    this.maxScroll = Math.max(0, totalHeight - 640);
 
     globalWindow.DrawRect(40, 40, 420, 920, "#222222aa");
     globalWindow.DrawCharacter(globalWindow.Player, 50, 50, 0.9);
@@ -380,7 +394,7 @@ export class LayoutEngine {
 
     currentY = 280 - this.scrollOffset;
     for (const item of visible) {
-      if (currentY > 180 && currentY < 900) {
+      if (currentY > 180 && currentY < 980) {
         const bounds = {
           x: this.BASE_X + item.indent * this.INDENT_WIDTH,
           y: currentY,
@@ -420,8 +434,120 @@ export class LayoutEngine {
       );
     }
 
-    if (this.currentTooltip)
-      globalWindow.DrawText(this.currentTooltip, 1140, 920, "Black", "Gray");
+    if (this.currentTooltip && !isModalOpen) {
+      if (this.currentTooltip !== this.tooltipPendingText) {
+        this.tooltipPendingText = this.currentTooltip;
+        this.tooltipHoverStart = performance.now();
+        this.hidePopupTooltip();
+      } else if (
+        performance.now() - this.tooltipHoverStart >=
+        LayoutEngine.TOOLTIP_DELAY_MS
+      ) {
+        this.syncPopupTooltip(
+          this.currentTooltip,
+          globalWindow.MouseX,
+          globalWindow.MouseY,
+        );
+      }
+    } else {
+      this.tooltipPendingText = "";
+      this.hidePopupTooltip();
+    }
+  }
+
+  /**
+   * Fades out the floating DOM tooltip when no hint is active or the settings screen closes.
+   *
+   * @private
+   */
+  private hidePopupTooltip(): void {
+    const el = document.getElementById(LayoutEngine.TOOLTIP_ID);
+    if (el) {
+      el.style.opacity = "0";
+      el.style.visibility = "hidden";
+    }
+  }
+
+  /**
+   * Renders a wrapped, rounded DOM popup tooltip above all canvas and HTML form controls.
+   *
+   * @private
+   * @param text - Localized hint text to display.
+   * @param mouseX - Normalized canvas pointer X coordinate.
+   * @param mouseY - Normalized canvas pointer Y coordinate.
+   */
+  private syncPopupTooltip(
+    text: string,
+    mouseX: number,
+    mouseY: number,
+  ): void {
+    let el = document.getElementById(
+      LayoutEngine.TOOLTIP_ID,
+    ) as HTMLDivElement | null;
+    if (!el) {
+      el = document.createElement("div");
+      el.id = LayoutEngine.TOOLTIP_ID;
+      el.style.position = "fixed";
+      el.style.zIndex = "2147483647";
+      el.style.pointerEvents = "none";
+      el.style.background = "rgba(18, 22, 32, 0.96)";
+      el.style.color = "#F3F4F6";
+      el.style.border = "1.5px solid rgba(255, 255, 255, 0.28)";
+      el.style.borderRadius = "10px";
+      el.style.boxShadow = "0 10px 28px rgba(0, 0, 0, 0.6)";
+      el.style.fontFamily = "Arial, sans-serif";
+      el.style.lineHeight = "1.4";
+      el.style.whiteSpace = "normal";
+      el.style.wordWrap = "break-word";
+      el.style.boxSizing = "border-box";
+      el.style.opacity = "0";
+      el.style.visibility = "hidden";
+      el.style.transition = "opacity 0.18s ease, visibility 0.18s ease";
+      document.body.appendChild(el);
+    }
+
+    const canvas = document.getElementById(
+      "MainCanvas",
+    ) as HTMLCanvasElement | null;
+    const rect = canvas?.getBoundingClientRect();
+    const scaleX = rect ? rect.width / (canvas?.width || 2000) : 1;
+    const scaleY = rect ? rect.height / (canvas?.height || 1000) : 1;
+    const scale = Math.min(scaleX, scaleY);
+
+    const fontSize = Math.max(12, Math.round(21 * scale));
+    const maxW = Math.max(220, Math.round(560 * scaleX));
+    el.style.fontSize = `${fontSize}px`;
+    el.style.padding = `${Math.max(8, Math.round(12 * scale))}px ${Math.max(10, Math.round(16 * scale))}px`;
+    el.style.maxWidth = `${maxW}px`;
+    el.textContent = text;
+    el.style.visibility = "visible";
+
+    const screenX = (rect ? rect.left : 0) + mouseX * scaleX;
+    const screenY = (rect ? rect.top : 0) + mouseY * scaleY;
+    const offset = Math.max(14, Math.round(20 * scale));
+
+    const boxRect = el.getBoundingClientRect();
+    const minLeft = rect ? rect.left + 8 : 8;
+    const maxLeft = (rect ? rect.right : window.innerWidth) - boxRect.width - 8;
+    const minTop = rect ? rect.top + 8 : 8;
+    const maxTop =
+      (rect ? rect.bottom : window.innerHeight) - boxRect.height - 8;
+
+    let left = screenX + offset;
+    if (left > maxLeft) {
+      left = Math.max(minLeft, screenX - boxRect.width - offset);
+    }
+    left = Math.max(minLeft, Math.min(maxLeft, left));
+
+    let top = screenY + offset;
+    if (top > maxTop) {
+      top = Math.max(minTop, screenY - boxRect.height - offset);
+    }
+    top = Math.max(minTop, Math.min(maxTop, top));
+
+    el.style.left = `${Math.round(left)}px`;
+    el.style.top = `${Math.round(top)}px`;
+    el.style.opacity = "1";
   }
 
   /**

@@ -176,6 +176,24 @@
             "ru": "Закрыть обучение",
             "tw": "關閉教學",
             "uk": "Закрити навчання"
+        },
+        "see_whats_new": {
+            "en": "See What's New ({count})",
+            "cn": "查看新增内容 ({count})",
+            "de": "Neuigkeiten ansehen ({count})",
+            "fr": "Voir les nouveautés ({count})",
+            "ru": "Что нового ({count})",
+            "tw": "查看新增內容 ({count})",
+            "uk": "Що нового ({count})"
+        },
+        "whats_new_counter": {
+            "en": "What's New",
+            "cn": "新增内容",
+            "de": "Neuigkeiten",
+            "fr": "Nouveautés",
+            "ru": "Что нового",
+            "tw": "新增內容",
+            "uk": "Що нового"
         }
     },
     "skits": {
@@ -1293,9 +1311,85 @@
                 "cn": "舒服多啦！现在窗口够宽了，道具们重新登场！",
                 "de": "Viel besser! Jetzt ist das Fenster breit genug, also her mit den Requisiten!",
                 "fr": "C'est beaucoup mieux ! Maintenant que la fenêtre est assez large, revoici les accessoires !",
-                "ru": "Так намного лучше! Раз окно снова широкое, возвращаю картинки!",
+                "ru": "Так намного лучше! Раз окно снова широкое, возвратаю картинки!",
                 "tw": "舒服多啦！現在視窗夠寬了，道具們重新登場！",
                 "uk": "Так набагато краще! Раз вікно знову широке, повертаю картинки!"
+            }
+        },
+        "tiny_hide": {
+            "0": {
+                "en": "Whoa, it's way too tight in here for me! I'll step out of the frame so you can still read everything. Bring me back when there's more room!",
+                "cn": "哇，这里对我来说实在太挤啦！我先退到画面外，这样你还能看清文字。空间大一点了再叫我回来哦！",
+                "de": "Whoa, hier drin ist es mir echt zu eng! Ich trete mal kurz aus dem Bild, damit du alles lesen kannst. Hol mich zurück, wenn wieder mehr Platz ist!",
+                "fr": "Ouh là, c'est beaucoup trop serré ici pour moi ! Je sors du cadre pour que tu puisses tout lire. Rappelle-moi quand il y aura plus de place !",
+                "ru": "Ого, тут совсем тесно для меня! Я выйду из кадра, чтобы тебе было удобно читать. Возвращай меня, когда станет попросторнее!",
+                "tw": "哇，這裡對我來說實在太擠啦！我先退到畫面外，這樣你還能看清文字。空間大一點了再叫我回來哦！",
+                "uk": "Ого, тут для мене зовсім тісно! Я вийду з кадру, щоб тобі було зручно читати. Повертай мене, коли стане просторіше!"
+            },
+            "1": {
+                "en": "Okay, I officially can't fit in here! I'll duck out for a moment so the speech bubble has room to breathe.",
+                "cn": "好吧，我是真的挤不进来了！我先躲出去一会儿，让对话框透透气。",
+                "de": "Okay, ich passe hier offiziell nicht mehr rein! Ich ducke mich kurz raus, damit die Sprechblase Platz hat.",
+                "fr": "Bon, je ne rentre officiellement plus ici ! Je m'éclipse un instant pour laisser respirer la bulle.",
+                "ru": "Ладно, я тут официально не помещаюсь! Спрячусь ненадолго, чтобы облачку с текстом было где дышать.",
+                "tw": "好吧，我是真的擠不進來了！我先躲出去一會兒，讓對話框透透氣。",
+                "uk": "Гаразд, я тут офіційно не поміщаюся! Сховаюсь ненадовго, щоб текстовій бульбашці було де дихати."
+            },
+            "2": {
+                "en": "Oof, getting squished! I'll step aside until the window is bigger, just keep clicking Next or Back!",
+                "cn": "唔，要被挤扁了！在窗口变大之前我先避一避，你继续点前进或后退就好！",
+                "de": "Autsch, ich werde zerquetscht! Ich geh mal zur Seite, bis das Fenster größer ist. Klick einfach weiter!",
+                "fr": "Aïe, je me fais écraser ! Je m'écarte le temps que la fenêtre s'agrandisse, continue avec Suivant ou Précédent !",
+                "ru": "Ой, меня сейчас расплющит! Отойду в сторонку, пока окно не станет больше, а ты смело жми «Дальше» или «Назад»!",
+                "tw": "唔，要被擠扁了！在視窗變大之前我先避一避，你繼續點前進或後退就好！",
+                "uk": "Ой, мене зараз розплющить! Відійду вбік, доки вікно не стане більшим, а ти сміливо тисни «Далі» або «Назад»!"
+            },
+            "3": {
+                "en": "Too tiny for little ol' me! I'll wait offstage until you give me some breathing room.",
+                "cn": "这个空间对我来说太小啦！我在后台等你给我腾出点位置再出来。",
+                "de": "Viel zu winzig für mich! Ich warte hinter der Bühne, bis du mir wieder etwas Luft gibst.",
+                "fr": "Beaucoup trop minuscule pour moi ! J'attends en coulisses que tu me donnes un peu d'air.",
+                "ru": "Слишком тесно для меня! Подожду за кулисами, пока ты не дашь мне немного простора.",
+                "tw": "這個空間對我來說太小啦！我在後台等你給我騰出點位置再出來。",
+                "uk": "Занадто тісно для мене! Зачекаю за лаштунками, поки не даси мені трохи простору."
+            }
+        },
+        "tiny_restore": {
+            "0": {
+                "en": "Ta-da! Much better! Now that there's room for me again, let's pick right back up!",
+                "cn": "锵锵！舒服多啦！现在又有我的位置了，我们继续吧！",
+                "de": "Tada! Viel besser! Jetzt habe ich wieder Platz, machen wir direkt weiter!",
+                "fr": "Tada ! C'est bien mieux ! Maintenant que j'ai de nouveau de la place, on reprend !",
+                "ru": "Та-дам! Намного лучше! Теперь мне снова хватает места, продолжаем!",
+                "tw": "鏘鏘！舒服多啦！現在又有我的位置了，我們繼續吧！",
+                "uk": "Та-дам! Набагато краще! Тепер мені знову вистачає місця, продовжуємо!"
+            },
+            "1": {
+                "en": "Phew, room to stretch! Hey again! Ready to keep going?",
+                "cn": "呼，终于能伸展一下啦！嗨，我回来咯！准备好继续了吗？",
+                "de": "Puh, endlich Platz zum Strecken! Hallo wieder! Bereit weiterzumachen?",
+                "fr": "Ouf, enfin de la place pour s'étirer ! Re-coucou ! Prêt à continuer ?",
+                "ru": "Фух, есть где развернуться! Привет снова! Готов продолжать?",
+                "tw": "呼，終於能伸展一下啦！嗨，我回來咯！準備好繼續了嗎？",
+                "uk": "Фух, є де розвернутися! Знову привіт! Готові продовжувати?"
+            },
+            "2": {
+                "en": "I'm baaack! Thanks for making space for me!",
+                "cn": "我回来啦！谢谢你给我腾出空间！",
+                "de": "Ich bin wieder da! Danke fürs Platzmachen!",
+                "fr": "Me revoilà ! Merci de m'avoir fait de la place !",
+                "ru": "Я вернулааась! Спасибо, что освободил место!",
+                "tw": "我回來啦！謝謝你給我騰出空間！",
+                "uk": "Я повернулааась! Дякую, що звільнив місце!"
+            },
+            "3": {
+                "en": "Ooh, nice and roomy again! Now, where were we?",
+                "cn": "哦，又变得宽敞起来了！话说，我们刚才讲到哪儿了？",
+                "de": "Ooh, wieder schön geräumig! Also, wo waren wir stehengeblieben?",
+                "fr": "Oh, c'est de nouveau bien spacieux ! Bon, où en étions-nous ?",
+                "ru": "О, снова просторно! Так на чём мы остановились?",
+                "tw": "哦，又變得寬敞起來了！話說，我們剛才講到哪兒了？",
+                "uk": "О, знову просторо! То на чому ми зупинилися?"
             }
         },
         "sonic_chaos_seq": {
@@ -1623,6 +1717,151 @@
                 "tw": "拜託啦，現在敲我可沒用哦！快看她多可愛呀！",
                 "uk": "Мур-будь ласка, тепер мене вже не стукнеш! Поглянь, яка вона мила!"
             }
+        },
+        "whats_new_prompt": {
+            "0": {
+                "en": "Welcome back! There is new stuff in CRABS since the last time we talked! Click below if you want to see just the new stuff.",
+                "cn": "欢迎回来！自上次聊天后，CRABS 又新增了一些内容哦！想只看新内容的话，点下面就行啦。",
+                "de": "Willkommen zurück! Seit unserem letzten Gespräch gibt es neue Dinge in CRABS! Klicke unten, wenn du nur die Neuigkeiten sehen möchtest.",
+                "fr": "Bon retour ! Il y a du nouveau dans CRABS depuis la dernière fois ! Clique ci-dessous pour voir uniquement les nouveautés.",
+                "ru": "С возвращением! С нашей прошлой встречи в CRABS появилось кое-что новое! Нажми ниже, если хочешь посмотреть только новинки.",
+                "tw": "歡迎回來！自上次聊天後，CRABS 又新增了一些內容哦！想只看新內容的話，點下面就行啦。",
+                "uk": "З поверненням! Від нашої останньої розмови в CRABS з'явилося дещо нове! Натисни нижче, якщо хочеш побачити лише новинки."
+            },
+            "1": {
+                "en": "Ooh, good timing! CRABS picked up a few new tricks since your last visit. Want the quick tour of what's new?",
+                "cn": "哇，来得正好！自从你上次来过之后，CRABS 又多了几个新花样。想快速逛一遍新增内容吗？",
+                "de": "Ooh, gutes Timing! CRABS hat seit deinem letzten Besuch ein paar neue Tricks gelernt. Lust auf eine kurze Tour durch die Neuheiten?",
+                "fr": "Ooh, bon timing ! CRABS a gagné quelques nouveautés depuis ta dernière visite. Tu veux le tour rapide ?",
+                "ru": "О, отличный момент! С твоего прошлого визита у CRABS появилось несколько новых фишек. Хочешь быстрый обзор новинок?",
+                "tw": "哇，來得正好！自從你上次來過之後，CRABS 又多了幾個新花樣。想快速逛一遍新增內容嗎？",
+                "uk": "О, вчасний візит! Від твого останнього візиту у CRABS з'явилося кілька нових фішок. Хочеш швидкий огляд новинок?"
+            },
+            "2": {
+                "en": "Hey again! Looks like there are some brand-new slides you haven't seen yet. Click below for a quick catch-up, or hit Next for the usual tour!",
+                "cn": "嗨，又见面啦！看来有几页你还没看过的新内容呢。点下面可以快速补课，或者点下一步继续常规教程！",
+                "de": "Hallo wieder! Es gibt ein paar brandneue Folien, die du noch nicht gesehen hast. Klicke unten für einen kurzen Überblick oder auf Weiter für die normale Tour!",
+                "fr": "Re-coucou ! Il y a de nouvelles diapositives que tu n'as pas encore vues. Clique ci-dessous pour te mettre à jour, ou sur Suivant pour le tour habituel !",
+                "ru": "Снова привет! Похоже, появились новые слайды, которых ты ещё не видел. Жми ниже для быстрого обзора или «Далее» для обычного обучения!",
+                "tw": "嗨，又見面啦！看來有幾頁你還沒看過的新內容呢。點下面可以快速補課，或者點下一步繼續常規教學！",
+                "uk": "Знову привіт! Схоже, з'явилися нові слайди, яких ти ще не бачив. Тисни нижче для швидкого огляду або «Далі» для звичайного навчання!"
+            },
+            "3": {
+                "en": "Welcome back! We added some fresh updates since you were here last. Click below to jump straight to what's new!",
+                "cn": "欢迎回来！你上次离开后我们更新了不少新内容。点下面就能直接看新东西啦！",
+                "de": "Willkommen zurück! Seit deinem letzten Besuch gab es frische Updates. Klicke unten, um direkt zu den Neuigkeiten zu springen!",
+                "fr": "Bon retour ! Nous avons ajouté de nouvelles choses depuis ton dernier passage. Clique ci-dessous pour voir les nouveautés !",
+                "ru": "С возвращением! С прошлого раза вышли свежие обновления. Нажми ниже, чтобы сразу перейти к новинкам!",
+                "tw": "歡迎回來！你上次離開後我們更新了不少新內容。點下面就能直接看新東西啦！",
+                "uk": "З поверненням! Від минулого разу вийшли свіжі оновлення. Натисни нижче, щоб одразу перейти до новинок!"
+            }
+        },
+        "whats_new_intro": {
+            "0": {
+                "en": "Awesome, let's check out just the new stuff!",
+                "cn": "太棒了，那我们就专门看看新增的内容吧！",
+                "de": "Super, schauen wir uns nur die neuen Sachen an!",
+                "fr": "Super, allons voir uniquement les nouveautés !",
+                "ru": "Отлично, давай посмотрим только на новинки!",
+                "tw": "太棒了，那我們就專門看看新增的內容吧！",
+                "uk": "Чудово, погляньмо лише на новинки!"
+            },
+            "1": {
+                "en": "Right this way! Here is everything new since your last visit.",
+                "cn": "这边请！这就是你上次之后新增的所有内容啦。",
+                "de": "Hier entlang! Das ist alles, was seit deinem letzten Besuch neu dazugekommen ist.",
+                "fr": "Par ici ! Voici tout ce qui est nouveau depuis ta dernière visite.",
+                "ru": "Сюда! Вот всё новое с твоего последнего визита.",
+                "tw": "這邊請！這就是你上次之後新增的所有內容啦。",
+                "uk": "Сюди! Ось усе нове від твого останнього візиту."
+            },
+            "2": {
+                "en": "Alright, skipping straight to the highlights! Let's see what's new.",
+                "cn": "好嘞，直接进入亮点环节！来看看都有哪些新变化吧。",
+                "de": "Alles klar, ab direkt zu den Highlights! Schauen wir, was neu ist.",
+                "fr": "Très bien, passons directement aux nouveautés ! Voyons ce qui a changé.",
+                "ru": "Хорошо, сразу к главному! Посмотрим, что нового.",
+                "tw": "好嘞，直接進入亮點環節！來看看都有哪些新變化吧。",
+                "uk": "Гаразд, одразу до головного! Подивімося, що нового."
+            },
+            "3": {
+                "en": "Ooh, I've been excited to show these off! Here's what's new in CRABS.",
+                "cn": "哦，我早就想展示这些啦！来看看 CRABS 的新功能吧。",
+                "de": "Ooh, die wollte ich dir unbedingt zeigen! Das ist neu in CRABS.",
+                "fr": "Ooh, j'avais hâte de te montrer tout ça ! Voici les nouveautés de CRABS.",
+                "ru": "О, мне не терпелось это показать! Вот что нового в CRABS.",
+                "tw": "哦，我早就想展示這些啦！來看看 CRABS 的新功能吧。",
+                "uk": "О, мені вже кортіло це показати! Ось що нового в CRABS."
+            }
+        },
+        "whats_new_outro": {
+            "0": {
+                "en": "And that's everything new! Hit Finish to head back to chat, or pick any chapter on the left if you want a refresher.",
+                "cn": "以上就是全部新内容啦！点完成就能回到聊天室，或者点左边的章节随时复习哦。",
+                "de": "Und das war alles Neue! Klicke auf Fertig, um zurück zum Chat zu gehen, oder wähle links ein Kapitel aus.",
+                "fr": "Et voilà toutes les nouveautés ! Clique sur Terminer pour retourner discuter, ou choisis un chapitre à gauche.",
+                "ru": "Вот и все новинки! Жми «Готово», чтобы вернуться в чат, или выбери любую главу слева.",
+                "tw": "以上就是全部新內容啦！點完成就能回到聊天室，或點左邊的章節隨時複習哦。",
+                "uk": "Ось і всі новинки! Тисни «Готово», щоб повернутися в чат, або обери будь-який розділ ліворуч."
+            },
+            "1": {
+                "en": "All caught up! Feel free to browse the chapters on the left, or click Finish whenever you're ready.",
+                "cn": "全都补完啦！想看其他章节可以点左边，准备好了就点完成吧。",
+                "de": "Alles auf dem neuesten Stand! Stöbere gerne links in den Kapiteln oder klicke auf Fertig.",
+                "fr": "Tu es à jour ! Tu peux parcourir les chapitres à gauche ou cliquer sur Terminer quand tu veux.",
+                "ru": "Теперь ты в курсе всего нового! Можешь полистать главы слева или нажать «Готово».",
+                "tw": "全都補完啦！想看其他章節可以點左邊，準備好了就點完成吧。",
+                "uk": "Тепер ти в курсі всього нового! Можеш погортати розділи ліворуч або натиснути «Готово»."
+            },
+            "2": {
+                "en": "That wraps up the new stuff! Thanks for checking it out, see you in chat!",
+                "cn": "新内容就介绍到这里啦！谢谢捧场，聊天室见！",
+                "de": "Das war's mit den Neuheiten! Danke fürs Anschauen, bis gleich im Chat!",
+                "fr": "C'est tout pour les nouveautés ! Merci d'avoir regardé, à tout de suite dans le chat !",
+                "ru": "На этом с новинками всё! Спасибо, что заглянул, увидимся в чате!",
+                "tw": "新內容就介紹到這裡啦！謝謝捧場，聊天室見！",
+                "uk": "На цьому з новинками все! Дякуємо, що зазирнув, побачимося в чаті!"
+            },
+            "3": {
+                "en": "You're all set on the latest features! Hit Finish to return, or jump into any chapter on the sidebar.",
+                "cn": "最新功能你都掌握啦！点完成即可返回，也可以在侧边栏选择任意章节。",
+                "de": "Jetzt kennst du alle neuen Features! Klicke auf Fertig oder wähle ein Kapitel in der Seitenleiste.",
+                "fr": "Tu connais maintenant toutes les nouveautés ! Clique sur Terminer ou choisis un chapitre.",
+                "ru": "Теперь ты знаешь обо всех свежих функциях! Жми «Готово» или выбери любую главу.",
+                "tw": "最新功能你都掌握啦！點完成即可返回，也可以在側邊欄選擇任意章節。",
+                "uk": "Тепер ти знаєш про всі свіжі функції! Тисни «Готово» або обери будь-який розділ."
+            }
+        },
+        "whats_new_changelog": {
+            "0": {
+                "en": "Want the full list of tweaks and bug fixes? You can also check {{changelog:here}} for the change log, or open it anytime from the [[Help]] screen!",
+                "cn": "想看完整的调整和修复清单吗？你也可以点{{changelog:这里}}查看更新日志，或者随时在[[帮助]]页面里打开！",
+                "de": "Möchtest du die komplette Liste aller Änderungen und Fixes? Du kannst dir das Changelog auch {{changelog:hier}} ansehen oder es jederzeit über [[Hilfe]] öffnen!",
+                "fr": "Tu veux la liste complète des ajustements et correctifs ? Tu peux aussi consulter le journal des modifications {{changelog:ici}}, ou l'ouvrir depuis l'écran d'[[Aide]] !",
+                "ru": "Хочешь увидеть полный список изменений и исправлений? Загляни {{changelog:сюда}}, чтобы открыть список изменений, или найди его в разделе [[Справка]]!",
+                "tw": "想看完整的調整和修復清單嗎？你也可以點{{changelog:這裡}}查看更新日誌，或隨時在[[說明]]頁面中打開！",
+                "uk": "Хочеш побачити повний список змін і виправлень? Зазирни {{changelog:сюди}}, щоб відкрити журнал змін, або знайди його в розділі [[Довідка]]!"
+            },
+            "1": {
+                "en": "If you ever want to read the full release notes, you can also check {{changelog:here}} for the change log (it's linked in the [[Help]] menu too!).",
+                "cn": "如果想看完整的版本说明，也可以点{{changelog:这里}}查看更新日志，[[帮助]]菜单里同样有链接哦！",
+                "de": "Falls du die vollständigen Release Notes lesen willst, findest du das Changelog auch {{changelog:hier}} (und jederzeit im [[Hilfe]]-Menü!).",
+                "fr": "Si tu veux lire les notes de version complètes, tu peux aussi cliquer {{changelog:ici}} pour le journal des modifications (il est aussi dans le menu [[Aide]] !).",
+                "ru": "Если захочется прочитать подробные примечания к выпуску, список изменений доступен {{changelog:здесь}} (и ссылка есть в меню [[Справка]]!).",
+                "tw": "如果想看完整的版本說明，也可以點{{changelog:這裡}}查看更新日誌，[[說明]]選單裡同樣有連結喔！",
+                "uk": "Якщо захочеться прочитати повні примітки до випуску, журнал змін доступний {{changelog:тут}} (і посилання є в меню [[Довідка]]!)."
+            }
+        },
+        "help_checklist_secret": {
+            "0": {
+                "en": "Psst... just between us, if you click the [[CRABS logo]] in the [[Help]] screen, you will find a checklist that can help you hunt down hidden skits and other secrets!",
+                "cn": "嘘……悄悄告诉你，在[[帮助]]界面点击 [[CRABS 图标]]，就能找到一份清单，帮你搜寻隐藏小剧场和其他秘密哦！",
+                "de": "Psst... ganz unter uns: Wenn du im [[Hilfe]]-Bildschirm auf das [[CRABS-Logo]] klickst, findest du eine Checkliste, mit der du versteckte Skits und andere Geheimnisse aufspüren kannst!",
+                "fr": "Psst... rien qu'entre nous, si tu cliques sur le [[logo CRABS]] dans l'écran d'[[Aide]], tu trouveras une liste pour traquer les sketchs cachés et autres secrets !",
+                "ru": "Тсс... только между нами: если нажать на [[логотип CRABS]] на экране [[Справки]], откроется список, который поможет отыскать скрытые сценки и другие секреты!",
+                "tw": "噓……悄悄告訴你，在[[說明]]介面點擊 [[CRABS 圖示]]，就能找到一份清單，幫你搜尋隱藏小劇場和其他秘密喔！",
+                "uk": "Тсс... тільки між нами: якщо натиснути на [[логотип CRABS]] на екрані [[Довідки]], знайдеш список, який допоможе розшукати приховані сценки та інші секрети!"
+            }
         }
     },
     "steps": {
@@ -1809,6 +2048,35 @@
                 "uk": "Знову тут! Користуйся кнопками [[Назад]] і [[Далі]] внизу ліворуч (або стрілками), щоб гортати навчання."
             }
         },
+        "design_philosophy": {
+            "default": {
+                "en": "Before we get into the main features, I want to share the CRABS design philosophy:<ul><li><b>Never crash the game:</b> always fail gracefully.</li><li><b>Be a good neighbor:</b> avoid breaking other mods whenever possible.</li><li><b>Stay lightweight:</b> impact performance as little as possible, unless the impact is positive.</li><li><b>Quality of life only:</b> CRABS is not a cheat mod.</li><li><b>Respect consent:</b> honor player wishes and boundaries.</li><li><b>Be well documented:</b> clear help, tooltips, and guides.</li><li><b>Stay optional:</b> never negatively impact players who do not use CRABS.</li><li><b>Follow the rules:</b> follow Bondage Club mod rules to the letter!</li></ul>",
+                "cn": "在介绍主要功能之前，我想先和你分享 CRABS 的设计理念：<ul><li><b>绝不弄崩游戏：</b> 始终优雅地降级与容错。</li><li><b>做个好邻居：</b> 尽可能不破坏其他模组。</li><li><b>轻量化运行：</b> 尽量减少性能消耗，除非带来正向提升。</li><li><b>纯粹的体验增强：</b> CRABS 不是作弊模组。</li><li><b>尊重同意与意愿：</b> 尊重玩家的意愿与边界。</li><li><b>文档完善：</b> 提供清晰的帮助、提示与引导。</li><li><b>保持可选：</b> 绝不给未使用 CRABS 的玩家带来负面影响。</li><li><b>严格守规：</b> 严格遵守 Bondage Club 模组规范！</li></ul>",
+                "de": "Bevor wir zu den Hauptfunktionen kommen, möchte ich dir die Design-Philosophie von CRABS vorstellen:<ul><li><b>Das Spiel niemals zum Absturz bringen:</b> immer sauber abfangen.</li><li><b>Ein guter Nachbar sein:</b> andere Mods nach Möglichkeit nicht stören.</li><li><b>Leichtgewichtig bleiben:</b> Performance so wenig wie möglich belasten, außer positiv.</li><li><b>Nur Komfortfunktionen:</b> CRABS ist kein Cheat-Mod.</li><li><b>Zustimmung respektieren:</b> Wünsche und Grenzen der Spieler achten.</li><li><b>Gut dokumentiert:</b> klare Hilfe, Tooltips und Anleitungen.</li><li><b>Optional bleiben:</b> Spieler ohne CRABS niemals negativ beeinflussen.</li><li><b>Regeltreu:</b> Bondage Club Mod-Regeln genauestens befolgen!</li></ul>",
+                "fr": "Avant de voir les fonctionnalités principales, voici la philosophie de conception de CRABS :<ul><li><b>Ne jamais faire planter le jeu :</b> toujours échouer proprement.</li><li><b>Être un bon voisin :</b> éviter de casser les autres mods autant que possible.</li><li><b>Rester léger :</b> impacter les performances le moins possible, sauf positivement.</li><li><b>Confort uniquement :</b> CRABS n'est pas un mod de triche.</li><li><b>Respecter le consentement :</b> honorer les souhaits et limites des joueurs.</li><li><b>Bien documenté :</b> aide, infobulles et guides clairs.</li><li><b>Rester optionnel :</b> ne jamais nuire aux joueurs qui n'utilisent pas CRABS.</li><li><b>Suivre les règles :</b> respecter à la lettre les règles des mods Bondage Club !</li></ul>",
+                "ru": "Прежде чем перейти к функциям, расскажу о философии дизайна CRABS:<ul><li><b>Никогда не ронять игру:</b> любые сбои обрабатываются мягко.</li><li><b>Быть хорошим соседом:</b> по возможности не ломать другие моды.</li><li><b>Лёгкость работы:</b> минимальное влияние на производительность, если только оно не положительное.</li><li><b>Только удобство:</b> CRABS не является чит-модом.</li><li><b>Уважать согласие:</b> учитывать желания и границы игроков.</li><li><b>Хорошая документация:</b> понятная справка, подсказки и обучение.</li><li><b>Полная опциональность:</b> никакого вреда игрокам без CRABS.</li><li><b>Строго по правилам:</b> соблюдать правила модов Bondage Club до последней буквы!</li></ul>",
+                "tw": "在介紹主要功能之前，我想先和你分享 CRABS 的設計理念：<ul><li><b>絕不弄崩遊戲：</b> 始終優雅地降級與容錯。</li><li><b>做個好鄰居：</b> 盡可能不破壞其他模組。</li><li><b>輕量化運行：</b> 盡量減少效能消耗，除非帶來正向提升。</li><li><b>純粹的體驗增強：</b> CRABS 不是作弊模組。</li><li><b>尊重同意與意願：</b> 尊重玩家的意願與邊界。</li><li><b>文件完善：</b> 提供清晰的說明、提示與引導。</li><li><b>保持可選：</b> 絕不給未使用 CRABS 的玩家帶來負面影響。</li><li><b>嚴格守規：</b> 嚴格遵守 Bondage Club 模組規範！</li></ul>",
+                "uk": "Перш ніж перейти до функцій, поділюся філософією дизайну CRABS:<ul><li><b>Ніколи не крашити гру:</b> будь-які помилки обробляються м'яко.</li><li><b>Бути добрим сусідом:</b> по можливості не ламати інші моди.</li><li><b>Легкість роботи:</b> мінімальний вплив на швидкодію, хіба що позитивний.</li><li><b>Лише зручність:</b> CRABS не є чит-модом.</li><li><b>Поважати згоду:</b> поважати бажання та межі гравців.</li><li><b>Якісна документація:</b> зрозуміла довідка, підказки та гайд.</li><li><b>Опціональність:</b> жодного негативного впливу на гравців без CRABS.</li><li><b>Чітко за правилами:</b> дотримуватися правил модів Bondage Club до останньої літери!</li></ul>"
+            },
+            "back": {
+                "en": "Here is our core promise again: CRABS stays safe, respectful, lightweight, well documented, and strictly follows Bondage Club mod rules.",
+                "cn": "重温一下我们的核心原则：安全容错、尊重意愿、轻量化、文档完善，并严格遵守 Bondage Club 模组规范。",
+                "de": "Hier noch einmal unser Kernversprechen: CRABS bleibt sicher, respektvoll, leichtgewichtig, gut dokumentiert und hält sich strikt an die BC-Mod-Regeln.",
+                "fr": "Voici notre promesse : CRABS reste sûr, respectueux, léger, bien documenté et suit strictement les règles des mods Bondage Club.",
+                "ru": "Наше главное обещание: CRABS остаётся безопасным, уважительным, лёгким, документированным и строго соблюдает правила модов Bondage Club.",
+                "tw": "重溫一下我們的核心原則：安全容錯、尊重意願、輕量化、文件完善，並嚴格遵守 Bondage Club 模組規範。",
+                "uk": "Наша головна обіцянка: CRABS залишається безпечним, поважним, легким, документованим і суворо дотримується правил модів Bondage Club."
+            },
+            "resume": {
+                "en": "Right where we left off, reviewing the CRABS design philosophy before jumping into the rest of the features!",
+                "cn": "接着刚才的位置，我们在继续功能介绍前先回顾一下 CRABS 的设计理念！",
+                "de": "Genau dort, wo wir aufgehört haben: ein kurzer Blick auf die CRABS-Philosophie vor den Features!",
+                "fr": "Là où nous en étions : un rapide coup d'œil à la philosophie CRABS avant les fonctionnalités !",
+                "ru": "Продолжаем с того же места: знакомимся с философией CRABS перед обзором функций!",
+                "tw": "接著剛才的位置，我們在繼續功能介紹前先回顧一下 CRABS 的設計理念！",
+                "uk": "Продовжуємо з того ж місця: оглядаємо філософію CRABS перед функціями!"
+            }
+        },
         "banners": {
             "default": {
                 "en": "Whenever you join a room, this optional info banner pops up showing your item permission, the room name, and real-time player counts for room admins, room population, online friends, and total active players.",
@@ -1894,6 +2162,35 @@
                 "ru": "Вот и мы! Мы как раз собирались открыть панель через [[ярлык]], [[{{drawerBind}}]] или [[/crabs]].",
                 "tw": "到這兒啦！我們正準備用[[邊緣標籤]]、[[{{drawerBind}}]] 或 [[/crabs]] 打開名單抽屜。",
                 "uk": "Ось і ми! Ми якраз збиралися відкрити панель через [[ярлик]], [[{{drawerBind}}]] або [[/crabs]]."
+            }
+        },
+        "drawer_docking": {
+            "default": {
+                "en": "Want CRABS somewhere else? Right-click the [[CRABS tab]] or floating icon to [[Dock Right]], [[Dock Left]] over the characters, or [[Undock (Float)]] it anywhere on screen! When floating, it expands away from the nearest screen edges so it always stays in view. You can also toggle between [[Full Height]] / [[Compact Height]] and [[Full Width]] / [[Compact Width]] right from the same menu!",
+                "cn": "想把 CRABS 放在别的位置？右键点击 [[CRABS 标签页]] 或悬浮图标，即可选择[[停靠右侧]]、[[停靠左侧]]或[[取消停靠（悬浮）]]到屏幕任意位置！悬浮模式下抽屉会朝远离屏幕边缘的方向展开，始终保持完整可见。你也可以在同一个菜单中快速切换[[全高]] / [[紧凑高度]]和[[全宽]] / [[紧凑宽度]]！",
+                "de": "Möchtest du CRABS woanders haben? Rechtsklicke auf den [[CRABS-Tab]] oder das schwebende Icon für [[Rechts andocken]], [[Links andocken]] oder [[Abdocken (Schwebend)]]! Im schwebenden Modus öffnet sich das Fenster weg vom Bildschirmrand, damit es immer sichtbar bleibt. Im selben Menü kannst du außerdem zwischen [[Volle Höhe]] / [[Kompakte Höhe]] und [[Volle Breite]] / [[Kompakte Breite]] wechseln!",
+                "fr": "Tu veux placer CRABS ailleurs ? Fais un clic droit sur l'[[onglet CRABS]] ou l'icône flottante pour [[Ancrer à droite]], [[Ancrer à gauche]] ou [[Détacher (Flottant)]]. En mode flottant, il s'ouvre vers l'intérieur de l'écran pour rester visible. Depuis le même menu, tu peux aussi basculer entre [[Pleine hauteur]] / [[Hauteur compacte]] et [[Pleine largeur]] / [[Largeur compacte]] !",
+                "ru": "Хочешь переместить CRABS? Нажми правой кнопкой на [[ярлычок CRABS]] или плавающую иконку, чтобы выбрать [[Прикрепить справа]], [[Прикрепить слева]] или [[Открепить (Плавающее)]]. Плавающее окно раскрывается от края экрана, всегда оставаясь в поле зрения. В этом же меню можно быстро переключать [[Полная высота]] / [[Компактная высота]] и [[Полная ширина]] / [[Компактная ширина]]!",
+                "tw": "想把 CRABS 放在別的位置？右鍵點擊 [[CRABS 標籤頁]] 或懸浮圖示，即可選擇[[停靠右側]]、[[停靠左側]]或[[取消停靠（懸浮）]]到螢幕任意位置！懸浮模式下抽屜會朝遠離螢幕邊緣的方向展開，始終保持完整可見。你也可以在同一個選單中快速切換[[全高]] / [[緊湊高度]]和[[全寬]] / [[緊湊寬度]]！",
+                "uk": "Хочеш перемістити CRABS? Натисни правою кнопкою на [[ярличок CRABS]] або плаваючу іконку, щоб обрати [[Прикріпити праворуч]], [[Прикріпити ліворуч]] або [[Відкріпити (Плаваюче)]]. Плаваюче вікно розкривається від краю екрана, завжди залишаючись у полі зору. У цьому ж меню можна швидко перемикати [[Повна висота]] / [[Компактна висота]] та [[Повна ширина]] / [[Компактна ширина]]!"
+            },
+            "back": {
+                "en": "Right-click the [[CRABS tab]] or floating icon anytime to switch between [[Dock Right]], [[Dock Left]], and [[Undock (Float)]].",
+                "cn": "随时右键点击 [[CRABS 标签页]] 或悬浮图标，即可在[[停靠右侧]]、[[停靠左侧]]和[[取消停靠（悬浮）]]之间切换。",
+                "de": "Rechtsklicke jederzeit auf den [[CRABS-Tab]], um zwischen [[Rechts andocken]], [[Links andocken]] und [[Abdocken (Schwebend)]] zu wechseln.",
+                "fr": "Fais un clic droit sur l'[[onglet CRABS]] pour passer entre [[Ancrer à droite]], [[Ancrer à gauche]] et [[Détacher (Flottant)]].",
+                "ru": "Нажми правой кнопкой на [[ярлычок CRABS]], чтобы переключаться между [[Прикрепить справа]], [[Прикрепить слева]] и [[Открепить (Плавающее)]].",
+                "tw": "隨時右鍵點擊 [[CRABS 標籤頁]] 或懸浮圖示，即可在[[停靠右側]]、[[停靠左側]]和[[取消停靠（懸浮）]]之間切換。",
+                "uk": "Натисни правою кнопкою на [[ярличок CRABS]], щоб перемикатися між [[Прикріпити праворуч]], [[Прикріпити ліворуч]] і [[Відкріпити (Плаваюче)]]."
+            },
+            "resume": {
+                "en": "Welcome back! Right-click the [[CRABS tab]] to dock it left, dock it right, or undock it as a draggable floating icon.",
+                "cn": "欢迎回来！右键点击 [[CRABS 标签页]] 即可将其停靠在左侧、右侧，或取消停靠为可拖动的悬浮图标。",
+                "de": "Willkommen zurück! Rechtsklicke auf den [[CRABS-Tab]], um ihn links/rechts anzudocken oder schwebend zu verschieben.",
+                "fr": "Bon retour ! Fais un clic droit sur l'[[onglet CRABS]] pour l'ancrer à gauche, à droite ou le détacher en icône flottante.",
+                "ru": "С возвращением! Правый клик по [[ярлычку CRABS]] позволяет прикрепить его слева, справа или открепить как плавающую иконку.",
+                "tw": "歡迎回來！右鍵點擊 [[CRABS 標籤頁]] 即可將其停靠在左側、右側，或取消停靠為可拖動的懸浮圖示。",
+                "uk": "З поверненням! Правий клік по [[ярличку CRABS]] дозволяє прикріпити його ліворуч, праворуч або відкріпити як плаваючу іконку."
             }
         },
         "drawer_counters": {
@@ -2304,13 +2601,13 @@
         },
         "settings_drawer_1": {
             "default": {
-                "en": "On the [[Drawer]] tab, you can disable the sliding [[Drawer]] UI, toggle whether [[/crabs]] opens it, or hide the edge tab. [[Animated Tab Logo]] uses the animated crab when performance is healthy, and [[Compact Height]] caps the drawer at 77% height so your chat input box at the bottom stays clear.",
-                "cn": "在[[抽屉]]标签页，你可以关闭滑动[[抽屉]] UI、切换 [[/crabs]] 是否打开它，或隐藏边缘标签。[[动画标签 Logo]] 在性能良好时使用动态螃蟹，[[紧凑高度]]将[[抽屉]]限制在 77% 高度以免挡住底部的聊天输入框。",
-                "de": "Unter [[Schublade]] kannst du die UI deaktivieren, [[/crabs]] umschalten oder den Rand-Tab ausblenden. [[Animiertes Tab-Logo]] nutzt bei guter Leistung das GIF, und [[Kompakte Höhe]] begrenzt auf 77%, damit das Chatfeld frei bleibt.",
-                "fr": "Dans [[Tiroir]], désactive l'UI, règle [[/crabs]] ou masque l'onglet. [[Logo animé]] utilise l'icône animée si fluide, et [[Hauteur compacte]] limite à 77% pour laisser la saisie du chat libre.",
-                "ru": "Во вкладке [[Панель]] можно отключить сам интерфейс, реакцию на [[/crabs]] или боковой ярлык. [[Анимированный логотип]] включается при хорошей производительности, а [[Компактная высота]] ограничивает панель до 77%, не закрывая поле ввода чата.",
-                "tw": "在[[抽屜]]分頁，你可以關閉滑動[[抽屜]] UI、切換 [[/crabs]] 是否打開它，或隱藏邊緣標籤。[[動畫標籤 Logo]] 在效能良好時使用動態螃蟹，[[緊湊高度]]將[[抽屜]]限制在 77% 高度以免擋住底部的聊天輸入框。",
-                "uk": "У вкладці [[Панель]] можна вимкнути сам інтерфейс, реакцію на [[/crabs]] або бічний ярлик. [[Анімований логотип]] вмикається за доброї продуктивності, а [[Компактна висота]] обмежує панель до 77%, не закриваючи поле введення чату."
+                "en": "On the [[Drawer]] tab, you can disable the sliding [[Drawer]] UI, toggle whether [[/crabs]] opens it, or hide the edge tab. [[Animated Tab Logo]] uses the animated crab when performance is healthy, [[Compact Height]] caps the drawer at 77% height so your chat input box stays clear, and [[Compact Width]] limits it to a narrower 480px width.",
+                "cn": "在[[抽屉]]标签页，你可以关闭滑动[[抽屉]] UI、切换 [[/crabs]] 是否打开它，或隐藏边缘标签。[[动画标签 Logo]] 在性能良好时使用动态螃蟹，[[紧凑高度]]将[[抽屉]]限制在 77% 高度以免挡住底部聊天输入框，[[紧凑宽度]]则将宽度限制为更窄的 480px。",
+                "de": "Unter [[Schublade]] kannst du die UI deaktivieren, [[/crabs]] umschalten oder den Rand-Tab ausblenden. [[Animiertes Tab-Logo]] nutzt bei guter Leistung das GIF, [[Kompakte Höhe]] begrenzt auf 77%, damit das Chatfeld frei bleibt, und [[Kompakte Breite]] begrenzt die Breite auf 480px.",
+                "fr": "Dans [[Tiroir]], désactive l'UI, règle [[/crabs]] ou masque l'onglet. [[Logo animé]] utilise l'icône animée si fluide, [[Hauteur compacte]] limite à 77% pour laisser la saisie du chat libre, et [[Largeur compacte]] la réduit à 480px.",
+                "ru": "Во вкладке [[Панель]] можно отключить сам интерфейс, реакцию на [[/crabs]] или боковой ярлык. [[Анимированный логотип]] включается при хорошей производительности, [[Компактная высота]] ограничивает панель до 77%, не закрывая поле ввода чата, а [[Компактная ширина]] сужает её до 480px.",
+                "tw": "在[[抽屜]]分頁，你可以關閉滑動[[抽屜]] UI、切換 [[/crabs]] 是否打開它，或隱藏邊緣標籤。[[動畫標籤 Logo]] 在效能良好時使用動態螃蟹，[[緊湊高度]]將[[抽屜]]限制在 77% 高度以免擋住底部聊天輸入框，[[緊湊寬度]]則將寬度限制為更窄的 480px。",
+                "uk": "У вкладці [[Панель]] можна вимкнути сам інтерфейс, реакцію на [[/crabs]] або бічний ярлик. [[Анімований логотип]] вмикається за доброї продуктивності, [[Компактна висота]] обмежує панель до 77%, не закриваючи поле введення чату, а [[Компактна ширина]] звужує її до 480px."
             },
             "back": {
                 "en": "[[Drawer]] controls let you toggle the UI, edge tab, animated logo, and 77% [[Compact Height]] so the chat bar stays uncovered.",
@@ -2565,31 +2862,31 @@
         },
         "settings_chat_5": {
             "default": {
-                "en": "Below that are [[Whisper+]] and hover tools: [[Whisper+ Autoelevate to Beep]] and [[Auto Beep on Regular Whispers]] convert whispers into account beeps if a friend leaves mid-send. [[Always Use Whisper+]] upgrades /whisper, [[Chat Log Hover Links]] enables Focus Halo and compass on chat names, and [[Normalize Font on Hover]] decodes fancy text.",
-                "cn": "下方是 [[Whisper+]] 与悬停工具：[[Whisper+ 自动升格为 Beep]] 与[[普通密语自动 Beep]] 会在好友提前退房时将密语转为账号 Beep。[[始终使用 Whisper+]] 会升级 /whisper，[[聊天记录悬停链接]]启用名字悬停聚焦与指南针，[[悬停规范化字体]]则解码花哨文字。",
-                "de": "Darunter sind [[Whisper+]] und Hover-Tools: Auto-Beep wandelt Flüstern in Beeps um, wenn ein Freund vorher geht. [[Immer Whisper+]] wertet /whisper auf, [[Chat-Log-Hover-Links]] aktiviert Fokus/Kompass auf Namen, und [[Schrift normalisieren]] macht Zierschrift lesbar.",
-                "fr": "En dessous : les options [[Whisper+]] convertissent en Beep si un ami part avant l'envoi, [[Toujours Whisper+]] améliore /whisper, [[Liens au survol]] active halo/boussole sur les noms, et [[Normaliser la police]] décode les textes fantaisistes.",
-                "ru": "Ниже находятся [[Whisper+]] и инструменты наведения: авто-переход на Beep сработает, если друг уйдёт до отправки. [[Всегда Whisper+]] улучшает /whisper, [[Ссылки при наведении]] включают ореол и компас на именах, а [[Нормализовать шрифт]] делает вычурный текст читаемым.",
-                "tw": "下方是 [[Whisper+]] 與懸停工具：[[Whisper+ 自動升格為 Beep]] 與[[普通密語自動 Beep]] 會在好友提前退房時將密語轉為帳號 Beep。[[始終使用 Whisper+]] 會升級 /whisper，[[聊天記錄懸停連結]]啟用名字懸停聚焦與指南針，[[懸停規範化字體]]則解碼花俏文字。",
-                "uk": "Нижче розміщені [[Whisper+]] та інструменти наведення: авто-перехід на Beep спрацює, якщо друг вийде до надсилання. [[Завжди Whisper+]] покращує /whisper, [[Посилання при наведенні]] вмикають ореол і компас на іменах, а [[Нормалізувати шрифт]] робить химерний текст читабельним."
+                "en": "Below that are [[Whisper+]], beep, and hover tools: [[Beep Filter]] blocks fake or mod-originated beeps not from real friends. [[Whisper+ Autoelevate to Beep]] and [[Auto Beep on Regular Whispers]] convert whispers into account beeps if a friend leaves mid-send, [[Always Use Whisper+]] upgrades /whisper, [[Chat Log Hover Links]] enables Focus Halo and compass on chat names, and [[Normalize Font on Hover]] decodes fancy text.",
+                "cn": "下方是 [[Whisper+]]、提示音与悬停工具：[[提示音过滤]]可拦截非真实好友或模组发出的伪造提示音。[[Whisper+ 自动升格为 Beep]] 与[[普通密语自动 Beep]] 会在好友提前退房时将密语转为账号 Beep，[[始终使用 Whisper+]] 会升级 /whisper，[[聊天记录悬停链接]]启用名字悬停聚焦与指南针，[[悬停规范化字体]]则解码花哨文字。",
+                "de": "Darunter sind [[Whisper+]], Beep- und Hover-Tools: [[Beep-Filter]] blockiert unechte oder Mod-Beeps, die nicht von Freunden stammen. Auto-Beep wandelt Flüstern in Beeps um, wenn ein Freund vorher geht, [[Immer Whisper+]] wertet /whisper auf, [[Chat-Log-Hover-Links]] aktiviert Fokus/Kompass auf Namen, und [[Schrift normalisieren]] macht Zierschrift lesbar.",
+                "fr": "En dessous : [[Filtre de beeps]] bloque les faux beeps ou beeps de mods qui ne viennent pas d'amis. Les options [[Whisper+]] convertissent en Beep si un ami part avant l'envoi, [[Toujours Whisper+]] améliore /whisper, [[Liens au survol]] active halo/boussole sur les noms, et [[Normaliser la police]] décode les textes fantaisistes.",
+                "ru": "Ниже находятся [[Whisper+]], фильтры Beep и инструменты наведения: [[Фильтр Beep]] блокирует поддельные или модовые Beep не от реальных друзей. Авто-переход на Beep сработает, если друг уйдёт до отправки, [[Всегда Whisper+]] улучшает /whisper, [[Ссылки при наведении]] включают ореол и компас на именах, а [[Нормализовать шрифт]] делает вычурный текст читаемым.",
+                "tw": "下方是 [[Whisper+]]、提示音與懸停工具：[[提示音過濾]]可攔截非真實好友或模組發出的偽造提示音。[[Whisper+ 自動升格為 Beep]] 與[[普通密語自動 Beep]] 會在好友提前退房時將密語轉為帳號 Beep，[[始終使用 Whisper+]] 會升級 /whisper，[[聊天記錄懸停連結]]啟用名字懸停聚焦與指南針，[[懸停規範化字體]]則解碼花俏文字。",
+                "uk": "Нижче розміщені [[Whisper+]], фільтр Beep та інструменти наведення: [[Фільтр Beep]] блокує підроблені або модові Beep не від реальних друзів. Авто-перехід на Beep спрацює, якщо друг вийде до надсилання, [[Завжди Whisper+]] покращує /whisper, [[Посилання при наведенні]] вмикають ореол і компас на іменах, а [[Нормалізувати шрифт]] робить химерний текст читабельним."
             },
             "back": {
-                "en": "The lower [[Chat]] options auto-beep friends who step out, upgrade /whisper to [[Whisper+]], and toggle chat-log hover links and font decoding.",
-                "cn": "[[聊天]]页面下方可开启好友离房自动 Beep、升级 /whisper 为 [[Whisper+]]，以及[[聊天]]名字悬停与字体解码。",
-                "de": "Unten in [[Chat]] gibt es [[Auto-Beep]], [[Immer Whisper+]], [[Chat-Log-Hover-Links]] und Schriftdekodierung.",
-                "fr": "Le bas de [[Chat]] gère l'auto-Beep, [[Toujours Whisper+]], les liens au survol et le décodage de polices.",
-                "ru": "Нижние опции [[Чата]] включают авто-Beep, [[всегда Whisper+]], наведение на имена и декодирование шрифтов.",
-                "tw": "[[聊天]]頁面下方可開啟好友離房自動 Beep、升級 /whisper 為 [[Whisper+]]，以及[[聊天]]名字懸停與字體解碼。",
-                "uk": "Нижні опції [[Чату]] вмикають авто-Beep, [[завжди Whisper+]], наведення на імена та декодування шрифтів."
+                "en": "The lower [[Chat]] options include [[Beep Filter]] for blocking non-friend/mod beeps, [[Whisper+]] auto-beep fallbacks, /whisper upgrades, chat-log hover links, and font decoding.",
+                "cn": "[[聊天]]页面下方包含拦截非好友/模组提示音的[[提示音过滤]]、[[Whisper+]] 自动 Beep 后备、/whisper 升级、名字悬停与字体解码。",
+                "de": "Unten in [[Chat]] gibt es [[Beep-Filter]], [[Auto-Beep]], [[Immer Whisper+]], [[Chat-Log-Hover-Links]] und Schriftdekodierung.",
+                "fr": "Le bas de [[Chat]] gère [[Filtre de beeps]], l'auto-Beep, [[Toujours Whisper+]], les liens au survol et le décodage de polices.",
+                "ru": "Нижние опции [[Чата]] включают [[Фильтр Beep]], авто-Beep, [[всегда Whisper+]], наведение на имена и декодирование шрифтов.",
+                "tw": "[[聊天]]頁面下方包含攔截非好友/模組提示音的[[提示音過濾]]、[[Whisper+]] 自動 Beep 後備、/whisper 升級、名字懸停與字體解碼。",
+                "uk": "Нижні опції [[Чату]] містять [[Фільтр Beep]], авто-Beep, [[завжди Whisper+]], наведення на імена та декодування шрифтів."
             },
             "resume": {
-                "en": "Wrapping up [[Chat]]: [[Whisper+]] auto-beep fallbacks, [[Always Use Whisper+]], chat-log hover links, and font normalization.",
-                "cn": "收尾[[聊天]]页面：[[Whisper+]] 自动 Beep 后备、[[始终使用 Whisper+]]、[[聊天]]悬停链接和字体规范化。",
-                "de": "Abschluss von [[Chat]]: [[Whisper+]] Auto-Beep, [[Immer Whisper+]], Hover-Links und Schriftnormalisierung.",
-                "fr": "Fin de [[Chat]] : auto-Beep [[Whisper+]], [[Toujours Whisper+]], liens au survol et normalisation.",
-                "ru": "Завершаем [[Чат]]: авто-Beep, [[всегда Whisper+]], ссылки при наведении и нормализация шрифтов.",
-                "tw": "收尾[[聊天]]頁面：[[Whisper+]] 自動 Beep 後備、[[始終使用 Whisper+]]、[[聊天]]懸停連結和字體規範化。",
-                "uk": "Завершуємо [[Чат]]: авто-Beep, [[завжди Whisper+]], посилання при наведенні та нормалізація шрифтів."
+                "en": "Wrapping up [[Chat]]: [[Beep Filter]], [[Whisper+]] auto-beep fallbacks, [[Always Use Whisper+]], chat-log hover links, and font normalization.",
+                "cn": "收尾[[聊天]]页面：[[提示音过滤]]、[[Whisper+]] 自动 Beep 后备、[[始终使用 Whisper+]]、[[聊天]]悬停链接和字体规范化。",
+                "de": "Abschluss von [[Chat]]: [[Beep-Filter]], [[Whisper+]] Auto-Beep, [[Immer Whisper+]], Hover-Links und Schriftnormalisierung.",
+                "fr": "Fin de [[Chat]] : [[Filtre de beeps]], auto-Beep [[Whisper+]], [[Toujours Whisper+]], liens au survol et normalisation.",
+                "ru": "Завершаем [[Чат]]: [[Фильтр Beep]], авто-Beep, [[всегда Whisper+]], ссылки при наведении и нормализация шрифтов.",
+                "tw": "收尾[[聊天]]頁面：[[提示音過濾]]、[[Whisper+]] 自動 Beep 後備、[[始終使用 Whisper+]]、[[聊天]]懸停連結和字體規範化。",
+                "uk": "Завершуємо [[Чат]]: [[Фільтр Beep]], авто-Beep, [[завжди Whisper+]], посилання при наведенні та нормалізація шрифтів."
             }
         },
         "settings_config_1": {

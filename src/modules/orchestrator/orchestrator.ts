@@ -409,6 +409,69 @@ export class Orchestrator extends CRABS_Base {
   }
 
   /**
+   * Determines whether an incoming `ServerAccountBeep` payload originated from an actual
+   * friend on `Player.FriendList` rather than a mod, system void beep, or non-friend.
+   *
+   * @param {unknown} data - Payload passed to `ServerAccountBeep`.
+   * @returns {boolean} `true` if the beep should be delivered; `false` if it should be blocked.
+   */
+  public static shouldAllowAccountBeep(data: unknown): boolean {
+    if (!data || typeof data !== "object") return false;
+    const payload = data as {
+      MemberNumber?: unknown;
+      BeepType?: unknown;
+    };
+
+    const memberNumber = payload.MemberNumber;
+    if (
+      typeof memberNumber !== "number" ||
+      !Number.isInteger(memberNumber) ||
+      memberNumber <= 0
+    ) {
+      return false;
+    }
+
+    const beepType = payload.BeepType;
+    if (
+      beepType !== undefined &&
+      beepType !== null &&
+      beepType !== "" &&
+      beepType !== "Leash"
+    ) {
+      return false;
+    }
+
+    const playerObj =
+      (window as unknown as { Player?: { FriendList?: unknown } }).Player ??
+      (typeof Player !== "undefined" ? Player : undefined);
+    const friendList = playerObj?.FriendList;
+    return Array.isArray(friendList) && friendList.includes(memberNumber);
+  }
+
+  /**
+   * Removes any entries from `FriendListBeepLog` whose sender is not an allowed friend.
+   *
+   * @returns {void}
+   */
+  public static pruneDisallowedBeepLogs(): void {
+    const win = window as unknown as {
+      FriendListBeepLog?: Array<{ MemberNumber?: unknown }>;
+    };
+    const log = win.FriendListBeepLog;
+    if (!Array.isArray(log) || log.length === 0) return;
+    for (let i = log.length - 1; i >= 0; i--) {
+      if (
+        !Orchestrator.shouldAllowAccountBeep({
+          MemberNumber: log[i]?.MemberNumber,
+          BeepType: "",
+        })
+      ) {
+        log.splice(i, 1);
+      }
+    }
+  }
+
+  /**
    * Registers all core game engine hooks via ModSDK's safeHook API.
    *
    * @private
@@ -427,6 +490,84 @@ export class Orchestrator extends CRABS_Base {
     if (typeof globalWin.ChatRoomExit !== "function") {
       globalWin.ChatRoomExit = function () {};
     }
+
+    // --- SafeHook for ServerAccountBeep & ServerShowBeep (opt-in non-friend & mod beep filter) ---
+    if (typeof globalWin.ServerAccountBeep !== "function") {
+      globalWin.ServerAccountBeep = function () {};
+    }
+
+    this.safeHook("ServerAccountBeep", 10000, (args, next) => {
+      if (
+        Settings.instance?.data?.filterNonFriendBeeps &&
+        !Orchestrator.shouldAllowAccountBeep(args[0])
+      ) {
+        return;
+      }
+      return next(args);
+    });
+
+    if (typeof globalWin.ServerShowBeep !== "function") {
+      globalWin.ServerShowBeep = function () {};
+    }
+
+    this.safeHook("ServerShowBeep", 10000, (args, next) => {
+      if (Settings.instance?.data?.filterNonFriendBeeps) {
+        const options = args[2] as { memberNumber?: unknown } | undefined;
+        if (
+          options &&
+          typeof options === "object" &&
+          options.memberNumber !== undefined &&
+          !Orchestrator.shouldAllowAccountBeep({
+            MemberNumber: options.memberNumber,
+            BeepType: "",
+          })
+        ) {
+          if (typeof queueMicrotask === "function") {
+            queueMicrotask(() => Orchestrator.pruneDisallowedBeepLogs());
+          }
+          return;
+        }
+      }
+      return next(args);
+    });
+
+    if (typeof globalWin.ChatRoomAppendChat !== "function") {
+      globalWin.ChatRoomAppendChat = function () {};
+    }
+
+    this.safeHook("ChatRoomAppendChat", 10000, (args, next) => {
+      if (Settings.instance?.data?.filterNonFriendBeeps) {
+        const el = args[0] as HTMLElement | undefined;
+        if (el && el.classList?.contains("ChatMessageBeep")) {
+          const senderNum = Number(el.dataset?.sender);
+          const targetNum = Number(el.dataset?.target);
+          const playerNum = Number(
+            (window as unknown as { Player?: { MemberNumber?: unknown } })
+              .Player?.MemberNumber,
+          );
+          const isOwnOutgoingToFriend =
+            Number.isInteger(playerNum) &&
+            senderNum === playerNum &&
+            targetNum !== senderNum &&
+            Orchestrator.shouldAllowAccountBeep({
+              MemberNumber: targetNum,
+              BeepType: "",
+            });
+          const isAllowedIncoming = Orchestrator.shouldAllowAccountBeep({
+            MemberNumber: senderNum,
+            BeepType: "",
+          });
+
+          if (!isOwnOutgoingToFriend && !isAllowedIncoming) {
+            if (typeof queueMicrotask === "function") {
+              queueMicrotask(() => Orchestrator.pruneDisallowedBeepLogs());
+            }
+            return;
+          }
+        }
+      }
+      return next(args);
+    });
 
     this.safeHook("ChatRoomExit", 10, (args, next) => {
       // Clear room and view state on exit so the next room entry will trigger the banner
