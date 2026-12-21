@@ -1642,6 +1642,53 @@
                 "uk": "Мій герой!"
             }
         },
+        "blake_hug_seq": {
+            "0": {
+                "en": "SIN!",
+                "cn": "SIN！",
+                "de": "SIN!",
+                "fr": "SIN !",
+                "ru": "СИН!",
+                "tw": "SIN！",
+                "uk": "СІН!"
+            },
+            "1": {
+                "en": "Blake, what's the matter?",
+                "cn": "Blake，怎么了？",
+                "de": "Blake, was ist los?",
+                "fr": "Blake, qu'est-ce qu'il y a ?",
+                "ru": "Блейк, что случилось?",
+                "tw": "Blake，怎麼了？",
+                "uk": "Блейк, що сталося?"
+            },
+            "2": {
+                "en": "Thank you for giving me crabs!",
+                "cn": "谢谢你送我螃蟹！",
+                "de": "Danke, dass du mir Krabben geschenkt hast!",
+                "fr": "Merci de m'avoir donné des crabes !",
+                "ru": "Спасибо, что подарила мне крабов!",
+                "tw": "謝謝你送我螃蟹！",
+                "uk": "Дякую, що подарувала мені крабів!"
+            },
+            "3": {
+                "en": "Awwww~",
+                "cn": "哇啊啊~",
+                "de": "Awwww~",
+                "fr": "Awwww~",
+                "ru": "Милота~",
+                "tw": "哇啊啊~",
+                "uk": "Ауууу~"
+            },
+            "4": {
+                "en": "Bye bye!",
+                "cn": "拜拜！",
+                "de": "Tschüssi!",
+                "fr": "Bye bye !",
+                "ru": "Пока-пока!",
+                "tw": "掰掰！",
+                "uk": "Па-па!"
+            }
+        },
         "gang_dunce_taunt": {
             "0": {
                 "en": "No way, you can't stop me now!",
@@ -2195,13 +2242,13 @@
         },
         "drawer_counters": {
             "default": {
-                "en": "Along the drawer's top bar, you have quick buttons for [[Help]] {{icon:help}}, [[Settings]] {{icon:settings}}, [[Layout]] {{icon:menu_cards}}, [[History]] {{icon:history}}, and [[Music]] {{icon:music}} (note that the [[Music button]] only appears when music is actively playing in the room), followed by live counts for room admins, occupants, online friends, and total players online.",
-                "cn": "在抽屉顶部栏，有[[帮助]] {{icon:help}}、[[设置]] {{icon:settings}}、[[布局]] {{icon:menu_cards}}、[[历史]] {{icon:history}} 和[[音乐]] {{icon:music}} 快捷按钮（注意：只有房间正在播放[[音乐]]时才会显示[[音乐按钮]]），接着是房间管理员、房间人数、在线好友和全服在线总人数。",
-                "de": "In der oberen Leiste der Schublade gibt es Buttons für [[Hilfe]] {{icon:help}}, [[Einstellungen]] {{icon:settings}}, [[Layout]] {{icon:menu_cards}}, [[Verlauf]] {{icon:history}} und [[Musik]] {{icon:music}} (der [[Musik-Button]] erscheint nur, wenn im Raum [[Musik]] läuft), gefolgt von Live-Zahlen für Admins, Raumgäste, Freunde und alle Spieler online.",
-                "fr": "Dans la barre supérieure du tiroir se trouvent [[Aide]] {{icon:help}}, [[Paramètres]] {{icon:settings}}, [[Disposition]] {{icon:menu_cards}}, [[Historique]] {{icon:history}} et [[Musique]] {{icon:music}} (le [[bouton Musique]] n'apparaît que si de la musique joue), suivis des compteurs d'admins, occupants, amis et joueurs en ligne.",
-                "ru": "На верхней панели есть кнопки [[Справки]] {{icon:help}}, [[Настроек]] {{icon:settings}}, [[Вида]] {{icon:menu_cards}}, [[Истории]] {{icon:history}} и [[Музыки]] {{icon:music}} ([[кнопка Музыки]] появляется только когда в комнате играет музыка), а также счётчики админов, игроков в комнате, друзей и общего онлайна.",
-                "tw": "在抽屜頂部欄，有[[幫助]] {{icon:help}}、[[設定]] {{icon:settings}}、[[佈局]] {{icon:menu_cards}}、[[歷史]] {{icon:history}} 和[[音樂]] {{icon:music}} 快捷按鈕（注意：只有房間正在播放[[音樂]]時才會顯示[[音樂按鈕]]），接著是房間管理員、房間人數、線上好友和全服線上總人數。",
-                "uk": "На верхній панелі є кнопки [[Довідки]] {{icon:help}}, [[Налаштувань]] {{icon:settings}}, [[Вигляду]] {{icon:menu_cards}}, [[Історії]] {{icon:history}} та [[Музики]] {{icon:music}} ([[кнопка Музики]] з'являється лише коли в кімнаті грає музика), а також лічильники адмінів, гравців у кімнаті, друзів і загального онлайну."
+                "en": "Along the drawer's top bar, you have quick buttons for [[Help]] {{icon:help}}, [[Settings]] {{icon:settings}}, [[Layout]] {{icon:menu_cards}}, [[History]] {{icon:history}}, and [[Music]] {{icon:music}} (note that the [[Music button]] is only interactive when music is actively playing in the room), followed by live counts for room admins, occupants, online friends, and total players online.",
+                "cn": "在抽屉顶部栏，有[[帮助]] {{icon:help}}、[[设置]] {{icon:settings}}、[[布局]] {{icon:menu_cards}}、[[历史]] {{icon:history}} 和[[音乐]] {{icon:music}} 快捷按钮（注意：只有房间正在播放[[音乐]]时[[音乐按钮]]才可交互），接着是房间管理员、房间人数、在线好友和全服在线总人数。",
+                "de": "In der oberen Leiste der Schublade gibt es Buttons für [[Hilfe]] {{icon:help}}, [[Einstellungen]] {{icon:settings}}, [[Layout]] {{icon:menu_cards}}, [[Verlauf]] {{icon:history}} und [[Musik]] {{icon:music}} (der [[Musik-Button]] ist nur interaktiv, wenn im Raum [[Musik]] läuft), gefolgt von Live-Zahlen für Admins, Raumgäste, Freunde und alle Spieler online.",
+                "fr": "Dans la barre supérieure du tiroir se trouvent [[Aide]] {{icon:help}}, [[Paramètres]] {{icon:settings}}, [[Disposition]] {{icon:menu_cards}}, [[Historique]] {{icon:history}} et [[Musique]] {{icon:music}} (le [[bouton Musique]] n'est interactif que si de la musique joue), suivis des compteurs d'admins, occupants, amis et joueurs en ligne.",
+                "ru": "На верхней панели есть кнопки [[Справки]] {{icon:help}}, [[Настроек]] {{icon:settings}}, [[Вида]] {{icon:menu_cards}}, [[Истории]] {{icon:history}} и [[Музыки]] {{icon:music}} ([[кнопка Музыки]] активна только когда в комнате играет музыка), а также счётчики админов, игроков в комнате, друзей и общего онлайна.",
+                "tw": "在抽屜頂部欄，有[[幫助]] {{icon:help}}、[[設定]] {{icon:settings}}、[[佈局]] {{icon:menu_cards}}、[[歷史]] {{icon:history}} 和[[音樂]] {{icon:music}} 快捷按鈕（注意：只有房間正在播放[[音樂]]時[[音樂按鈕]]才可互動），接著是房間管理員、房間人數、線上好友和全服線上總人數。",
+                "uk": "На верхній панелі є кнопки [[Довідки]] {{icon:help}}, [[Налаштувань]] {{icon:settings}}, [[Вигляду]] {{icon:menu_cards}}, [[Історії]] {{icon:history}} та [[Музики]] {{icon:music}} ([[кнопка Музики]] активна лише коли в кімнаті грає музика), а також лічильники адмінів, гравців у кімнаті, друзів і загального онлайну."
             },
             "back": {
                 "en": "The drawer header gives you quick tool icons (including [[Music]] {{icon:music}} when music is playing) and live counts for admins, room occupants, friends, and total online users.",
