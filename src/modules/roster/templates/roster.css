@@ -599,6 +599,8 @@
 .CRABS_single_row_icons,
 .CRABS_card_details {
   overflow: visible !important;
+  position: relative;
+  z-index: 1;
 }
 
 /* Ensure Keys modal cards stay strictly contained */
@@ -904,4 +906,275 @@
     height: 22px !important;
     font-size: 9.6px !important;
   }
+}
+
+/* =========================================================
+   8. ALT TRACKER BUTTON & POPOVER
+   ========================================================= */
+.CRABS_alt-btn {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 6px;
+  margin-left: 4px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #cbd5e1;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition:
+    opacity 0.15s ease,
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+.CRABS_alt-btn.no-alts {
+  opacity: 0.35;
+}
+
+.CRABS_card:hover .CRABS_alt-btn.no-alts,
+.CRABS_alt-btn.no-alts:hover {
+  opacity: 0.95;
+}
+
+.CRABS_alt-btn:hover {
+  background: rgba(59, 130, 246, 0.24);
+  border-color: rgba(96, 165, 250, 0.55);
+  color: #ffffff;
+}
+
+.CRABS_alt-btn.has-alts {
+  opacity: 1;
+  background: rgba(59, 130, 246, 0.2);
+  border-color: rgba(96, 165, 250, 0.45);
+  color: #93c5fd;
+}
+
+.CRABS_alt-btn.alt-in-room {
+  background: rgba(245, 158, 11, 0.24);
+  border-color: rgba(251, 191, 36, 0.85);
+  color: #fde68a;
+  animation: CRABS_alt_pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes CRABS_alt_pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(251, 191, 36, 0);
+    transform: scale(1.06);
+  }
+}
+
+#CRABS_alt_popover {
+  position: fixed;
+  z-index: 100050;
+  width: 280px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow-y: auto;
+  background: rgba(18, 20, 28, 0.97);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+  padding: 10px;
+  color: #e2e8f0;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  box-sizing: border-box;
+}
+
+.CRABS_alt_pop_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.CRABS_alt_pop_title {
+  font-weight: 700;
+  font-size: 13px;
+  color: #f8fafc;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.CRABS_alt_pop_close {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 2px 5px;
+  border-radius: 4px;
+}
+
+.CRABS_alt_pop_close:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.CRABS_alt_pop_list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+.CRABS_alt_pop_row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 5px 7px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid transparent;
+}
+
+.CRABS_alt_pop_row.in-room {
+  background: rgba(245, 158, 11, 0.16);
+  border-color: rgba(251, 191, 36, 0.55);
+}
+
+.CRABS_alt_inroom_tag {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 5px;
+  border-radius: 999px;
+  background: rgba(251, 191, 36, 0.25);
+  color: #fde68a;
+  flex-shrink: 0;
+}
+
+.CRABS_alt_pop_row_name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.CRABS_alt_pop_unlink {
+  position: relative;
+  overflow: hidden;
+  background: transparent;
+  border: 1px solid transparent;
+  color: #f87171;
+  cursor: pointer;
+  font-size: 12px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  user-select: none;
+}
+
+.CRABS_alt_pop_unlink::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: rgba(239, 68, 68, 0.45);
+  transition: none;
+  pointer-events: none;
+}
+
+.CRABS_alt_pop_unlink.holding {
+  border-color: rgba(248, 113, 113, 0.7);
+  color: #ffffff;
+}
+
+.CRABS_alt_pop_unlink.holding::before {
+  width: 100%;
+  transition: width 0.8s linear;
+}
+
+.CRABS_alt_pop_unlink:hover {
+  background: rgba(248, 113, 113, 0.18);
+}
+
+.CRABS_alt_pop_section {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.CRABS_alt_pop_inline {
+  display: flex;
+  gap: 4px;
+}
+
+.CRABS_alt_pop_input,
+.CRABS_alt_pop_select {
+  flex: 1;
+  min-width: 0;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 6px;
+  color: #f1f5f9;
+  padding: 4px 6px;
+  font-size: 12px;
+}
+
+.CRABS_alt_pop_btn {
+  background: rgba(59, 130, 246, 0.28);
+  border: 1px solid rgba(96, 165, 250, 0.45);
+  color: #e0f2fe;
+  border-radius: 6px;
+  padding: 4px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.CRABS_alt_pop_btn:hover {
+  background: rgba(59, 130, 246, 0.45);
+}
+
+.CRABS_alt_room_picker,
+.CRABS_alt_suggestions {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  max-height: 130px;
+  overflow-y: auto;
+  margin-top: 2px;
+}
+
+.CRABS_alt_room_pick_item {
+  width: 100%;
+  text-align: left;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #e2e8f0;
+  border-radius: 5px;
+  padding: 4px 7px;
+  font-size: 11.5px;
+  cursor: pointer;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.CRABS_alt_room_pick_item:hover {
+  background: rgba(59, 130, 246, 0.28);
+  border-color: rgba(96, 165, 250, 0.5);
+  color: #ffffff;
 }

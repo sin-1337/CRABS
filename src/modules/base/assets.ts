@@ -379,6 +379,7 @@ export abstract class Assets {
       tut_settings_chat_2: { file: "tutorial/16-settings-chat-2.webp" },
       tut_settings_config: { file: "tutorial/17-settings-config.webp" },
       tut_drawer_docking: { file: "tutorial/18-drawer-docking.webp" },
+      tut_alt_tracker: { file: "tutorial/19-alt-tracker.webp" },
       char_angry: { file: "tutorial/characters/sin-angry.webp" },
       char_arms_crossed: { file: "tutorial/characters/sin-arms-crossed.webp" },
       char_blowkiss: { file: "tutorial/characters/sin-blowkiss.webp" },

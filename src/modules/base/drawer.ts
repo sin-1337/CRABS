@@ -1450,6 +1450,8 @@ export class Drawer extends CRABS_Base {
     this.isOpen = false;
     this.instance.classList.remove("drawer-open");
     this.instance.classList.add("drawer-closed");
+    this.closeDockContextMenu();
+    document.dispatchEvent(new CustomEvent("crabs:drawer-closed"));
 
     try {
       const currentView = Drawer.registeredViews.get(this.activePage);

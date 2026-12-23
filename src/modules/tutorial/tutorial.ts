@@ -594,6 +594,12 @@ export class Tutorial extends CRABS_Base {
    */
   public startTutorial(forceRestart: boolean = false): void {
     this.loadState();
+    const hasViewedBefore = Boolean(
+      this.state.completed ||
+      this.state.dismissed ||
+      (Array.isArray(this.state.knownStepIds) &&
+        this.state.knownStepIds.length > 0),
+    );
     if (this.simulatedWhatsNewIds === null) {
       this.syncNewSlides();
     }
@@ -694,6 +700,23 @@ export class Tutorial extends CRABS_Base {
       } else {
         this.startResumeSequence(NORMAL_RESUME_BEATS, this.state.stepIndex);
       }
+      return;
+    }
+
+    if (!forceRestart && hasViewedBefore && hasWhatsNew) {
+      this.saveState();
+      this.activeInsert = {
+        text: this.pickSkitPhrase("whats_new_prompt"),
+        poseKey: this.pickRandomPose([
+          "char_very_excited",
+          "char_curtsy",
+          "char_wink",
+        ]),
+        targetStepIndex: this.state.stepIndex,
+        kind: "whats_new_prompt",
+        showWhatsNewAction: true,
+      };
+      this.render();
       return;
     }
 
@@ -2179,6 +2202,7 @@ export class Tutorial extends CRABS_Base {
     this.blakeEndJoin = true;
     this.blakeBeatIndex = 0;
     this.blakeReturnStepIndex = targetStepIndex;
+    this.startNavCooldown();
     this.renderBlakeHugBeat(0);
   }
 
@@ -2290,6 +2314,10 @@ export class Tutorial extends CRABS_Base {
 
     if (this.activeInsert) {
       const wasBacktrack = this.activeInsert.kind === "backtrack";
+      const wasWhatsNewPrompt = this.activeInsert.kind === "whats_new_prompt";
+      if (wasWhatsNewPrompt && this.simulatedWhatsNewIds === null) {
+        this.state.pendingWhatsNewIds = [];
+      }
       const targetIdx = this.activeInsert.targetStepIndex;
       if (
         targetIdx !== null &&

@@ -12,6 +12,7 @@
  */
 
 import { CRABS_Base, setLanguageOverride, Drawer } from "../base";
+import { AltTracker } from "../roster/alts";
 import { Notification } from "../notifications/notifications";
 import { ModSDKModAPI } from "bondage-club-mod-sdk";
 import {
@@ -721,6 +722,64 @@ export class Settings extends CRABS_Base {
     }
   }
 
+  private exportAlts(): void {
+    try {
+      const blob = new Blob([AltTracker.exportJson()], {
+        type: "application/json",
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "crabs-alts-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      Notification.send({
+        message: "Exported CRABS alt database.",
+        title: "CRABS Alt Tracker",
+      });
+    } catch (e) {
+      console.error("[CRABS] Alt database export failed", e);
+      Notification.send({
+        message: this.t("settings.notifications.export_failed"),
+        title: "CRABS Error",
+      });
+    }
+  }
+
+  private importAlts(): void {
+    const fileInput = document.createElement("input");
+    fileInput.type = "file";
+    fileInput.accept = ".json,application/json";
+    fileInput.style.display = "none";
+    fileInput.addEventListener("change", () => {
+      const file = fileInput.files?.[0];
+      fileInput.remove();
+      if (!file) return;
+      file.text().then((txt) => {
+        try {
+          const res = AltTracker.importJson(txt, "merge");
+          const roster = (
+            window as unknown as { CRABS?: { Roster?: { isDirty?: boolean } } }
+          ).CRABS?.Roster;
+          if (roster) roster.isDirty = true;
+          Drawer.updateVisibility();
+          Notification.send({
+            message: `Merged ${res.members} alt accounts across ${res.groups} groups.`,
+            title: "CRABS Alt Tracker",
+          });
+        } catch (e) {
+          console.error("[CRABS] Alt database import failed", e);
+          Notification.send({
+            message: "Invalid CRABS alt backup file.",
+            title: "CRABS Error",
+          });
+        }
+      });
+    });
+    document.body.appendChild(fileInput);
+    fileInput.click();
+  }
+
   /**
    * Checks whether the player character is currently bound or restrained.
    *
@@ -885,6 +944,7 @@ export class Settings extends CRABS_Base {
       hintKey: string,
       onClick: () => void,
       indent = 0,
+      width = 200,
     ) => {
       this.registry.push({
         category: cat,
@@ -893,6 +953,8 @@ export class Settings extends CRABS_Base {
           () => this.t(labelKey),
           () => this.t(hintKey),
           onClick,
+          () => false,
+          width,
         ),
       });
     };
@@ -1377,6 +1439,22 @@ export class Settings extends CRABS_Base {
       "settings.config.import_label",
       "settings.config.import_hint",
       () => this.importConfig(),
+    );
+    createButton(
+      "Config",
+      "settings.config.export_alts_label",
+      "settings.config.export_alts_hint",
+      () => this.exportAlts(),
+      0,
+      320,
+    );
+    createButton(
+      "Config",
+      "settings.config.import_alts_label",
+      "settings.config.import_alts_hint",
+      () => this.importAlts(),
+      0,
+      320,
     );
   }
 
