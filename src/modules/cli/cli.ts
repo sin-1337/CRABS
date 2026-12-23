@@ -114,6 +114,10 @@ export class CLI extends CRABS_Base {
 
     // Command actions
     if (arg === "tutorial") {
+      if (splitArgs[1] === "whatsnew-simulation") {
+        this.tutorial.startWhatsNewSimulation();
+        return false;
+      }
       const forceRestart =
         splitArgs[1] === "reset" || splitArgs[1] === "restart";
       this.tutorial.startTutorial(forceRestart);
@@ -122,9 +126,7 @@ export class CLI extends CRABS_Base {
 
     // Legacy fallback: renders Help directly into chat when drawer mode is off
     if (arg === "help") {
-      this.help.buildui(this.help.showHelp(), "CRABS_Help");
-      const helpButton = document.getElementById("CRABS_Help_Icon");
-      if (helpButton) helpButton.style.display = "none";
+      this.help.openInChat();
       return false;
     }
 

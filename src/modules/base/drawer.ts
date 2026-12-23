@@ -197,12 +197,40 @@ export class Drawer extends CRABS_Base {
     Drawer._instance?.RaveTab();
   }
 
+  private static settingsBridge: {
+    getCompactDrawer: () => boolean;
+    setCompactDrawer: (compact: boolean) => void;
+    getThinDrawer: () => boolean;
+    setThinDrawer: (thin: boolean) => void;
+  } | null = null;
+
+  public static registerSettingsBridge(bridge: {
+    getCompactDrawer: () => boolean;
+    setCompactDrawer: (compact: boolean) => void;
+    getThinDrawer: () => boolean;
+    setThinDrawer: (thin: boolean) => void;
+  }): void {
+    Drawer.settingsBridge = bridge;
+  }
+
+  private static readonly DOCK_STORAGE_KEY = "CRABS_DrawerDockState";
+  private static readonly CTX_MENU_ID = "CRABS_drawer_ctx_menu";
+
+  private dockMode: "right" | "left" | "floating" = "right";
+  private floatWidth: "full" | "thin" = "full";
+  private compactHeight: boolean | null = null;
+  private floatX: number | null = null;
+  private floatY: number | null = null;
+  private suppressNextTabClick: boolean = false;
+  private boundCtxCloseHandler: ((e: MouseEvent) => void) | null = null;
+
   private lastRect = {
     top: -1,
     width: -1,
     height: -1,
     right: -1,
     compact: false,
+    dockMode: "right" as "right" | "left" | "floating",
   };
 
   private getLayoutIconKey(): string {
@@ -239,11 +267,18 @@ export class Drawer extends CRABS_Base {
   }
 
   private init(): void {
+    this.loadDockState();
     if (document.body) {
       this.setupElement();
     } else {
       document.addEventListener("DOMContentLoaded", () => this.setupElement());
     }
+
+    window.addEventListener("resize", () => {
+      if (this.dockMode === "floating") {
+        this.syncFloatingLayout();
+      }
+    });
 
     document.addEventListener(
       "keydown",
@@ -477,7 +512,7 @@ export class Drawer extends CRABS_Base {
         }),
         SortIcon: Assets.printimage({
           key: "sort",
-          tooltip_override: this.t("drawer.tooltips.layout"),
+          tooltip_override: false,
           css_class_override: "CRABS_Drawer_Sort_Icon",
         }),
         TitleBar: title,
@@ -509,13 +544,428 @@ export class Drawer extends CRABS_Base {
     }
   }
 
-  private syncToChat(): void {
+  private loadDockState(): void {
+    try {
+      const raw = localStorage.getItem(Drawer.DOCK_STORAGE_KEY);
+      if (!raw) return;
+      const parsed = JSON.parse(raw) as {
+        dockMode?: unknown;
+        floatWidth?: unknown;
+        compactHeight?: unknown;
+        floatX?: unknown;
+        floatY?: unknown;
+      };
+      if (
+        parsed.dockMode === "right" ||
+        parsed.dockMode === "left" ||
+        parsed.dockMode === "floating"
+      ) {
+        this.dockMode = parsed.dockMode;
+      }
+      if (parsed.floatWidth === "full" || parsed.floatWidth === "thin") {
+        this.floatWidth = parsed.floatWidth;
+      }
+      if (typeof parsed.compactHeight === "boolean") {
+        this.compactHeight = parsed.compactHeight;
+      }
+      if (typeof parsed.floatX === "number" && Number.isFinite(parsed.floatX)) {
+        this.floatX = parsed.floatX;
+      }
+      if (typeof parsed.floatY === "number" && Number.isFinite(parsed.floatY)) {
+        this.floatY = parsed.floatY;
+      }
+    } catch {
+      // Ignore corrupt dock state
+    }
+  }
+
+  private saveDockState(): void {
+    try {
+      localStorage.setItem(
+        Drawer.DOCK_STORAGE_KEY,
+        JSON.stringify({
+          dockMode: this.dockMode,
+          floatWidth: this.floatWidth,
+          compactHeight: this.compactHeight,
+          floatX: this.floatX,
+          floatY: this.floatY,
+        }),
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+  }
+
+  private setDockMode(mode: "right" | "left" | "floating"): void {
+    if (mode === "floating" && (this.floatX === null || this.floatY === null)) {
+      const tabRect = this.tabElement?.getBoundingClientRect();
+      this.floatX = tabRect ? tabRect.left : 24;
+      this.floatY = tabRect
+        ? tabRect.top
+        : Math.max(16, window.innerHeight - 84);
+    }
+    this.dockMode = mode;
+    this.lastRect.dockMode = mode;
+    this.saveDockState();
+    this.syncToChat(true);
+  }
+
+  private isThinWidth(): boolean {
+    if (Drawer.settingsBridge) {
+      return Drawer.settingsBridge.getThinDrawer();
+    }
+    const win = window as unknown as {
+      CRABS_Settings?: Record<string, unknown>;
+    };
+    if (typeof win.CRABS_Settings?.thinDrawer === "boolean") {
+      return win.CRABS_Settings.thinDrawer;
+    }
+    return this.floatWidth === "thin";
+  }
+
+  private setFloatWidth(width: "full" | "thin"): void {
+    this.floatWidth = width;
+    this.saveDockState();
+    const isThin = width === "thin";
+    const win = window as unknown as {
+      CRABS_Settings?: Record<string, unknown>;
+      CRABS?: { Roster?: { isDirty?: boolean } };
+    };
+    if (win.CRABS_Settings) {
+      win.CRABS_Settings.thinDrawer = isThin;
+    }
+    Drawer.settingsBridge?.setThinDrawer(isThin);
+    this.syncToChat(true);
+    if (this.activePage === "roster" && this.isOpen) {
+      if (win.CRABS?.Roster) {
+        win.CRABS.Roster.isDirty = true;
+      }
+      this.refresh();
+    }
+  }
+
+  private getCompactHeight(): boolean {
+    if (Drawer.settingsBridge) {
+      return Drawer.settingsBridge.getCompactDrawer();
+    }
+    const win = window as unknown as {
+      CRABS_Settings?: Record<string, unknown>;
+    };
+    if (typeof win.CRABS_Settings?.compactDrawer === "boolean") {
+      return win.CRABS_Settings.compactDrawer;
+    }
+    return this.compactHeight ?? true;
+  }
+
+  private setCompactHeight(compact: boolean): void {
+    this.compactHeight = compact;
+    this.saveDockState();
+    const win = window as unknown as {
+      CRABS_Settings?: Record<string, unknown>;
+    };
+    if (win.CRABS_Settings) {
+      win.CRABS_Settings.compactDrawer = compact;
+    }
+    Drawer.settingsBridge?.setCompactDrawer(compact);
+    this.syncToChat(true);
+  }
+
+  private closeDockContextMenu(): void {
+    document.getElementById(Drawer.CTX_MENU_ID)?.remove();
+    if (this.boundCtxCloseHandler) {
+      document.removeEventListener("mousedown", this.boundCtxCloseHandler, true);
+      this.boundCtxCloseHandler = null;
+    }
+  }
+
+  private showDockContextMenu(clientX: number, clientY: number): void {
+    this.closeDockContextMenu();
+
+    const menu = document.createElement("div");
+    menu.id = Drawer.CTX_MENU_ID;
+    menu.className = "CRABS_drawer_ctx_menu";
+
+    const addSectionItems = (
+      items: Array<{
+        label: string;
+        active: boolean;
+        onSelect: () => void;
+      }>,
+    ) => {
+      for (const item of items) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `CRABS_drawer_ctx_item${item.active ? " active" : ""}`;
+
+        const labelSpan = document.createElement("span");
+        labelSpan.textContent = item.label;
+        btn.appendChild(labelSpan);
+
+        if (item.active) {
+          const check = document.createElement("span");
+          check.textContent = "✓";
+          btn.appendChild(check);
+        }
+
+        btn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          this.closeDockContextMenu();
+          item.onSelect();
+        });
+        menu.appendChild(btn);
+      }
+    };
+
+    const addSeparator = () => {
+      const sep = document.createElement("div");
+      sep.className = "CRABS_drawer_ctx_sep";
+      menu.appendChild(sep);
+    };
+
+    // Section 1: Dock / Undock Mode
+    addSectionItems([
+      {
+        label: this.t("drawer.dock_menu.dock_right"),
+        active: this.dockMode === "right",
+        onSelect: () => this.setDockMode("right"),
+      },
+      {
+        label: this.t("drawer.dock_menu.dock_left"),
+        active: this.dockMode === "left",
+        onSelect: () => this.setDockMode("left"),
+      },
+      {
+        label: this.t("drawer.dock_menu.undock"),
+        active: this.dockMode === "floating",
+        onSelect: () => this.setDockMode("floating"),
+      },
+    ]);
+
+    // Section 2: Height Mode
+    addSeparator();
+    const isCompact = this.getCompactHeight();
+    addSectionItems([
+      {
+        label: this.t("drawer.dock_menu.full_height"),
+        active: !isCompact,
+        onSelect: () => this.setCompactHeight(false),
+      },
+      {
+        label: this.t("drawer.dock_menu.compact_height"),
+        active: isCompact,
+        onSelect: () => this.setCompactHeight(true),
+      },
+    ]);
+
+    // Section 3: Width Mode (all dock positions)
+    addSeparator();
+    const isThin = this.isThinWidth();
+    addSectionItems([
+      {
+        label: this.t("drawer.dock_menu.full_width"),
+        active: !isThin,
+        onSelect: () => this.setFloatWidth("full"),
+      },
+      {
+        label: this.t("drawer.dock_menu.thin_width"),
+        active: isThin,
+        onSelect: () => this.setFloatWidth("thin"),
+      },
+    ]);
+
+    document.body.appendChild(menu);
+
+    const rect = menu.getBoundingClientRect();
+    const left = Math.max(
+      8,
+      Math.min(window.innerWidth - rect.width - 8, clientX),
+    );
+    const top = Math.max(
+      8,
+      Math.min(window.innerHeight - rect.height - 8, clientY),
+    );
+    menu.style.left = `${Math.round(left)}px`;
+    menu.style.top = `${Math.round(top)}px`;
+
+    this.boundCtxCloseHandler = (ev: MouseEvent) => {
+      const target = ev.target as HTMLElement | null;
+      if (target && !target.closest(`#${Drawer.CTX_MENU_ID}`)) {
+        this.closeDockContextMenu();
+      }
+    };
+    document.addEventListener("mousedown", this.boundCtxCloseHandler, true);
+  }
+
+  private syncFloatingLayout(): void {
+    if (!this.instance || this.dockMode !== "floating") return;
+
+    const vw = window.innerWidth || 1280;
+    const vh = window.innerHeight || 720;
+    const iconSize = 52;
+    const margin = 8;
+
+    const rawX = this.floatX ?? 24;
+    const rawY = this.floatY ?? Math.max(16, vh - 84);
+    const iconX = Math.max(margin, Math.min(vw - iconSize - margin, rawX));
+    const iconY = Math.max(margin, Math.min(vh - iconSize - margin, rawY));
+    this.floatX = iconX;
+    this.floatY = iconY;
+
+    if (this.tabElement) {
+      this.tabElement.style.left = `${Math.round(iconX)}px`;
+      this.tabElement.style.top = `${Math.round(iconY)}px`;
+      this.tabElement.style.right = "auto";
+    }
+
+    const content = this.instance.querySelector(
+      ".drawer-content",
+    ) as HTMLElement | null;
+    if (!content) return;
+
+    const iconCenterX = iconX + iconSize / 2;
+    const iconCenterY = iconY + iconSize / 2;
+    const isLeftHalf = iconCenterX < vw / 2;
+
+    if (!this.chatLogElement) {
+      this.chatLogElement = document.getElementById("TextAreaChatLog");
+    }
+    const chatRect = this.chatLogElement?.getBoundingClientRect();
+    const fullW =
+      chatRect && chatRect.width >= 340
+        ? chatRect.width
+        : Math.min(640, vw - margin * 2);
+    const isThin = this.isThinWidth();
+    const baseW = isThin ? 480 : fullW;
+    const panelW = Math.min(baseW, Math.max(280, vw - margin * 2));
+    this.instance.classList.toggle("dock-thin", isThin);
+    const compact = this.getCompactHeight();
+    const targetH =
+      chatRect && chatRect.height >= 320
+        ? compact
+          ? Math.round(chatRect.height * 0.77)
+          : Math.round(chatRect.height)
+        : compact
+          ? Math.round(vh * 0.65)
+          : Math.round(vh * 0.78);
+
+    const gap = 8;
+    const spaceAbove = iconY - margin - gap;
+    const spaceBelow = vh - (iconY + iconSize) - margin - gap;
+    const expandDown = spaceBelow >= spaceAbove;
+    const availV = expandDown ? spaceBelow : spaceAbove;
+
+    let panelLeft: number;
+    let panelTop: number;
+    let panelH: number;
+    let originY: "top" | "bottom" = expandDown ? "top" : "bottom";
+    const originX: "left" | "right" = isLeftHalf ? "left" : "right";
+
+    if (availV >= 300) {
+      // Enough room above or below: anchor corner to icon and expand away from screen edge
+      panelH = Math.min(targetH, availV);
+      panelLeft = isLeftHalf ? iconX : iconX + iconSize - panelW;
+      panelLeft = Math.max(margin, Math.min(vw - panelW - margin, panelLeft));
+      panelTop = expandDown ? iconY + iconSize + gap : iconY - panelH - gap;
+    } else {
+      // Icon is near vertical center: place panel beside the icon horizontally so it never overlaps
+      const spaceRight = vw - (iconX + iconSize) - margin - gap;
+      const spaceLeft = iconX - margin - gap;
+      const placeRight = spaceRight >= spaceLeft;
+      const sideW = Math.min(panelW, Math.max(260, placeRight ? spaceRight : spaceLeft));
+      panelLeft = placeRight ? iconX + iconSize + gap : iconX - sideW - gap;
+      panelLeft = Math.max(margin, Math.min(vw - sideW - margin, panelLeft));
+      panelH = Math.min(targetH, Math.max(260, vh - margin * 2));
+      panelTop = Math.max(
+        margin,
+        Math.min(vh - panelH - margin, iconCenterY - panelH / 2),
+      );
+      originY = iconCenterY < vh / 2 ? "top" : "bottom";
+      content.style.setProperty("--crabs-float-w", `${Math.round(sideW)}px`);
+      content.style.setProperty("--crabs-float-h", `${Math.round(panelH)}px`);
+      content.style.transformOrigin = `${originY} ${placeRight ? "left" : "right"}`;
+      content.style.left = `${Math.round(panelLeft)}px`;
+      content.style.top = `${Math.round(panelTop)}px`;
+      return;
+    }
+
+    content.style.transformOrigin = `${originY} ${originX}`;
+    content.style.left = `${Math.round(panelLeft)}px`;
+    content.style.top = `${Math.round(panelTop)}px`;
+    content.style.setProperty("--crabs-float-w", `${Math.round(panelW)}px`);
+    content.style.setProperty("--crabs-float-h", `${Math.round(panelH)}px`);
+    this.syncTitleVisibility();
+  }
+
+  /**
+   * Hides `#drawer-title` when the header has too little horizontal space for a meaningful room name.
+   */
+  private syncTitleVisibility(): void {
+    if (!this.instance) return;
+    const header = this.instance.querySelector(
+      ".CRABS_wrapper_header",
+    ) as HTMLElement | null;
+    const left = this.instance.querySelector(
+      ".header-left-icons",
+    ) as HTMLElement | null;
+    const right = this.instance.querySelector(
+      ".header-right-icons",
+    ) as HTMLElement | null;
+    const title = this.instance.querySelector(
+      "#drawer-title",
+    ) as HTMLElement | null;
+    if (!header || !left || !right || !title) return;
+
+    const headerW = header.clientWidth;
+    if (headerW <= 0) return;
+
+    const availableW = headerW - left.offsetWidth - right.offsetWidth - 28;
+    title.style.display = availableW < 130 ? "none" : "";
+  }
+
+  private syncToChat(force: boolean = false): void {
+    if (!this.instance) return;
+
+    const isThin = this.isThinWidth();
+    this.instance.classList.toggle("dock-left", this.dockMode === "left");
+    this.instance.classList.toggle(
+      "dock-floating",
+      this.dockMode === "floating",
+    );
+    this.instance.classList.toggle("dock-thin", isThin);
+
+    if (this.dockMode === "floating") {
+      this.instance.style.top = "";
+      this.instance.style.left = "";
+      this.instance.style.right = "";
+      this.instance.style.width = "";
+      this.instance.style.height = "";
+      this.syncFloatingLayout();
+      return;
+    }
+
+    // Clear any floating inline styles when docked
+    if (this.tabElement) {
+      this.tabElement.style.left = "";
+      this.tabElement.style.top = "";
+      this.tabElement.style.right = "";
+    }
+    const content = this.instance.querySelector(
+      ".drawer-content",
+    ) as HTMLElement | null;
+    if (content) {
+      content.style.transformOrigin = "";
+      content.style.left = "";
+      content.style.top = "";
+      content.style.removeProperty("--crabs-float-w");
+      content.style.removeProperty("--crabs-float-h");
+    }
+
     if (!this.chatLogElement) {
       this.chatLogElement = document.getElementById("TextAreaChatLog");
     }
 
     const chatLog = this.chatLogElement;
-    if (!chatLog || !this.instance) return;
+    if (!chatLog) return;
 
     const rect = chatLog.getBoundingClientRect();
     if (rect.width === 0 || rect.height === 0) {
@@ -523,30 +973,42 @@ export class Drawer extends CRABS_Base {
     }
 
     const rightOffset = document.documentElement.clientWidth - rect.right;
-    const compact = this.getSetting<boolean>("compactDrawer", false);
+    const compact = this.getCompactHeight();
+    const targetWidth = isThin ? Math.min(480, rect.width) : rect.width;
 
     if (
+      force ||
       this.lastRect.top !== rect.top ||
-      this.lastRect.width !== rect.width ||
+      this.lastRect.width !== targetWidth ||
       this.lastRect.height !== rect.height ||
       this.lastRect.right !== rightOffset ||
-      this.lastRect.compact !== compact
+      this.lastRect.compact !== compact ||
+      this.lastRect.dockMode !== this.dockMode
     ) {
       this.instance.style.top = `${rect.top}px`;
-      this.instance.style.width = `${rect.width}px`;
+      this.instance.style.width = `${targetWidth}px`;
       this.instance.style.height = compact
         ? `${rect.height * 0.77}px`
         : `${rect.height}px`;
-      this.instance.style.right = `${rightOffset}px`;
+      if (this.dockMode === "left") {
+        this.instance.style.left = "0px";
+        this.instance.style.right = "auto";
+      } else {
+        this.instance.style.left = "auto";
+        this.instance.style.right = `${rightOffset}px`;
+      }
 
       this.lastRect = {
         top: rect.top,
-        width: rect.width,
+        width: targetWidth,
         height: rect.height,
         right: rightOffset,
         compact,
+        dockMode: this.dockMode,
       };
     }
+
+    this.syncTitleVisibility();
   }
 
   /**
@@ -562,6 +1024,7 @@ export class Drawer extends CRABS_Base {
 
     const enableDrawer = this.getSetting<boolean>("enableDrawer", true);
     if (!enableDrawer) {
+      this.closeDockContextMenu();
       this.instance.style.display = "none";
       this.close();
       return;
@@ -579,6 +1042,7 @@ export class Drawer extends CRABS_Base {
       typeof globalWindow.CurrentCharacter !== "undefined";
 
     if (!isStrictChatRoom || isFocused) {
+      this.closeDockContextMenu();
       this.instance.style.display = "none";
       this.close();
 
@@ -655,6 +1119,7 @@ export class Drawer extends CRABS_Base {
     if (sortIconContainer)
       sortIconContainer.innerHTML = Assets.printimage({
         key: "sort",
+        tooltip_override: false,
         css_class_override: "CRABS_Drawer_Sort_Icon",
       });
     if (historyIconContainer && this.activePage !== "history") {
@@ -802,15 +1267,92 @@ export class Drawer extends CRABS_Base {
     await super.openSettings();
   }
 
+  private bindFloatingDrag(
+    handleEl: HTMLElement,
+    ignoreInteractiveChildren: boolean = false,
+  ): void {
+    handleEl.addEventListener("pointerdown", (e: PointerEvent) => {
+      if (this.dockMode !== "floating") return;
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+
+      if (ignoreInteractiveChildren) {
+        const target = e.target as HTMLElement | null;
+        if (
+          target?.closest(
+            "button, select, input, a, .CRABS_Drawer_Help_Icon, .CRABS_Drawer_Settings_Icon, .CRABS_Drawer_Layout_Icon, .CRABS_Drawer_History_Icon, .CRABS_Drawer_Music_Icon, .CRABS_Drawer_Close_Icon",
+          )
+        ) {
+          return;
+        }
+      }
+
+      const startX = e.clientX;
+      const startY = e.clientY;
+      const origX = this.floatX ?? 24;
+      const origY = this.floatY ?? Math.max(16, window.innerHeight - 84);
+      let moved = false;
+
+      const onMove = (ev: PointerEvent) => {
+        const dx = ev.clientX - startX;
+        const dy = ev.clientY - startY;
+        if (!moved && Math.hypot(dx, dy) > 6) {
+          moved = true;
+          this.closeDockContextMenu();
+        }
+        if (moved) {
+          this.floatX = origX + dx;
+          this.floatY = origY + dy;
+          this.syncFloatingLayout();
+        }
+      };
+
+      const onEnd = () => {
+        window.removeEventListener("pointermove", onMove);
+        window.removeEventListener("pointerup", onEnd);
+        window.removeEventListener("pointercancel", onEnd);
+        if (moved) {
+          this.suppressNextTabClick = true;
+          window.setTimeout(() => {
+            this.suppressNextTabClick = false;
+          }, 0);
+          this.saveDockState();
+        }
+      };
+
+      window.addEventListener("pointermove", onMove);
+      window.addEventListener("pointerup", onEnd);
+      window.addEventListener("pointercancel", onEnd);
+    });
+  }
+
   private bindEvents(): void {
     if (!this.instance) return;
 
     const tab = this.instance.querySelector("#drawer-tab") as HTMLElement;
     if (tab) {
       tab.addEventListener("click", () => {
+        if (this.suppressNextTabClick) {
+          this.suppressNextTabClick = false;
+          return;
+        }
         if (!this.isOpen) this.refresh();
         this.toggle();
       });
+
+      tab.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        this.showDockContextMenu(event.clientX, event.clientY);
+      });
+
+      this.bindFloatingDrag(tab);
+    }
+
+    const header = this.instance.querySelector(
+      ".CRABS_wrapper_header",
+    ) as HTMLElement | null;
+    if (header) {
+      this.bindFloatingDrag(header, true);
     }
 
     this.instance.addEventListener("click", (event) => {
@@ -908,6 +1450,8 @@ export class Drawer extends CRABS_Base {
     this.isOpen = false;
     this.instance.classList.remove("drawer-open");
     this.instance.classList.add("drawer-closed");
+    this.closeDockContextMenu();
+    document.dispatchEvent(new CustomEvent("crabs:drawer-closed"));
 
     try {
       const currentView = Drawer.registeredViews.get(this.activePage);

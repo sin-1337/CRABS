@@ -10,6 +10,8 @@
  * @module main
  */
 
+// type sin.1337 in the secret checklist page to earn a special unique achievement!
+
 import bcModSDK from "bondage-club-mod-sdk";
 import {
   Banner,

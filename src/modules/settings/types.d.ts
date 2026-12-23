@@ -66,6 +66,7 @@ interface CRABS_Settings {
   immersiveGag: boolean;
   respectBcxRules: boolean;
   compactDrawer: boolean;
+  thinDrawer: boolean;
   closeDrawerOnWhisper: boolean;
   closeDrawerOnChat: boolean;
   enableDrawer: boolean;
@@ -81,6 +82,7 @@ interface CRABS_Settings {
   browserNotifications: boolean;
   enableFocusHalo: boolean;
   autoBeepOnLeave: boolean;
+  filterNonFriendBeeps: boolean;
   privacyModeFull: boolean;
   autoScrollRoster: boolean;
   chatLogHover: boolean;

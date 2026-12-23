@@ -42,6 +42,71 @@
                 "uk": "Ключі недоступні поза режимом карти."
             }
         },
+        "dock_menu": {
+            "dock_right": {
+                "en": "Dock Right",
+                "cn": "停靠右侧",
+                "de": "Rechts andocken",
+                "fr": "Ancrer à droite",
+                "ru": "Прикрепить справа",
+                "tw": "停靠右側",
+                "uk": "Прикріпити праворуч"
+            },
+            "dock_left": {
+                "en": "Dock Left",
+                "cn": "停靠左侧",
+                "de": "Links andocken",
+                "fr": "Ancrer à gauche",
+                "ru": "Прикрепить слева",
+                "tw": "停靠左側",
+                "uk": "Прикріпити ліворуч"
+            },
+            "undock": {
+                "en": "Undock (Float)",
+                "cn": "取消停靠（悬浮）",
+                "de": "Abdocken (Schwebend)",
+                "fr": "Détacher (Flottant)",
+                "ru": "Открепить (Плавающее)",
+                "tw": "取消停靠（懸浮）",
+                "uk": "Відкріпити (Плаваюче)"
+            },
+            "full_height": {
+                "en": "Full Height",
+                "cn": "完整高度",
+                "de": "Volle Höhe",
+                "fr": "Pleine hauteur",
+                "ru": "Полная высота",
+                "tw": "完整高度",
+                "uk": "Повна висота"
+            },
+            "compact_height": {
+                "en": "Compact Height",
+                "cn": "紧凑高度",
+                "de": "Kompakte Höhe",
+                "fr": "Hauteur compacte",
+                "ru": "Компактная высота",
+                "tw": "緊湊高度",
+                "uk": "Компактна висота"
+            },
+            "full_width": {
+                "en": "Full Width",
+                "cn": "完整宽度",
+                "de": "Volle Breite",
+                "fr": "Pleine largeur",
+                "ru": "Полная ширина",
+                "tw": "完整寬度",
+                "uk": "Повна ширина"
+            },
+            "thin_width": {
+                "en": "Compact Width",
+                "cn": "紧凑宽度",
+                "de": "Kompakte Breite",
+                "fr": "Largeur compacte",
+                "ru": "Компактная ширина",
+                "tw": "緊湊寬度",
+                "uk": "Компактна ширина"
+            }
+        },
         "header": {
             "title_default": {
                 "en": "Roster",
@@ -1169,6 +1234,46 @@
                 "ru": "Вот вы и умница, заглянули в мой исходный код! Носите эти штаны с гордостью!",
                 "tw": "你真是個小機靈鬼，竟然去翻了我的原始碼！自豪地穿上這條褲子吧！",
                 "uk": "От ви й розумничка, зазирнули в мій вихідний код! Носіть ці штани з гордістю!"
+            }
+        },
+        "speed_demon": {
+            "title": {
+                "en": "Speed demon",
+                "cn": "极速恶魔",
+                "de": "Tempoteufel",
+                "fr": "Démon de la vitesse",
+                "ru": "Демон скорости",
+                "tw": "極速惡魔",
+                "uk": "Демон швидкості"
+            },
+            "desc": {
+                "en": "Gotta go fast!",
+                "cn": "必须快点跑！",
+                "de": "Muss schnell gehen!",
+                "fr": "Faut aller vite !",
+                "ru": "Надо бежать быстрее!",
+                "tw": "必須快點跑！",
+                "uk": "Треба бігти швидше!"
+            }
+        },
+        "my_hero": {
+            "title": {
+                "en": "My hero!",
+                "cn": "我的英雄！",
+                "de": "Mein Held!",
+                "fr": "Mon héros !",
+                "ru": "Мой герой!",
+                "tw": "我的英雄！",
+                "uk": "Мій герой!"
+            },
+            "desc": {
+                "en": "You bonked a troublemaker and rescued Sin!",
+                "cn": "你敲晕了捣蛋鬼并救下了 Sin！",
+                "de": "Du hast einem Unruhestifter eins verpasst und Sin gerettet!",
+                "fr": "Vous avez assommé un fauteur de troubles et sauvé Sin !",
+                "ru": "Вы треснули хулиганку по голове и спасли Sin!",
+                "tw": "你敲暈了搗蛋鬼並救下了 Sin！",
+                "uk": "Ти стукнув бешкетницю по голові та врятував Sin!"
             }
         }
     }

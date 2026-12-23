@@ -5,8 +5,16 @@
   <div id="CRABS_tut_props_container" class="CRABS_tut_props_layer">
     {{propsContainer}}
   </div>
+  <!-- Mobile/Narrow Viewport Burger Toggle -->
+  <button id="CRABS_tut_btn_menu" class="CRABS_tut_menu_btn" type="button" title="{{sidebarTitle}}" aria-label="{{sidebarTitle}}" aria-expanded="false">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#f0f3f8" stroke-width="2.2" stroke-linecap="round">
+      <line x1="4" y1="6" x2="20" y2="6" />
+      <line x1="4" y1="12" x2="20" y2="12" />
+      <line x1="4" y1="18" x2="20" y2="18" />
+    </svg>
+  </button>
   <!-- Left Sidebar: Chapter Select -->
-  <aside class="CRABS_tut_sidebar">
+  <aside id="CRABS_tut_sidebar" class="CRABS_tut_sidebar">
     <div class="CRABS_tut_sidebar_header">
       <span>{{sidebarTitle}}</span>
     </div>
@@ -15,20 +23,27 @@
     </nav>
   </aside>
   <!-- Top-Right Close Button -->
-  <button id="CRABS_tut_btn_close" class="CRABS_tut_close_btn" title="{{closeTooltip}}">
+  <button id="CRABS_tut_btn_close" class="CRABS_tut_close_btn" type="button" aria-label="{{closeTooltip}}">
     {{closeIcon}}
   </button>
   <!-- Dynamic Character Sprite -->
-  <div id="CRABS_tut_character" class="CRABS_tut_character {{charExtraClass}}" style="top: {{charTop}}%; left: {{charLeft}}%;">
+  <div id="CRABS_tut_character" class="CRABS_tut_character {{charExtraClass}}" style="display: {{charDisplay}}; top: {{charTop}}%; left: {{charLeft}}%;">
     {{characterImage}}
   </div>
-  <!-- Secondary Character Sprite (e.g., Gang) -->
+  <!-- Secondary Character Sprite (e.g., Gang / Sonic) -->
   <div id="CRABS_tut_character_2" class="CRABS_tut_character CRABS_tut_character_secondary {{char2ExtraClass}}" style="display: {{char2Display}}; top: {{char2Top}}%; left: {{char2Left}}%;">
     {{character2Image}}
+  </div>
+  <!-- Third Character Sprite (e.g., Tendy chase) -->
+  <div id="CRABS_tut_character_3" class="CRABS_tut_character CRABS_tut_character_secondary {{char3ExtraClass}}" style="display: {{char3Display}}; top: {{char3Top}}%; left: {{char3Left}}%;">
+    {{character3Image}}
   </div>
   <!-- Clean Floating Speech Bubble (Text Only) -->
   <div id="CRABS_tut_bubble" class="CRABS_tut_bubble {{bubbleTailClass}}" style="display: {{bubbleDisplay}}; top: {{bubbleTop}}%; left: {{bubbleLeft}}%; --bubble-max-w: {{bubbleMaxWidth}};">
     <div class="CRABS_tut_bubble_text">{{dialogueText}}</div>
+    <div class="CRABS_tut_bubble_actions" style="display: {{whatsNewBtnDisplay}};">
+      <button id="CRABS_tut_btn_whatsnew" class="CRABS_tut_whatsnew_btn" type="button">{{whatsNewBtnLabel}}</button>
+    </div>
   </div>
   <!-- Secondary Speech Bubble (for Gang) -->
   <div id="CRABS_tut_bubble_2" class="CRABS_tut_bubble {{bubble2TailClass}}" style="display: {{bubble2Display}}; top: {{bubble2Top}}%; left: {{bubble2Left}}%; --bubble-max-w: {{bubble2MaxWidth}};">

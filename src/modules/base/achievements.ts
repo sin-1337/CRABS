@@ -5,6 +5,8 @@ export type AchievementId =
   | "flunk_out"
   | "dunce"
   | "pinched"
+  | "speed_demon"
+  | "my_hero"
   | "cheater";
 
 export interface AchievementDefinition {
@@ -16,6 +18,8 @@ export interface AchievementDefinition {
     | "checklist_flunk"
     | "checklist_dunce"
     | "checklist_pinch"
+    | "checklist_speed_demon"
+    | "checklist_my_hero"
     | "checklist_cheater";
   secret?: boolean;
 }
@@ -44,6 +48,18 @@ export const ACHIEVEMENTS: AchievementDefinition[] = [
     titleKey: "base.checklist.pinched.title",
     unlockedTextKey: "base.checklist.pinched.desc",
     iconKey: "checklist_pinch",
+  },
+  {
+    id: "speed_demon",
+    titleKey: "base.checklist.speed_demon.title",
+    unlockedTextKey: "base.checklist.speed_demon.desc",
+    iconKey: "checklist_speed_demon",
+  },
+  {
+    id: "my_hero",
+    titleKey: "base.checklist.my_hero.title",
+    unlockedTextKey: "base.checklist.my_hero.desc",
+    iconKey: "checklist_my_hero",
   },
   {
     id: "cheater",

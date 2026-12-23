@@ -305,7 +305,7 @@ export class SelectWidget extends UIWidget {
       const currentHtml = options
         .map(
           (opt) =>
-            `<option value="${opt.value}" ${opt.value === this.getValue() ? "selected" : ""} style="background-color: #222222; color: #FFFFFF;">${opt.text}</option>`,
+            `<option value="${opt.value}" ${opt.value === this.getValue() ? "selected" : ""} style="background-color: #222222; color: #FFFFFF; font-size: inherit;">${opt.text}</option>`,
         )
         .join("");
 
@@ -317,28 +317,17 @@ export class SelectWidget extends UIWidget {
 
     if (!locked && isVisible && el) {
       const inputWidth = 320;
-      const inputStartX = bounds.x + 230;
+      const inputStartX = bounds.x + 320;
       const centerX = inputStartX + inputWidth / 2;
-      const centerY = bounds.y - 18;
 
-      if (typeof globalWindow.ElementPositionFix === "function") {
-        globalWindow.ElementPositionFix(
-          this.domID,
-          20,
-          centerX,
-          centerY,
-          inputWidth,
-          40,
-        );
-      } else {
-        globalWindow.ElementPosition(
-          this.domID,
-          centerX,
-          centerY,
-          inputWidth,
-          40,
-        );
-      }
+      globalWindow.ElementPosition(
+        this.domID,
+        centerX,
+        bounds.y,
+        inputWidth,
+        40,
+      );
+      globalWindow.ElementSetFontSize?.(this.domID, 22);
     } else if (el) {
       globalWindow.ElementPosition(this.domID, -1000, -1000, 0, 0);
     }
@@ -448,6 +437,7 @@ export class InputWidget extends UIWidget {
         inputWidth,
         40,
       );
+      globalWindow.ElementSetFontSize?.(this.domID, 22);
     } else if (document.getElementById(this.domID)) {
       globalWindow.ElementPosition(this.domID, -1000, -1000, 0, 0);
     }
@@ -483,6 +473,7 @@ export class ButtonWidget extends UIWidget {
     hint: string | (() => string),
     onClick: () => void,
     isDisabled: () => boolean = () => false,
+    private width: number = 200,
   ) {
     super(label, hint, isDisabled);
     this.onClick = onClick;
@@ -515,14 +506,14 @@ export class ButtonWidget extends UIWidget {
     globalWindow.DrawButton(
       bounds.x,
       bounds.y - 32,
-      200,
+      this.width,
       64,
       this.getLabel(),
       disabled ? "#888" : "White",
       "",
     );
 
-    if (globalWindow.MouseIn(bounds.x, bounds.y - 32, 200, 64)) {
+    if (globalWindow.MouseIn(bounds.x, bounds.y - 32, this.width, 64)) {
       setTooltip(this.getHint());
     }
   }
@@ -540,7 +531,7 @@ export class ButtonWidget extends UIWidget {
 
     const hit =
       mouseX >= bounds.x &&
-      mouseX <= bounds.x + 200 &&
+      mouseX <= bounds.x + this.width &&
       mouseY >= bounds.y - 32 &&
       mouseY <= bounds.y + 32;
 
@@ -722,6 +713,7 @@ export class TextAreaWidget extends UIWidget {
         inputWidth,
         120,
       );
+      globalWindow.ElementSetFontSize?.(this.domID, 20);
     } else if (document.getElementById(this.domID)) {
       globalWindow.ElementPosition(this.domID, -1000, -1000, 0, 0);
     }
