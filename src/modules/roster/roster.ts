@@ -76,10 +76,10 @@ const ALT_GROUP_PALETTE = [
     glow: "rgba(251, 113, 133, 0.55)",
   },
   {
-    bg: "rgba(59, 130, 246, 0.26)",
-    border: "rgba(96, 165, 250, 0.85)",
-    text: "#bfdbfe",
-    glow: "rgba(96, 165, 250, 0.55)",
+    bg: "rgba(217, 70, 239, 0.24)",
+    border: "rgba(232, 121, 249, 0.85)",
+    text: "#f5d0fe",
+    glow: "rgba(232, 121, 249, 0.55)",
   },
   {
     bg: "rgba(132, 204, 22, 0.24)",
