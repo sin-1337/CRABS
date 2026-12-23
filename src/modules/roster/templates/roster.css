@@ -958,20 +958,20 @@
 }
 
 .CRABS_alt-btn.alt-in-room {
-  background: rgba(245, 158, 11, 0.24);
-  border-color: rgba(251, 191, 36, 0.85);
-  color: #fde68a;
+  background: var(--alt-bg, rgba(245, 158, 11, 0.24));
+  border-color: var(--alt-border, rgba(251, 191, 36, 0.85));
+  color: var(--alt-text, #fde68a);
   animation: CRABS_alt_pulse 1.6s ease-in-out infinite;
 }
 
 @keyframes CRABS_alt_pulse {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.55);
+    box-shadow: 0 0 0 0 var(--alt-glow, rgba(251, 191, 36, 0.55));
     transform: scale(1);
   }
   50% {
-    box-shadow: 0 0 0 5px rgba(251, 191, 36, 0);
+    box-shadow: 0 0 0 5px rgba(0, 0, 0, 0);
     transform: scale(1.06);
   }
 }

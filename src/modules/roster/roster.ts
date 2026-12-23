@@ -38,6 +38,69 @@ import locales from "./i18n.json";
  * hook into the base game's character drawing pipeline for map tracking/glow effects,
  * and provide interactive controls such as the map key discard dialog and sorting modes.
  */
+const ALT_GROUP_PALETTE = [
+  {
+    bg: "rgba(245, 158, 11, 0.24)",
+    border: "rgba(251, 191, 36, 0.85)",
+    text: "#fde68a",
+    glow: "rgba(251, 191, 36, 0.55)",
+  },
+  {
+    bg: "rgba(6, 182, 212, 0.24)",
+    border: "rgba(34, 211, 238, 0.85)",
+    text: "#a5f3fc",
+    glow: "rgba(34, 211, 238, 0.55)",
+  },
+  {
+    bg: "rgba(236, 72, 153, 0.24)",
+    border: "rgba(244, 114, 182, 0.85)",
+    text: "#fbcfe8",
+    glow: "rgba(244, 114, 182, 0.55)",
+  },
+  {
+    bg: "rgba(16, 185, 129, 0.24)",
+    border: "rgba(52, 211, 153, 0.85)",
+    text: "#a7f3d0",
+    glow: "rgba(52, 211, 153, 0.55)",
+  },
+  {
+    bg: "rgba(139, 92, 246, 0.26)",
+    border: "rgba(167, 139, 250, 0.85)",
+    text: "#ddd6fe",
+    glow: "rgba(167, 139, 250, 0.55)",
+  },
+  {
+    bg: "rgba(244, 63, 94, 0.24)",
+    border: "rgba(251, 113, 133, 0.85)",
+    text: "#fecdd3",
+    glow: "rgba(251, 113, 133, 0.55)",
+  },
+  {
+    bg: "rgba(59, 130, 246, 0.26)",
+    border: "rgba(96, 165, 250, 0.85)",
+    text: "#bfdbfe",
+    glow: "rgba(96, 165, 250, 0.55)",
+  },
+  {
+    bg: "rgba(132, 204, 22, 0.24)",
+    border: "rgba(163, 230, 53, 0.85)",
+    text: "#d9f99d",
+    glow: "rgba(163, 230, 53, 0.55)",
+  },
+  {
+    bg: "rgba(249, 115, 22, 0.24)",
+    border: "rgba(251, 146, 60, 0.85)",
+    text: "#fed7aa",
+    glow: "rgba(251, 146, 60, 0.55)",
+  },
+  {
+    bg: "rgba(20, 184, 166, 0.24)",
+    border: "rgba(45, 212, 191, 0.85)",
+    text: "#99f6e4",
+    glow: "rgba(45, 212, 191, 0.55)",
+  },
+] as const;
+
 export class Roster extends CRABS_Base {
   /**
    * Member number of the player currently hovered within the chat log, or `null`.
@@ -693,6 +756,7 @@ export class Roster extends CRABS_Base {
         .filter((n: number) => Number.isInteger(n) && n > 0),
     );
     AltTracker.refreshRoomNames(occupants);
+    const groupColorMap = this.buildInRoomGroupColorMap(roomNumbers);
 
     occupants.forEach((charData: any) => {
       if (!charData?.MemberNumber) return;
@@ -728,6 +792,19 @@ export class Roster extends CRABS_Base {
           altBtn.classList.toggle("has-alts", alts.length > 0);
           altBtn.classList.toggle("no-alts", alts.length === 0);
           altBtn.classList.toggle("alt-in-room", inRoomAlts.length > 0);
+          const group = inRoomAlts.length > 0 ? AltTracker.getGroup(num) : null;
+          const palette = group ? groupColorMap.get(group.id) : undefined;
+          if (palette) {
+            altBtn.style.setProperty("--alt-bg", palette.bg);
+            altBtn.style.setProperty("--alt-border", palette.border);
+            altBtn.style.setProperty("--alt-text", palette.text);
+            altBtn.style.setProperty("--alt-glow", palette.glow);
+          } else {
+            altBtn.style.removeProperty("--alt-bg");
+            altBtn.style.removeProperty("--alt-border");
+            altBtn.style.removeProperty("--alt-text");
+            altBtn.style.removeProperty("--alt-glow");
+          }
           const countEl = altBtn.querySelector(".CRABS_alt-count");
           if (countEl) {
             countEl.textContent = alts.length > 0 ? String(alts.length) : "+";
@@ -947,13 +1024,36 @@ export class Roster extends CRABS_Base {
    * @returns Fully templated card HTML string.
    * @private
    */
+  private buildInRoomGroupColorMap(
+    roomNumbers: Set<number>,
+  ): Map<string, (typeof ALT_GROUP_PALETTE)[number]> {
+    const map = new Map<string, (typeof ALT_GROUP_PALETTE)[number]>();
+    let idx = 0;
+    const sorted = Array.from(roomNumbers).sort((a, b) => a - b);
+    for (const num of sorted) {
+      if (AltTracker.getInRoomAlts(num, roomNumbers).length === 0) continue;
+      const group = AltTracker.getGroup(num);
+      if (group && !map.has(group.id)) {
+        map.set(group.id, ALT_GROUP_PALETTE[idx % ALT_GROUP_PALETTE.length]);
+        idx++;
+      }
+    }
+    return map;
+  }
+
   private buildAltButton(
     memberNumber: number,
     roomNumbers: Set<number>,
+    groupColorMap: Map<string, (typeof ALT_GROUP_PALETTE)[number]>,
   ): string {
     if (!Number.isInteger(memberNumber) || memberNumber <= 0) return "";
     const alts = AltTracker.getAlts(memberNumber);
     const inRoomAlts = AltTracker.getInRoomAlts(memberNumber, roomNumbers);
+    const group = inRoomAlts.length > 0 ? AltTracker.getGroup(memberNumber) : null;
+    const palette = group ? groupColorMap.get(group.id) : undefined;
+    const styleAttr = palette
+      ? ` style="--alt-bg: ${palette.bg}; --alt-border: ${palette.border}; --alt-text: ${palette.text}; --alt-glow: ${palette.glow};"`
+      : "";
     const cls = [
       "CRABS_alt-btn",
       alts.length > 0 ? "has-alts" : "no-alts",
@@ -969,7 +1069,7 @@ export class Roster extends CRABS_Base {
           : "Link alt account";
     const safeTitle = title.replace(/"/g, "&quot;");
     const badgeText = alts.length > 0 ? String(alts.length) : "+";
-    return `<button type="button" class="${cls}" data-player-number="${memberNumber}" title="${safeTitle}"><span aria-hidden="true">⇄</span><span class="CRABS_alt-count">${badgeText}</span></button>`;
+    return `<button type="button" class="${cls}"${styleAttr} data-player-number="${memberNumber}" title="${safeTitle}"><span aria-hidden="true">⇄</span><span class="CRABS_alt-count">${badgeText}</span></button>`;
   }
 
   private buildCard(
@@ -978,6 +1078,7 @@ export class Roster extends CRABS_Base {
     playerIcons: string,
     isDrawer: boolean = false,
     roomNumbers: Set<number> = new Set(),
+    groupColorMap: Map<string, (typeof ALT_GROUP_PALETTE)[number]> = new Map(),
   ): string {
     const labelColor = character?.LabelColor || "#FFFFFF";
 
@@ -1049,7 +1150,11 @@ export class Roster extends CRABS_Base {
       PlayerIcons: playerIcons,
       StatusIcons: `${Icons.setStatusIcons(character)}`,
       AltBlock: isDrawer
-        ? this.buildAltButton(Number(character?.MemberNumber), roomNumbers)
+        ? this.buildAltButton(
+            Number(character?.MemberNumber),
+            roomNumbers,
+            groupColorMap,
+          )
         : "",
       CompassBlock: compassBlock,
     };
@@ -1212,6 +1317,7 @@ export class Roster extends CRABS_Base {
         .filter((n: number) => Number.isInteger(n) && n > 0),
     );
     AltTracker.refreshRoomNames(occupants);
+    const groupColorMap = this.buildInRoomGroupColorMap(roomNumbers);
 
     for (
       let characterIndex = 0;
@@ -1260,6 +1366,7 @@ export class Roster extends CRABS_Base {
         playerIcons,
         !wrapper,
         roomNumbers,
+        groupColorMap,
       );
 
       let score = 0;
