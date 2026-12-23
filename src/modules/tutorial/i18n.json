@@ -2358,13 +2358,13 @@
         },
         "music_player": {
             "default": {
-                "en": "When music is actively playing in the room, the blue music note {{icon:music}} appears in the drawer header. Clicking it opens the integrated [[Music panel]], showing Songbird track info, a seek bar, volume slider, and lyrics when available.",
-                "cn": "当房间正在播放音乐时，抽屉顶部会出现蓝色音符 {{icon:music}}。点击它会打开内置[[音乐面板]]，显示 Songbird 曲目信息、进度条、音量滑块以及可用的歌词。",
-                "de": "Wenn im Raum Musik läuft, erscheint die blaue Musiknote {{icon:music}} im Header. Ein Klick öffnet das integrierte [[Musik-Panel]] mit Songbird-Infos, Suchleiste, Lautstärkeregler und Songtext.",
-                "fr": "Quand de la musique joue dans la salle, la note bleue {{icon:music}} apparaît dans l'en-tête. Cliquer dessus ouvre le [[lecteur intégré]] avec infos Songbird, barre de progression, volume et paroles.",
-                "ru": "Когда в комнате играет музыка, в шапке появляется синяя нота {{icon:music}}. Нажатие открывает встроенную [[панель музыки]] с треком Songbird, полосой перемотки, громкостью и текстом песни.",
-                "tw": "當房間正在播放音樂時，抽屜頂部會出現藍色音符 {{icon:music}}。點擊它會打開內建[[音樂面板]]，顯示 Songbird 曲目資訊、進度條、音量滑桿以及可用的歌詞。",
-                "uk": "Коли в кімнаті грає музика, у шапці з'являється синя нота {{icon:music}}. Натискання відкриває вбудовану [[панель музики]] з треком Songbird, смугою перемотки, гучністю та текстом пісні."
+                "en": "When music is actively playing in the room, the music note {{icon:music}} in the drawer header lights up blue. Clicking it opens the integrated [[Music panel]], showing track info, a seek bar, volume slider, and lyrics when available.",
+                "cn": "当房间正在播放音乐时，抽屉顶部的音符 {{icon:music}} 会亮起蓝色。点击它会打开内置[[音乐面板]]，显示曲目信息、进度条、音量滑块以及可用的歌词。",
+                "de": "Wenn im Raum Musik läuft, leuchtet die Musiknote {{icon:music}} im Header blau auf. Ein Klick öffnet das integrierte [[Musik-Panel]] mit Titel-Infos, Suchleiste, Lautstärkeregler und Songtext.",
+                "fr": "Quand de la musique joue dans la salle, la note {{icon:music}} dans l'en-tête s'allume en bleu. Cliquer dessus ouvre le [[lecteur intégré]] avec infos de piste, barre de progression, volume et paroles.",
+                "ru": "Когда в комнате играет музыка, нота {{icon:music}} в шапке загорается синим. Нажатие открывает встроенную [[панель музыки]] с информацией о треке, полосой перемотки, громкостью и текстом песни.",
+                "tw": "當房間正在播放音樂時，抽屜頂部的音符 {{icon:music}} 會亮起藍色。點擊它會打開內建[[音樂面板]]，顯示曲目資訊、進度條、音量滑桿以及可用的歌詞。",
+                "uk": "Коли в кімнаті грає музика, нота {{icon:music}} у шапці засвічується синім. Натискання відкриває вбудовану [[панель музики]] з інформацією про трек, смугою перемотки, гучністю та текстом пісні."
             },
             "back": {
                 "en": "When music is playing, the blue music note {{icon:music}} opens the integrated player for track progress, volume control, and lyrics.",
@@ -2445,13 +2445,13 @@
         },
         "reverse_compass": {
             "default": {
-                "en": "It works in reverse, too! Hover over any character avatar in the room or map, and the drawer automatically scrolls to and highlights their card, just like my card glowing here.",
-                "cn": "反过来也行！把鼠标悬停在房间或地图中的任意角色头像上，抽屉就会自动滚动并高亮她的卡片，就像这里高亮显示我的卡片一样。",
-                "de": "Das klappt auch umgekehrt! Fahre über einen Avatar im Raum oder auf der Karte, und die Schublade scrollt automatisch zu seiner Karte und hebt sie hervor, genau wie meine hier.",
-                "fr": "Ça marche aussi dans l'autre sens ! Survole n'importe quel avatar dans la salle ou sur la carte, et le tiroir défile et surligne sa carte, comme la mienne ici.",
-                "ru": "И наоборот тоже работает! Наведи курсор на любой аватар в комнате или на карте, и панель сама прокрутится и подсветит карточку, прямо как мою здесь.",
-                "tw": "反過來也行！把滑鼠懸停在房間或地圖中的任意角色頭像上，抽屜就會自動滾動並高亮她的卡片，就像這裡高亮顯示我的卡片一樣。",
-                "uk": "І навпаки теж працює! Наведи курсор на будь-який аватар у кімнаті чи на карті, і панель сама прокрутиться та підсвітить картку, прямо як мою тут."
+                "en": "It works in reverse, too! Hover over any character avatar in the room or map, and the drawer highlights their card (and optionally scrolls right to it), just like my card glowing here.",
+                "cn": "反过来也行！把鼠标悬停在房间或地图中的任意角色头像上，抽屉就会高亮她的卡片（也可选择自动滚动到该卡片），就像这里高亮显示我的卡片一样。",
+                "de": "Das klappt auch umgekehrt! Fahre über einen Avatar im Raum oder auf der Karte, und die Schublade hebt seine Karte hervor (und scrollt auf Wunsch direkt dorthin), genau wie meine hier.",
+                "fr": "Ça marche aussi dans l'autre sens ! Survole n'importe quel avatar dans la salle ou sur la carte, et le tiroir surligne sa carte (et défile en option jusqu'à elle), comme la mienne ici.",
+                "ru": "И наоборот тоже работает! Наведи курсор на любой аватар в комнате или на карте, и панель подсветит его карточку (и при желании автоматически прокрутится к ней), прямо как к моей здесь.",
+                "tw": "反過來也行！把滑鼠懸停在房間或地圖中的任意角色頭像上，抽屜就會高亮她的卡片（也可選擇自動捲動到該卡片），就像這裡高亮顯示我的卡片一樣。",
+                "uk": "І навпаки теж працює! Наведи курсор на будь-який аватар у кімнаті чи на карті, і панель підсвітить його картку (та за бажанням автоматично прокрутиться до неї), прямо як до моєї тут."
             },
             "back": {
                 "en": "Hovering over an avatar in the scene automatically finds and highlights their card in the drawer.",
