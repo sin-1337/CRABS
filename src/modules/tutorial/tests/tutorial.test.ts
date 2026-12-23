@@ -120,6 +120,42 @@ describe("Tutorial What's New Tracking", () => {
     expect(document.getElementById("CRABS_Tutorial_Container")).toBeNull();
   });
 
+  it("triggers What's New once for any user who has ever viewed the tutorial, even if not completed/dismissed", () => {
+    const allNonTerminalIds = TUTORIAL_STEPS.filter((s) => !s.isTerminal).map(
+      (s) => s.id,
+    );
+    const priorIds = allNonTerminalIds.filter((id) => id !== "alt_tracker");
+
+    localStorage.setItem(
+      "CRABS_TutorialState",
+      JSON.stringify({
+        stepIndex: 2,
+        completed: false,
+        dismissed: false,
+        knownStepIds: priorIds,
+      }),
+    );
+
+    tutorial.startTutorial();
+    const whatsNewBtn = document.getElementById(
+      "CRABS_tut_btn_whatsnew",
+    ) as HTMLButtonElement | null;
+    expect(whatsNewBtn?.parentElement?.style.display).toBe("flex");
+
+    // Skipping the prompt via Next marks those pending slides as acknowledged
+    (
+      document.getElementById("CRABS_tut_btn_next") as HTMLButtonElement
+    )?.click();
+    tutorial.destroy();
+
+    // Re-opening without new changes does not trigger What's New again
+    tutorial.startTutorial();
+    expect(
+      document.getElementById("CRABS_tut_btn_whatsnew")?.parentElement?.style
+        .display,
+    ).toBe("none");
+  });
+
   it("runs whatsnew-simulation without mutating saved tutorial state", () => {
     const originalState = {
       stepIndex: 4,

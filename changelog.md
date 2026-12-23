@@ -2,6 +2,21 @@
 
 All notable changes to the Crazy Roster Add-on By Sin (CRABS) will be documented in this file.
 
+## [3.1.0] - Alt Tracker, Docking & Quality-of-Life Update
+
+### Added
+- **Alt Tracker**: Link suspected alternate accounts directly from any player card using Member #, friend-list autocomplete, or one-click in-room occupant linking. Cards pulse and flag `IN ROOM` entries when multiple linked alts are in the same room, feature hold-to-unlink protection, reconcile names automatically on room join, and support full database JSON export/import in Settings -> Config.
+- **Drawer Docking, Floating Mode & Quick Size Controls**: Right-click the CRABS tab (or floating icon) to switch between `Dock Right`, `Dock Left`, and `Undock (Float)` with corner-aware expansion, plus quick `Full Height` / `Compact Height` and `Full Width` / `Compact Width` toggles synced with Settings.
+- **Beep Filter**: Added an opt-in Chat setting to block incoming account beeps that do not originate from actual friends on your friend list (such as mod or WCE VOID beeps).
+- **Tutorial Updates**: Added a **What's New** tour that automatically highlights newly added slides since your last visit, a CRABS **Design Philosophy** slide, a `/crabs tutorial` command shortcut, and new interactive skits and secrets.
+
+### Changed & Improved
+- **Responsive Drawer & Tutorial Scaling**: Added sort-order invert toggle on the roster header, automatic hiding of truncated header titles in narrow/compact-width mode, single-row card fallback in Compact Width mode, and viewport-aware sprite scaling on mobile.
+- **Settings UI Polish**: Updated Config buttons to support custom widths, aligned dropdown widgets, and replaced clipped inline setting hints with hover tooltips.
+
+### Fixed
+- **BC R135 Font & Dropdown Compatibility**: Resolved font-scaling and dropdown positioning issues introduced in Bondage Club R135.
+
 ## [3.0.0.139] - Major Feature & Polish Release
 
 ### Added

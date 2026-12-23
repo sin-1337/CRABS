@@ -361,6 +361,24 @@
             "tw": "可選的防護功能，攔截並非來自你好友列表中真實好友的帳號提示音（例如模組提示音或 WCE 虛空提示音）。",
             "uk": "Опціональний захист, що блокує вхідні Beep не від реальних друзів зі списку друзів (наприклад, модові або WCE void Beep)."
         },
+        "alt_tracker_title": {
+            "en": "🔄 Alt Tracker",
+            "cn": "🔄 小号追踪器",
+            "de": "🔄 Alt-Tracker",
+            "fr": "🔄 Suivi d'alts",
+            "ru": "🔄 Трекер альтов",
+            "tw": "🔄 分身追蹤器",
+            "uk": "🔄 Трекер альтів"
+        },
+        "alt_tracker_desc": {
+            "en": "Link suspected alternate accounts right from any player card using Member #, friend-list autocomplete, or quick in-room linking. Pulses when linked alts are in the same room, holds to unlink safely, and supports full database JSON export/import in Config.",
+            "cn": "直接从玩家卡片通过会员号、好友列表自动补全或房间内快速关联疑似小号。同一房间有多个关联小号时会脉冲提示，长按可安全取消关联，并支持在配置页完整导出/导入 JSON 数据库。",
+            "de": "Verknüpfe vermutete Zweitaccounts direkt über Spielerkarten per Mitgliedsnummer, Freundeslisten-Autovervollständigung oder Raum-Auswahl. Pulsiert bei gleichzeitiger Anwesenheit im Raum, löst per Gedrückthalten und bietet JSON-Export/Import unter Config.",
+            "fr": "Liez des comptes alternatifs depuis n'importe quelle carte joueur par numéro, autocomplétion d'amis ou sélection en salle. Clignote si des alts sont dans la même salle, se délie par appui long, et s'exporte/importe en JSON dans Config.",
+            "ru": "Связывайте предполагаемые альты прямо с карточки игрока по номеру, автодополнению друзей или из списка комнаты. Пульсирует при нахождении альтов в одной комнате, отвязывается удержанием и поддерживает полный экспорт/импорт JSON в Config.",
+            "tw": "直接從玩家卡片透過會員號、好友列表自動補全或房間內快速關聯疑似分身。同一房間有多個關聯分身時會脈衝提示，長按可安全取消關聯，並支援在配置頁完整匯出/匯入 JSON 資料庫。",
+            "uk": "Пов'язуйте підозрювані альти прямо з картки гравця за номером, автодоповненням друзів або зі списку кімнати. Пульсує, коли альти в одній кімнаті, відв'язується утриманням і підтримує повний експорт/імпорт JSON у Config."
+        },
         "notifications_title": {
             "en": "🔔 Desktop Notifications",
             "cn": "🔔 桌面通知",

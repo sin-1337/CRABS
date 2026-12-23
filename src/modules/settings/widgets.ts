@@ -473,6 +473,7 @@ export class ButtonWidget extends UIWidget {
     hint: string | (() => string),
     onClick: () => void,
     isDisabled: () => boolean = () => false,
+    private width: number = 200,
   ) {
     super(label, hint, isDisabled);
     this.onClick = onClick;
@@ -505,14 +506,14 @@ export class ButtonWidget extends UIWidget {
     globalWindow.DrawButton(
       bounds.x,
       bounds.y - 32,
-      200,
+      this.width,
       64,
       this.getLabel(),
       disabled ? "#888" : "White",
       "",
     );
 
-    if (globalWindow.MouseIn(bounds.x, bounds.y - 32, 200, 64)) {
+    if (globalWindow.MouseIn(bounds.x, bounds.y - 32, this.width, 64)) {
       setTooltip(this.getHint());
     }
   }
@@ -530,7 +531,7 @@ export class ButtonWidget extends UIWidget {
 
     const hit =
       mouseX >= bounds.x &&
-      mouseX <= bounds.x + 200 &&
+      mouseX <= bounds.x + this.width &&
       mouseY >= bounds.y - 32 &&
       mouseY <= bounds.y + 32;
 

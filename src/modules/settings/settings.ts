@@ -944,6 +944,7 @@ export class Settings extends CRABS_Base {
       hintKey: string,
       onClick: () => void,
       indent = 0,
+      width = 200,
     ) => {
       this.registry.push({
         category: cat,
@@ -952,6 +953,8 @@ export class Settings extends CRABS_Base {
           () => this.t(labelKey),
           () => this.t(hintKey),
           onClick,
+          () => false,
+          width,
         ),
       });
     };
@@ -1442,12 +1445,16 @@ export class Settings extends CRABS_Base {
       "settings.config.export_alts_label",
       "settings.config.export_alts_hint",
       () => this.exportAlts(),
+      0,
+      320,
     );
     createButton(
       "Config",
       "settings.config.import_alts_label",
       "settings.config.import_alts_hint",
       () => this.importAlts(),
+      0,
+      320,
     );
   }
 

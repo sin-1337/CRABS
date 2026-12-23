@@ -2298,6 +2298,35 @@
                 "uk": "Продовжуємо про картки: клік по ID копіює його, по значку фокусує аватар, а по імені відкриває [[Whisper+]]!"
             }
         },
+        "alt_tracker": {
+            "default": {
+                "en": "See the little [[Alt Tracker]] button next to a player's name? Click it to link suspected alternate accounts by Member #, friend-list autocomplete, or from occupants in the room. If two linked alts are in the same room, the icon pulses and flags the matching entries! Hold the unlink button to remove a link safely, and back up or merge your whole database anytime under [[Settings -> Config]].",
+                "cn": "看到玩家名字旁边的 [[Alt Tracker]] 按钮了吗？点击即可通过会员号、好友列表自动补全或房间内列表关联疑似小号。当同一房间内有多个已关联小号时，图标会脉冲提示并标记对应条目！长按取消关联按钮可安全移除，还可以在 [[设置 -> Config]] 中随时导出或合并整个数据库。",
+                "de": "Siehst du den kleinen [[Alt-Tracker]]-Button neben dem Spielernamen? Klicke ihn an, um vermutete Zweitaccounts per Mitgliedsnummer, Freundeslisten-Suche oder direkt aus dem Raum zu verknüpfen. Sind verknüpfte Alts im selben Raum, pulsiert das Symbol und markiert sie! Halte zum Trennen gedrückt und sichere die gesamte Datenbank unter [[Einstellungen -> Config]].",
+                "fr": "Tu vois le petit bouton [[Suivi d'alts]] à côté du nom ? Clique dessus pour lier des comptes alternatifs par numéro, autocomplétion d'amis ou depuis la salle. Si deux alts liés sont dans la même salle, l'icône clignote et les signale ! Maintiens le bouton pour délier, et exporte/importe toute la base dans [[Paramètres -> Config]].",
+                "ru": "Видишь кнопку [[Трекера альтов]] рядом с именем игрока? Нажми на неё, чтобы связать альты по номеру, автодополнению друзей или из списка комнаты. Если два связанных альта в одной комнате, значок пульсирует и помечает совпадения! Удерживай кнопку для безопасной отвязки, а экспорт/импорт всей базы доступен в [[Настройки -> Config]].",
+                "tw": "看到玩家名字旁邊的 [[Alt Tracker]] 按鈕了嗎？點擊即可透過會員號、好友列表自動補全或房間內列表關聯疑似分身。當同一房間內有多個已關聯分身時，圖示會脈衝提示並標記對應條目！長按取消關聯按鈕可安全移除，還可以在 [[設定 -> Config]] 中隨時匯出或合併整個資料庫。",
+                "uk": "Бачиш кнопку [[Трекера альтів]] біля імені гравця? Натисни на неї, щоб пов'язати альти за номером, автодоповненням друзів або зі списку кімнати. Якщо два пов'язані альти в одній кімнаті, значок пульсує та позначає збіги! Утримуй кнопку для безпечного відв'язання, а експорт/імпорт усієї бази є в [[Налаштування -> Config]]."
+            },
+            "back": {
+                "en": "Click the [[Alt Tracker]] button on any card to link alts, see pulsing in-room alerts, hold to unlink, or export/import the database in [[Config]].",
+                "cn": "点击任意卡片上的 [[Alt Tracker]] 按钮即可关联小号、查看同房脉冲提示、长按取消关联，或在 [[Config]] 中导出/导入数据库。",
+                "de": "Klicke auf [[Alt-Tracker]] auf einer Karte zum Verknüpfen, für Raum-Hinweise, Gedrückthalten zum Trennen oder Backup in [[Config]].",
+                "fr": "Clique sur [[Suivi d'alts]] sur une carte pour lier, voir les alertes en salle, maintenir pour délier ou exporter dans [[Config]].",
+                "ru": "Нажми [[Трекер альтов]] на карточке, чтобы связать альты, видеть совпадения в комнате, отвязать удержанием или экспортировать базу в [[Config]].",
+                "tw": "點擊任意卡片上的 [[Alt Tracker]] 按鈕即可關聯分身、查看同房脈衝提示、長按取消關聯，或在 [[Config]] 中匯出/匯入資料庫。",
+                "uk": "Натисни [[Трекер альтів]] на картці, щоб пов'язати альти, бачити збіги в кімнаті, відв'язати утриманням або експортувати базу в [[Config]]."
+            },
+            "resume": {
+                "en": "We were looking at the [[Alt Tracker]] button on player cards for linking alts and spotting when two linked accounts are in the same room!",
+                "cn": "我们刚才在看玩家卡片上的 [[Alt Tracker]] 按钮，用来关联小号并提醒同房间的关联账号！",
+                "de": "Wir waren beim [[Alt-Tracker]]-Button auf Spielerkarten zum Verknüpfen und Erkennen von Alts im selben Raum!",
+                "fr": "Nous étions sur le bouton [[Suivi d'alts]] des cartes pour lier des comptes et repérer ceux présents dans la même salle !",
+                "ru": "Мы остановились на кнопке [[Трекера альтов]] на карточках для связывания альтов и отслеживания совпадений в комнате!",
+                "tw": "我們剛才在看玩家卡片上的 [[Alt Tracker]] 按鈕，用來關聯分身並提醒同房間的關聯帳號！",
+                "uk": "Ми зупинилися на кнопці [[Трекера альтів]] на картках для пов'язання альтів і виявлення збігів у кімнаті!"
+            }
+        },
         "drawer_controls": {
             "default": {
                 "en": "Use the [[layout button]] {{icon:menu_cards}} to cycle between [[Grid]], [[Stack]], and [[Compact]] card views, and use the [[sort button]] {{icon:sort}} and dropdown on the top right to sort by room order, roles, or relationships.",
@@ -2992,6 +3021,35 @@
                 "ru": "Завершаем [[Конфиг]]: [[Экспорт]] и [[Импорт]] делают резервное копирование и перенос настроек элементарными.",
                 "tw": "[[配置]]頁最後部分：[[匯出]]和[[匯入剪貼簿]]讓備份或遷移設定變得輕鬆無比。",
                 "uk": "Завершуємо [[Конфіг]]: [[Експорт]] та [[Імпорт]] роблять резервне копіювання і перенесення налаштувань елементарними."
+            }
+        },
+        "settings_config_3": {
+            "default": {
+                "en": "At the bottom of [[Config]], you will also find [[Export Alt Tracker Database]] and [[Import Alt Tracker Database]]. Because your alt links are stored locally in your browser rather than on the game server, these let you download a full JSON backup or merge an existing backup onto another browser or device.",
+                "cn": "在 [[配置]] 页面底部，还有[[导出小号追踪器数据库]]和[[导入小号追踪器数据库]]。由于小号关联保存在本地浏览器中而非游戏服务器上，你可以用它们下载完整的 JSON 备份，或将已有备份合并到另一台设备或浏览器。",
+                "de": "Ganz unten unter [[Konfiguration]] findest du außerdem [[Alt-Tracker-Datenbank exportieren]] und [[Alt-Tracker-Datenbank importieren]]. Da Alt-Verknüpfungen nur lokal im Browser gespeichert werden, kannst du damit ein vollständiges JSON-Backup herunterladen oder auf einem anderen Gerät zusammenführen.",
+                "fr": "Tout en bas de [[Config]], tu trouveras aussi [[Exporter la base du suivi d'alts]] et [[Importer la base du suivi d'alts]]. Comme tes liens d'alts sont stockés localement dans ton navigateur, cela permet de télécharger une sauvegarde JSON complète ou de la fusionner sur un autre appareil.",
+                "ru": "Внизу вкладки [[Конфиг]] также есть [[Экспорт базы трекера альтов]] и [[Импорт базы трекера альтов]]. Поскольку связи альтов хранятся локально в браузере, они позволяют скачать полную JSON-копию или объединить её на другом устройстве.",
+                "tw": "在 [[配置]] 頁面底部，還有[[匯出分身追蹤器資料庫]]和[[匯入分身追蹤器資料庫]]。由於分身關聯儲存在本地瀏覽器中而非遊戲伺服器上，你可以用它們下載完整的 JSON 備份，或將已有備份合併到另一台裝置或瀏覽器。",
+                "uk": "Унизу вкладки [[Конфіг]] також є [[Експорт бази трекера альтів]] та [[Імпорт бази трекера альтів]]. Оскільки зв'язки альтів зберігаються локально в браузері, вони дозволяють завантажити повну JSON-копію або об'єднати її на іншому пристрої."
+            },
+            "back": {
+                "en": "[[Export]] and [[Import Alt Tracker Database]] let you back up your entire local alt database as JSON or merge it on another device.",
+                "cn": "[[导出]]和[[导入小号追踪器数据库]]可将整个本地小号数据库备份为 JSON，或在其他设备上合并。",
+                "de": "[[Exportieren]] und [[Importieren der Alt-Tracker-Datenbank]] sichern deine lokale Alt-Datenbank als JSON oder führen sie zusammen.",
+                "fr": "[[Exporter]] et [[Importer la base du suivi d'alts]] sauvegardent toute ta base locale en JSON ou la fusionnent ailleurs.",
+                "ru": "[[Экспорт]] и [[Импорт базы трекера альтов]] сохраняют всю локальную базу в JSON или объединяют её на другом устройстве.",
+                "tw": "[[匯出]]和[[匯入分身追蹤器資料庫]]可將整個本地分身資料庫備份為 JSON，或在其他裝置上合併。",
+                "uk": "[[Експорт]] та [[Імпорт бази трекера альтів]] зберігають усю локальну базу в JSON або об'єднують її на іншому пристрої."
+            },
+            "resume": {
+                "en": "We were wrapping up [[Config]] with [[Export]] and [[Import Alt Tracker Database]] for backing up your local alt links!",
+                "cn": "我们刚才在看 [[配置]] 页底部的[[导出]]和[[导入小号追踪器数据库]]，用来备份本地小号关联！",
+                "de": "Wir waren am Ende von [[Konfiguration]] bei [[Export]] und [[Import der Alt-Tracker-Datenbank]] für lokale Backups!",
+                "fr": "On terminait [[Config]] avec [[Exporter]] et [[Importer la base du suivi d'alts]] pour sauvegarder tes liens locaux !",
+                "ru": "Мы заканчивали раздел [[Конфиг]] кнопками [[Экспорт]] и [[Импорт базы трекера альтов]] для резервного копирования базы!",
+                "tw": "我們剛才在看 [[配置]] 頁底部的[[匯出]]和[[匯入分身追蹤器資料庫]]，用來備份本地分身關聯！",
+                "uk": "Ми завершували розділ [[Конфіг]] кнопками [[Експорт]] та [[Імпорт бази трекера альтів]] для резервного копіювання бази!"
             }
         },
         "cli_commands": {

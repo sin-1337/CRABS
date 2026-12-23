@@ -1043,40 +1043,40 @@
             "uk": "Вставити рядок налаштувань для перезапису поточної конфігурації."
         },
         "export_alts_label": {
-            "en": "Export Alt Database",
-            "cn": "导出小号数据库",
-            "de": "Alt-Datenbank exportieren",
-            "fr": "Exporter la base d'alts",
-            "ru": "Экспорт базы альтов",
-            "tw": "匯出分身資料庫",
-            "uk": "Експорт бази альтів"
+            "en": "Export Alt Tracker Database",
+            "cn": "导出小号追踪器数据库",
+            "de": "Alt-Tracker-Datenbank exportieren",
+            "fr": "Exporter la base du suivi d'alts",
+            "ru": "Экспорт базы трекера альтов",
+            "tw": "匯出分身追蹤器資料庫",
+            "uk": "Експорт бази трекера альтів"
         },
         "export_alts_hint": {
-            "en": "Download your entire linked alt database as a JSON backup file.",
-            "cn": "将整个关联小号数据库下载为 JSON 备份文件。",
-            "de": "Lädt die gesamte Alt-Datenbank als JSON-Backup herunter.",
-            "fr": "Télécharge toute la base d'alts liés en fichier JSON.",
-            "ru": "Скачать всю базу связанных альтов в виде JSON-файла.",
-            "tw": "將整個關聯分身資料庫下載為 JSON 備份檔案。",
-            "uk": "Завантажити всю базу пов'язаних альтів у вигляді JSON-файлу."
+            "en": "Download your entire linked alt tracker database as a JSON backup file.",
+            "cn": "将整个关联小号追踪器数据库下载为 JSON 备份文件。",
+            "de": "Lädt die gesamte Alt-Tracker-Datenbank als JSON-Backup herunter.",
+            "fr": "Télécharge toute la base du suivi d'alts liés en fichier JSON.",
+            "ru": "Скачать всю базу связанных альтов трекера в виде JSON-файла.",
+            "tw": "將整個關聯分身追蹤器資料庫下載為 JSON 備份檔案。",
+            "uk": "Завантажити всю базу пов'язаних альтів трекера у вигляді JSON-файлу."
         },
         "import_alts_label": {
-            "en": "Import Alt Database",
-            "cn": "导入小号数据库",
-            "de": "Alt-Datenbank importieren",
-            "fr": "Importer la base d'alts",
-            "ru": "Импорт базы альтов",
-            "tw": "匯入分身資料庫",
-            "uk": "Імпорт бази альтів"
+            "en": "Import Alt Tracker Database",
+            "cn": "导入小号追踪器数据库",
+            "de": "Alt-Tracker-Datenbank importieren",
+            "fr": "Importer la base du suivi d'alts",
+            "ru": "Импорт базы трекера альтов",
+            "tw": "匯入分身追蹤器資料庫",
+            "uk": "Імпорт бази трекера альтів"
         },
         "import_alts_hint": {
-            "en": "Select a JSON backup file to merge into your alt database.",
-            "cn": "选择 JSON 备份文件以合并到你的小号数据库中。",
-            "de": "Wähle eine JSON-Backupdatei zum Zusammenführen mit deiner Alt-Datenbank.",
-            "fr": "Sélectionne un fichier JSON pour le fusionner avec ta base d'alts.",
-            "ru": "Выбрать JSON-файл резервной копии для объединения с базой альтов.",
-            "tw": "選擇 JSON 備份檔案以合併到你的分身資料庫中。",
-            "uk": "Обрати JSON-файл резервної копії для об'єднання з базою альтів."
+            "en": "Select a JSON backup file to merge into your alt tracker database.",
+            "cn": "选择 JSON 备份文件以合并到你的小号追踪器数据库中。",
+            "de": "Wähle eine JSON-Backupdatei zum Zusammenführen mit deiner Alt-Tracker-Datenbank.",
+            "fr": "Sélectionne un fichier JSON pour le fusionner avec ta base du suivi d'alts.",
+            "ru": "Выбрать JSON-файл резервной копии для объединения с базой трекера альтов.",
+            "tw": "選擇 JSON 備份檔案以合併到你的分身追蹤器資料庫中。",
+            "uk": "Обрати JSON-файл резервної копії для об'єднання з базою трекера альтів."
         }
     },
     "notifications": {

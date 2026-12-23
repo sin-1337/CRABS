@@ -599,6 +599,8 @@
 .CRABS_single_row_icons,
 .CRABS_card_details {
   overflow: visible !important;
+  position: relative;
+  z-index: 1;
 }
 
 /* Ensure Keys modal cards stay strictly contained */
@@ -910,6 +912,8 @@
    8. ALT TRACKER BUTTON & POPOVER
    ========================================================= */
 .CRABS_alt-btn {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
   gap: 3px;
